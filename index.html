@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b3d5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galway Bus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bus to Eyre Square</title>
 <meta name="claude:search" content="A phone bus helper for the 402 and 411 buses between Knocknacarra (Seacrest, Shangort Road) and Eyre Square in Galway. It uses the phone's location to work out the walk to the stop, counts down to when to leave home, alerts a few minutes before, and shows a map, fares and today's timetable. Looks like a transit app with a deep sea-blue header and red and green route badges.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -46,6 +52,11 @@ header h1{font-size:clamp(30px,8vw,46px);font-weight:800}
 .ctl button,.ctl select{border:0;padding:0 14px;background:#fff;color:var(--sea);cursor:pointer}
 .ctl .on{background:#ffd166;color:#2b2000}
 .st{margin-top:8px;font-size:14px;opacity:.88}
+.inst{margin-top:12px;background:#fff;color:var(--sea);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.inst img{width:44px;height:44px;border-radius:10px}
+.inst div{flex:1 1 180px;font-size:15px}
+.inst button{border:0;background:var(--r402);color:#fff;padding:0 16px;cursor:pointer}
+.inst .x{background:transparent;color:var(--sea);padding:0 10px}
 .warn{margin-top:10px;background:#ffd166;color:#3a2a00;border-radius:10px;padding:8px 12px;font-size:14px}
 </style>
 <header>
@@ -71,6 +82,12 @@ header h1{font-size:clamp(30px,8vw,46px);font-weight:800}
 </select>
 </div>
 <div class="st" id="st">Without your location, I assume a 4-minute walk to the stop.</div>
+<div class="inst" id="inst" hidden>
+<img src="icon-192.png" alt="">
+<div id="instTx"><b>Install Galway Bus</b><br>Add it to your home screen so it opens like an app.</div>
+<button id="bInst">Install</button>
+<button class="x" id="bInstX" aria-label="Hide install message">Not now</button>
+</div>
 <div class="warn" id="wk" hidden></div>
 </div>
 </header>
@@ -244,7 +261,7 @@ function steps(dir){
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+1);o.start();o.stop(actx.currentTime+1)}catch(e){}}
 function notify(txt){
   beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}
-  try{if('Notification' in window&&Notification.permission=='granted')new Notification('Bus to Eyre Square',{body:txt,tag:'bus'})}catch(e){}
+  try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[400,200,400]};if(swReg)swReg.showNotification('Bus to Eyre Square',o);else new Notification('Bus to Eyre Square',o)}}catch(e){}
 }
 
 let last=null;
@@ -338,6 +355,21 @@ async function pull(){
 }
 $('bKey').onclick=()=>{const v=$('key').value.trim();if(!v)return;store.set('ntakey',v);$('key').value='';clearInterval(keyT);pull();keyT=setInterval(pull,30000)};
 if(store.get('ntakey')){$('liveSt').textContent='Key saved. Connecting…';pull();keyT=setInterval(pull,30000)}
+
+// App install and offline support
+let swReg=null,deferred=null;
+if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const inst=$('inst');
+const hideInst=()=>{inst.hidden=true};
+if(!standalone&&store.get('instX')!='1'){
+  if(ios){inst.hidden=false;$('bInst').hidden=true;$('instTx').innerHTML='<b>Install Galway Bus</b><br>In Safari, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>.'}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;inst.hidden=false;$('bInst').hidden=false});
+}
+$('bInst').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hideInst()};
+$('bInstX').onclick=()=>{store.set('instX','1');hideInst()};
+window.addEventListener('appinstalled',hideInst);
 
 render();setInterval(render,10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
