@@ -54,6 +54,11 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:#9fb1bf;display:inline-block}
 .dot.on{background:#3ddc84;box-shadow:0 0 0 4px #3ddc8444}
 .hero.go{background:#ffd166;color:#2b2000}
+.pace{margin-top:10px;font-size:20px;font-weight:800;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px}
+.pace[hidden],.busnow[hidden],.miss[hidden]{display:none}
+.busnow{margin-top:8px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.busnow button{border:0;background:#fff;color:var(--sea);padding:0 12px;cursor:pointer;min-height:36px;font-size:14px}
+.miss{margin-top:8px;font-size:15px;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px}
 .hero.late{background:var(--r402)}
 .wa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#06301a;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -95,6 +100,9 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <div class="lab" id="hLab"></div>
 <div class="big" id="hBig">–</div>
 <div class="det" id="hDet"></div>
+<div class="pace" id="pace" hidden></div>
+<div class="busnow" id="bnow" hidden><span id="bnTx"></span> <button id="bnMap" data-i="seeMap"></button></div>
+<div class="miss" id="miss" hidden></div>
 <div class="live"><span class="dot" id="lDot"></span><span id="lTx"></span></div>
 </div>
 <a class="wa" id="wa" href="#" hidden></a><button class="cal" id="cal" hidden data-i="cal"></button>
@@ -282,7 +290,12 @@ s4:'Then walk',s4home:'From the Círín na Mara stop it is a 3–5 minute walk h
 o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest or a 411 showing Cúirt an Mhainéir on the front.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.',
 planBtn:'🕒 Plan a time or date',planTitle:'Plan a trip',date:'Date',time:'Time',leaveAfter:'Leave after',arriveBy:'Arrive by',show:'Show buses',backNow:'Back to now',
 planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',walkAt:'Walk to the stop at',cal:'📅 Add to calendar',noBus:'No bus fits that time',
-hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus'},
+hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus',
+pRelax:'😌 No need to go yet. Relax.',pReady:'👟 Get ready to leave.',pSlow:'🚶 Walk slowly, you have time.',pNorm:'🚶 Walk at a normal pace.',pFast:'💨 Walk fast!',pRun:'🏃‍♀️ Run! You can just make it.',
+bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
+pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
+busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
+lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
 ml:{title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
@@ -313,7 +326,12 @@ s4:'പിന്നെ നടക്കുക',s4home:'Círín na Mara സ്റ�
 o1:'{stop}-ലെ സ്റ്റോപ്പിലേക്ക് പോകുക',o1t:'മുന്നിൽ Seacrest എന്നെഴുതിയ 402 അല്ലെങ്കിൽ Cúirt an Mhainéir എന്നെഴുതിയ 411 നോക്കുക.',o3:'Círín na Mara (Seacrest)-ൽ ഇറങ്ങുക',o3t:'402-ൽ ഇത് അവസാന സ്റ്റോപ്പാണ്.',
 planBtn:'🕒 സമയം / തീയതി തിരഞ്ഞെടുക്കുക',planTitle:'യാത്ര പ്ലാൻ ചെയ്യുക',date:'തീയതി',time:'സമയം',leaveAfter:'ഈ സമയത്തിന് ശേഷം പോകാൻ',arriveBy:'ഈ സമയത്തിനകം എത്താൻ',show:'ബസുകൾ കാണിക്കുക',backNow:'ഇപ്പോഴത്തേക്ക്',
 planFor:'പ്ലാൻ: {d}, {m} {t}',leaveAt:'വീട്ടിൽ നിന്ന് ഇറങ്ങേണ്ടത്',leaveAtShort:'ഇറങ്ങേണ്ടത്',walkAt:'സ്റ്റോപ്പിലേക്ക് നടക്കേണ്ടത്',cal:'📅 കലണ്ടറിൽ ചേർക്കുക',noBus:'ആ സമയത്തിന് പറ്റിയ ബസില്ല',
-hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി'}};
+hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി',
+pRelax:'😌 ഇപ്പോൾ പോകേണ്ട. വിശ്രമിക്കൂ.',pReady:'👟 ഇറങ്ങാൻ തയ്യാറാകൂ.',pSlow:'🚶 പതുക്കെ നടന്നാൽ മതി, സമയമുണ്ട്.',pNorm:'🚶 സാധാരണ വേഗത്തിൽ നടക്കുക.',pFast:'💨 വേഗം നടക്കൂ!',pRun:'🏃‍♀️ ഓടൂ! ഓടിയാൽ കിട്ടും.',
+bigSlow:'പതുക്കെ നടക്കൂ',bigNorm:'ഇപ്പോൾ നടക്കൂ',bigFast:'വേഗം നടക്കൂ',bigRun:'ഓടൂ!',
+pMiss:'✋ {t}-ന്റെ {r} ബസിനായി ഓടേണ്ട, അത് കിട്ടില്ല. അടുത്തത്: {t2}-ന് {r2}.',
+busAt:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സ്റ്റോപ്പിൽ നിന്ന് {d} അകലെ{late}.',busComing:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, Seacrest-ലേക്ക് വരുന്നു{late}.',busEast:'📍 നിങ്ങളുടെ 402 Merlin Park ഭാഗത്താണ്, Eyre Square-ൽ നിന്ന് {d} അകലെ{late}.',
+lateS:', {n} മിനിറ്റ് വൈകി',onS:', കൃത്യസമയം',no411:'📍 411-ന് ലൈവ് ലൊക്കേഷൻ ഇല്ല. സമയം ടൈംടേബിളിൽ നിന്നാണ്.',seeMap:'മാപ്പിൽ കാണുക',mAway:'{n} മീ',kmAway:'{n} കി.മീ'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('lang')||'ml';
 const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
@@ -353,6 +371,7 @@ const PL=[
 {id:'west',name:'Westside Shopping Centre',ll:[53.2748,-9.0700],f402:null,f411:.67,xw:1,stop402:'',stop411:'Westside Centre'}];
 const HOME=[53.2640,-9.1130];
 const STOP={in402:['Círín na Mara','522341',53.26211,-9.112869],in411:['Círín na Mara','13668',53.26246,-9.11471],out402:['Eyre Square','523011',53.27385,-9.0497],out411:['Eyre Square (City Direct)','',53.27489,-9.050031]};
+const N402=['Círín na Mara','Seanghort','Gentian Hill','Knocknacarra Road','Kingston Gardens','Manor Drive','Shantalla','Maunsells Road','Colmcille Road','Costello Road','University Hospital','University of Galway','Galway Cathedral','St Francis Street','Eyre Square'];
 const R402=[[53.26211,-9.11287],[53.26087,-9.10933],[53.2600,-9.1040],[53.2598,-9.0985],[53.2612,-9.0905],[53.2628,-9.0850],[53.2655,-9.0780],[53.2668,-9.0735],[53.2690,-9.0715],[53.2715,-9.0700],[53.2755,-9.0665],[53.2770,-9.0620],[53.2752,-9.0580],[53.2743,-9.0530],[53.2742,-9.0485]];
 const R411=[[53.26246,-9.11471],[53.2635,-9.1105],[53.2655,-9.1060],[53.2668,-9.1010],[53.2675,-9.0965],[53.2685,-9.0920],[53.2695,-9.0880],[53.2710,-9.0840],[53.2725,-9.0800],[53.2735,-9.0770],[53.2740,-9.0735],[53.2750,-9.0690],[53.2762,-9.0660],[53.2770,-9.0625],[53.2752,-9.0580],[53.2743,-9.0530],[53.27489,-9.05003]];
 
@@ -433,6 +452,40 @@ function notify(txt){
   try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[400,200,400]};if(swReg)swReg.showNotification(t('title'),o);else new Notification(t('title'),o)}}catch(e){}
 }
 
+// ---------- Pace, missed bus, where the bus is ----------
+const far=d=>d<1000?t('mAway',{n:Math.round(d/10)*10}):t('kmAway',{n:(d/1000).toFixed(1)});
+function paceLines(x,c,dir,all){
+  const pc=$('pace'),ms=$('miss'),bn=$('bnow');pc.hidden=ms.hidden=bn.hidden=true;
+  if(!x||(c.planned&&!c.today))return;
+  const toDep=x.dep2-c.real,sl=toDep-x.w,li=x.leave-c.real;
+  pc.textContent=li>10?t('pRelax'):li>1?t('pReady'):sl>3?t('pSlow'):sl>=1?t('pNorm'):sl>=0?t('pFast'):t('pRun');pc.hidden=false;
+  // a bus she can no longer catch, even running
+  const gone=all.filter(y=>y.dep2>c.real&&y.dep2<x.dep2&&y.dep2-c.real<y.w/2.2).pop();
+  if(gone){ms.textContent=t('pMiss',{r:gone.r,t:fmt(gone.dep2),r2:x.r,t2:fmt(x.dep2)});ms.hidden=false}
+  // live position of the bus for this trip
+  if(x.r=='411'){$('bnTx').textContent=t('no411');$('bnMap').hidden=true;bn.hidden=false;return}
+  const b=findBus(x,dir);if(!b)return;
+  const lateTx=b.delay>=1.5?t('lateS',{n:Math.round(b.delay)}):t('onS');
+  const near=N402[R402.reduce((bi,q,i)=>dist(b.lat,b.lon,q[0],q[1])<dist(b.lat,b.lon,R402[bi][0],R402[bi][1])?i:bi,0)];
+  const EY=STOP.out402;let txt;
+  if(b.lon>EY[3]+0.002)txt=t('busEast',{d:far(dist(b.lat,b.lon,EY[2],EY[3])),late:lateTx});
+  else if(b.kind=='coming')txt=t('busComing',{p:nm(near),late:lateTx});
+  else{const bp=dir=='in'?[STOP.in402[2],STOP.in402[3]]:(PLC().f402==1?[EY[2],EY[3]]:PLC().ll);txt=t('busAt',{p:nm(near),d:far(dist(b.lat,b.lon,bp[0],bp[1])),late:lateTx})}
+  $('bnTx').textContent=txt;$('bnMap').hidden=!map;bn.hidden=false;
+  $('bnMap').onclick=()=>{if(!map)return;$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([b.lat,b.lon],16)};
+}
+const toSea=b=>/seacrest|shangort|c[ií]r[ií]n/i.test(b.dest);
+function findBus(x,dir){
+  const B=live.buses.filter(b=>b.line=='402');if(!B.length)return null;
+  if(dir=='in'){
+    // already left Seacrest on this trip?
+    if(x.dep2<=clock().min){const r=B.filter(b=>!toSea(b)).sort((a,b)=>a.lon-b.lon)[0];return r?{...r,kind:'at'}:null}
+    // otherwise: the bus now driving out to Seacrest will come back as her bus
+    const r=B.filter(toSea).sort((a,b)=>a.lon-b.lon)[0];return r?{...r,kind:'coming'}:null}
+  const P=PLC(),bl=P.f402==1?STOP.out402[3]:P.ll[1];
+  const r=B.filter(b=>toSea(b)&&b.lon>=bl-0.0008).sort((a,b)=>a.lon-b.lon)[0];return r?{...r,kind:'at'}:null;
+}
+
 // ---------- Main render ----------
 let last=null;
 function render(){
@@ -441,7 +494,7 @@ function render(){
   const wk=$('wk'),hol=c.planned&&/-(12-2[4-7]|12-31|01-01)$/.test(plan.date);wk.hidden=!(hol||c.day=='Sat'||c.day=='Sun');wk.textContent=hol?t('hol'):c.day=='Sun'?t('sun'):t('sat');
   $('pbar').hidden=!c.planned;$('cal').hidden=!c.planned;
   if(c.planned){const dl=new Intl.DateTimeFormat(lang=='ml'?'ml-IN':'en-IE',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(plan.date+'T12:00:00Z'));$('pbTx').textContent=t('planFor',{d:dl,t:plan.time,m:plan.mode=='arrive'?t('arriveBy'):t('leaveAfter')})}
-  const all=trips(dir);let ok=all.filter(x=>x.leave>=c.min-1);
+  const all=trips(dir);let ok=c.planned?all.filter(x=>x.leave>=c.min-1):all.filter(x=>x.dep2-c.real>=x.w/2.2);
   if(c.planned&&plan.mode=='arrive'){const a=all.filter(x=>x.arr2<=c.min).sort((p,q)=>q.dep2-p.dep2);ok=a.length?[a[0]].concat(all.filter(x=>x.dep2>a[0].dep2)):[]}
   calTrip=ok[0]||null;
   const hero=$('hero');hero.className='hero';
@@ -450,16 +503,17 @@ function render(){
     const x=ok[0],li=x.leave-c.real;
     if(c.planned&&!(c.today&&li<=60&&li>-1)){$('hLab').textContent=dir=='in'?t('leaveAt'):t('walkAt');$('hBig').textContent=fmt(x.leave)}
     else{$('hLab').textContent=dir=='in'?t('leaveHome'):t('walkStop');
-    if(li<=0.5){$('hBig').textContent=t('goNow');hero.classList.add('late')}
+    if(li<=0.5){const sl=x.dep2-c.real-x.w;$('hBig').textContent=sl>3?t('bigSlow'):sl>=1?t('bigNorm'):sl>=0?t('bigFast'):t('bigRun');hero.classList.add(sl>=1?'go':'late')}
     else{$('hBig').textContent=dur(Math.ceil(li));if(li<=buf)hero.classList.add('go')}}
     $('hDet').innerHTML=`<span class="b b${x.r}">${x.r}</span> `+esc(t('det',{r:'',t:fmt(x.dep2),stop:nm(x.stop)+(x.num?' ('+t('stop')+' '+x.num+')':''),w:x.w,to:dir=='in'?nm(P.name):nm('Seacrest'),a:fmt(x.arr2)}))+(x.late>=2?` <span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:'');
     const id=x.id;
     if(alerts&&c.today&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`${x.r} · ${fmt(x.dep2)} · ${x.stop} · ${x.w} ${t('walk')}`)}
+    paceLines(x,c,dir,all);
     const msg=t('waMsg',{r:x.r,t:fmt(x.dep2),from:dir=='in'?nm('Seacrest'):nm(x.stop),to:dir=='in'?nm(P.name):nm('Seacrest (home)'),a:fmt(x.arr2+(dir=='out'?4:0))});
     const ph=(store.get('phone')||'').replace(/[^0-9]/g,'');
     wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
-  }else if(c.planned){$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
-  else{$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
+  }else if(c.planned){paceLines(null,c,dir,all);$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
+  else{paceLines(null,c,dir,all);$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
   // live status line
   const dot=$('lDot'),lt=$('lTx');
   if(live.ok===false){dot.className='dot';lt.textContent=t('liveOff')}
