@@ -179,6 +179,8 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .bus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font:800 11px Figtree,sans-serif;border:3px solid #fff;box-shadow:0 1px 4px #0006}
 .bus.lv{border-color:#3ddc84;box-shadow:0 0 0 4px #3ddc8466}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e844}
+.pick{margin-top:10px;border:0;background:var(--sea);color:#fff;padding:0 16px;cursor:pointer;width:100%}
+.pick.on{background:#ffd166;color:#2b2000}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
@@ -191,6 +193,8 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <span><i style="background:#3ddc84"></i><span data-i="lgLive"></span></span>
 <span><i style="background:#1a73e8"></i><span data-i="lgYou"></span></span>
 </div>
+<button id="bPick" class="pick" data-i="pickHome"></button>
+<p class="small" id="pickSt"></p>
 <p class="small" data-i="mapNote"></p>
 </section>
 
@@ -320,7 +324,7 @@ planBtn:'🕒 Plan a time or date',planTitle:'Plan a trip',date:'Date',time:'Tim
 planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',walkAt:'Walk to the stop at',cal:'📅 Add to calendar',noBus:'No bus fits that time',
 hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus',
 s1x:'Walk {w} min to {stop}, the nearest stop for this bus.',s4x:'Then {n} min walk to {to}.',s4hx:'Then about {n} min walk home to 66 The Rise.',
-lineH:'Stops on your bus',getOn:'Get on here',getOff:'Get off here',busHere:'🚌 Bus is here',
+lineH:'Stops on your bus',pickHome:'🏠 Pick home on the map',pickNow:'Now tap your house on the map (zoom in first)',pickDone:'Home saved at {ll}.',getOn:'Get on here',getOff:'Get off here',busHere:'🚌 Bus is here',
 setHome:'📍 Set home here (tap when you are at home)',homeSaved:'Home is saved. Walking times start from here.',homeNeedLoc:'Turn on location first, then tap again.',homeApprox:'Home is set next to No 64 The Rise. Tap the button at home to make it exact.',myStop411:'My stop for the 411 (into town)',myStop402:'My stop for the 402 (into town)',autoStop:'Automatic (nearest stop)',
 pRelax:'😌 No need to go yet. Relax.',pReady:'👟 Get ready to leave.',pSlow:'🚶 Walk slowly, you have time.',pNorm:'🚶 Walk at a normal pace.',pFast:'💨 Walk fast!',pRun:'🏃‍♀️ Run! You can just make it.',
 bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
@@ -359,7 +363,7 @@ planBtn:'🕒 സമയം / തീയതി തിരഞ്ഞെടുക്�
 planFor:'പ്ലാൻ: {d}, {m} {t}',leaveAt:'വീട്ടിൽ നിന്ന് ഇറങ്ങേണ്ടത്',leaveAtShort:'ഇറങ്ങേണ്ടത്',walkAt:'സ്റ്റോപ്പിലേക്ക് നടക്കേണ്ടത്',cal:'📅 കലണ്ടറിൽ ചേർക്കുക',noBus:'ആ സമയത്തിന് പറ്റിയ ബസില്ല',
 hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി',
 s1x:'{stop}-ലേക്ക് {w} മിനിറ്റ് നടക്കുക. ഈ ബസിന് ഏറ്റവും അടുത്തുള്ള സ്റ്റോപ്പ് ഇതാണ്.',s4x:'പിന്നെ {to}-ലേക്ക് {n} മിനിറ്റ് നടത്തം.',s4hx:'പിന്നെ 66 ദ റൈസ് (66 The Rise)-ലേക്ക് ഏകദേശം {n} മിനിറ്റ് നടത്തം.',
-lineH:'നിങ്ങളുടെ ബസിന്റെ സ്റ്റോപ്പുകൾ',getOn:'ഇവിടെ കയറുക',getOff:'ഇവിടെ ഇറങ്ങുക',busHere:'🚌 ബസ് ഇവിടെ',
+lineH:'നിങ്ങളുടെ ബസിന്റെ സ്റ്റോപ്പുകൾ',pickHome:'🏠 മാപ്പിൽ വീട് തിരഞ്ഞെടുക്കുക',pickNow:'ഇനി മാപ്പിൽ നിങ്ങളുടെ വീട്ടിൽ തൊടുക (ആദ്യം സൂം ചെയ്യുക)',pickDone:'വീട് സേവ് ചെയ്തു: {ll}.',getOn:'ഇവിടെ കയറുക',getOff:'ഇവിടെ ഇറങ്ങുക',busHere:'🚌 ബസ് ഇവിടെ',
 setHome:'📍 ഇതാണ് വീട് (വീട്ടിലായിരിക്കുമ്പോൾ അമർത്തുക)',homeSaved:'വീട് സേവ് ചെയ്തു. നടത്ത സമയം ഇനി ഇവിടെ നിന്ന് കണക്കാക്കും.',homeNeedLoc:'ആദ്യം ലൊക്കേഷൻ ഓണാക്കി വീണ്ടും അമർത്തുക.',homeApprox:'വീട് No 64 The Rise-ന്റെ അടുത്തായി സെറ്റ് ചെയ്തിരിക്കുന്നു. കൃത്യമാക്കാൻ വീട്ടിൽ വെച്ച് ബട്ടൺ അമർത്തുക.',myStop411:'411-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',myStop402:'402-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',autoStop:'ഓട്ടോമാറ്റിക് (ഏറ്റവും അടുത്ത സ്റ്റോപ്പ്)',
 pRelax:'😌 ഇപ്പോൾ പോകേണ്ട. വിശ്രമിക്കൂ.',pReady:'👟 ഇറങ്ങാൻ തയ്യാറാകൂ.',pSlow:'🚶 പതുക്കെ നടന്നാൽ മതി, സമയമുണ്ട്.',pNorm:'🚶 സാധാരണ വേഗത്തിൽ നടക്കുക.',pFast:'💨 വേഗം നടക്കൂ!',pRun:'🏃‍♀️ ഓടൂ! ഓടിയാൽ കിട്ടും.',
 bigSlow:'പതുക്കെ നടക്കൂ',bigNorm:'ഇപ്പോൾ നടക്കൂ',bigFast:'വേഗം നടക്കൂ',bigRun:'ഓടൂ!',
@@ -725,6 +729,12 @@ $('ph').value=store.get('phone')||'';
 function stopSel(){for(const r of ['411','402']){const el=$('s'+r),v=store.get('stop'+r)||'';
   el.innerHTML=`<option value="">${esc(t('autoStop'))}</option>`+NEAR_HOME['in'+r].map(c=>`<option value="${c}">${esc(nm(STOPS[c][0]))} · ${walkM(HOME,SLL(c))} ${esc(t('walk'))}</option>`).join('');el.value=v;
   el.onchange=()=>{store.set('stop'+r,el.value);render()}}}
+// pick home by tapping the map
+let picking=false;
+$('bPick').onclick=()=>{if(!map)return;picking=!picking;$('bPick').classList.toggle('on',picking);$('bPick').textContent=picking?t('pickNow'):t('pickHome');$('pickSt').textContent='';
+  if(picking){map.setView(HOME,18);$('map').scrollIntoView({behavior:'smooth',block:'center'})}};
+if(map)map.on('click',e=>{if(!picking)return;picking=false;HOME=[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)];homeSet=true;store.set('home',JSON.stringify(HOME));
+  $('bPick').classList.remove('on');$('bPick').textContent=t('pickHome');$('pickSt').textContent=t('pickDone',{ll:HOME.join(', ')});$('homeSt').textContent=t('homeSaved');stopSel();render()});
 $('bHome').onclick=()=>{if(!pos){$('homeSt').textContent=t('homeNeedLoc');locate();return}HOME=[pos[0],pos[1]];homeSet=true;store.set('home',JSON.stringify(HOME));$('homeSt').textContent=t('homeSaved');stopSel();render()};
 $('bPh').onclick=()=>{store.set('phone',$('ph').value.trim());$('phSt').textContent=t('saved');render()};
 
