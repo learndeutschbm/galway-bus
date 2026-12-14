@@ -258,6 +258,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .tt div b{font-size:18px;font-family:Figtree,sans-serif}
 .tt .past{opacity:.38}
 .set{display:grid;gap:8px;max-width:420px}
+.set select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
 .set input{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
 .set button{border:0;background:var(--sea);color:#fff;cursor:pointer}
 </style>
@@ -274,6 +275,8 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 <input id="ph" type="tel" inputmode="tel" placeholder="+353 87 123 4567" autocomplete="tel">
 <button id="bPh" data-i="save"></button>
 <span class="small" id="phSt"></span>
+<label for="s411" data-i="myStop411"></label><select id="s411"></select>
+<label for="s402" data-i="myStop402"></label><select id="s402"></select>
 <button id="bHome" data-i="setHome"></button>
 <span class="small" id="homeSt"></span>
 </div>
@@ -318,7 +321,7 @@ planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',
 hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus',
 s1x:'Walk {w} min to {stop}, the nearest stop for this bus.',s4x:'Then {n} min walk to {to}.',s4hx:'Then about {n} min walk home to 66 The Rise.',
 lineH:'Stops on your bus',getOn:'Get on here',getOff:'Get off here',busHere:'🚌 Bus is here',
-setHome:'📍 Set home here (tap when you are at home)',homeSaved:'Home is saved. Walking times start from here.',homeNeedLoc:'Turn on location first, then tap again.',homeApprox:'Home on the map is approximate until you tap the button at home.',
+setHome:'📍 Set home here (tap when you are at home)',homeSaved:'Home is saved. Walking times start from here.',homeNeedLoc:'Turn on location first, then tap again.',homeApprox:'Home is set next to No 64 The Rise. Tap the button at home to make it exact.',myStop411:'My stop for the 411 (into town)',myStop402:'My stop for the 402 (into town)',autoStop:'Automatic (nearest stop)',
 pRelax:'😌 No need to go yet. Relax.',pReady:'👟 Get ready to leave.',pSlow:'🚶 Walk slowly, you have time.',pNorm:'🚶 Walk at a normal pace.',pFast:'💨 Walk fast!',pRun:'🏃‍♀️ Run! You can just make it.',
 bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
@@ -357,7 +360,7 @@ planFor:'പ്ലാൻ: {d}, {m} {t}',leaveAt:'വീട്ടിൽ നിന
 hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി',
 s1x:'{stop}-ലേക്ക് {w} മിനിറ്റ് നടക്കുക. ഈ ബസിന് ഏറ്റവും അടുത്തുള്ള സ്റ്റോപ്പ് ഇതാണ്.',s4x:'പിന്നെ {to}-ലേക്ക് {n} മിനിറ്റ് നടത്തം.',s4hx:'പിന്നെ 66 ദ റൈസ് (66 The Rise)-ലേക്ക് ഏകദേശം {n} മിനിറ്റ് നടത്തം.',
 lineH:'നിങ്ങളുടെ ബസിന്റെ സ്റ്റോപ്പുകൾ',getOn:'ഇവിടെ കയറുക',getOff:'ഇവിടെ ഇറങ്ങുക',busHere:'🚌 ബസ് ഇവിടെ',
-setHome:'📍 ഇതാണ് വീട് (വീട്ടിലായിരിക്കുമ്പോൾ അമർത്തുക)',homeSaved:'വീട് സേവ് ചെയ്തു. നടത്ത സമയം ഇനി ഇവിടെ നിന്ന് കണക്കാക്കും.',homeNeedLoc:'ആദ്യം ലൊക്കേഷൻ ഓണാക്കി വീണ്ടും അമർത്തുക.',homeApprox:'വീട്ടിൽ വെച്ച് ബട്ടൺ അമർത്തുന്നത് വരെ മാപ്പിലെ വീട് ഏകദേശമാണ്.',
+setHome:'📍 ഇതാണ് വീട് (വീട്ടിലായിരിക്കുമ്പോൾ അമർത്തുക)',homeSaved:'വീട് സേവ് ചെയ്തു. നടത്ത സമയം ഇനി ഇവിടെ നിന്ന് കണക്കാക്കും.',homeNeedLoc:'ആദ്യം ലൊക്കേഷൻ ഓണാക്കി വീണ്ടും അമർത്തുക.',homeApprox:'വീട് No 64 The Rise-ന്റെ അടുത്തായി സെറ്റ് ചെയ്തിരിക്കുന്നു. കൃത്യമാക്കാൻ വീട്ടിൽ വെച്ച് ബട്ടൺ അമർത്തുക.',myStop411:'411-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',myStop402:'402-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',autoStop:'ഓട്ടോമാറ്റിക് (ഏറ്റവും അടുത്ത സ്റ്റോപ്പ്)',
 pRelax:'😌 ഇപ്പോൾ പോകേണ്ട. വിശ്രമിക്കൂ.',pReady:'👟 ഇറങ്ങാൻ തയ്യാറാകൂ.',pSlow:'🚶 പതുക്കെ നടന്നാൽ മതി, സമയമുണ്ട്.',pNorm:'🚶 സാധാരണ വേഗത്തിൽ നടക്കുക.',pFast:'💨 വേഗം നടക്കൂ!',pRun:'🏃‍♀️ ഓടൂ! ഓടിയാൽ കിട്ടും.',
 bigSlow:'പതുക്കെ നടക്കൂ',bigNorm:'ഇപ്പോൾ നടക്കൂ',bigFast:'വേഗം നടക്കൂ',bigRun:'ഓടൂ!',
 pMiss:'✋ {t}-ന്റെ {r} ബസിനായി ഓടേണ്ട, അത് കിട്ടില്ല. അടുത്തത്: {t2}-ന് {r2}.',
@@ -439,7 +442,8 @@ const PL=[
 {id:'uni',name:'University of Galway',ll:[53.2784,-9.0613],in:{'402':'8460B5225601','411':'8460B5225601'},out:{'402':'8460B5230301','411':'8460B5230301'}},
 {id:'uhg',name:'University Hospital Galway',ll:[53.2767,-9.0664],in:{'402':'8460B5225501','411':'8460B5256801'},out:{'402':'8460B5230401','411':'8460B5256501'}},
 {id:'west',name:'Westside Shopping Centre',ll:[53.2758,-9.0752],in:{'411':'8460B5257401'},out:{'411':'8460B5259501'}}];
-let HOME=[53.2655,-9.1123],homeSet=false;
+// 66 The Rise: next door to No 64 (H91 TPP3, 53.265319, -9.110436)
+let HOME=[53.26533,-9.11040],homeSet=false;
 try{const h=JSON.parse(localStorage.getItem('home')||'null');if(h&&h.length==2){HOME=h;homeSet=true}}catch(e){}
 const stopNum=c=>{const q=/^8460B(\d{5})01$/.exec(c);return q?q[1]+'1':''};
 
@@ -467,13 +471,13 @@ const walkM=(a,b)=>{const d=dist(a[0],a[1],b[0],b[1]);return d<40?0:Math.max(1,M
 const SLL=c=>[STOPS[c][1],STOPS[c][2]];
 // Best stops for each trip: get on at the nearest stop, get off where she gets home first
 function legs(dir,r){
-  const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;
+  const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;const pref=store.get('stop'+r);
   const ix=c=>Lk.findIndex(s=>s[0]==c),rows=TTday(ctx().day)[k],ti=ix(tgt);
   if(dir=='in'){
     const from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
-    const C=NEAR_HOME[k].map(c=>({c,i:ix(c),w:walkM(from,SLL(c))})).filter(o=>o.i>=0&&o.i<ti);
+    let C=NEAR_HOME[k].map(c=>({c,i:ix(c),w:walkM(from,SLL(c)),dm:dist(from[0],from[1],STOPS[c][1],STOPS[c][2])})).filter(o=>o.i>=0&&o.i<ti);if(pref&&C.some(o=>o.c==pref))C=C.filter(o=>o.c==pref);
     const after=walkM(SLL(tgt),P.ll);
-    return rows.map(row=>{let best=null;for(const o of C){const d=stopT(k,row,Lk[o.i][1]),lv=d-o.w;if(!best||o.w<best.w||(o.w==best.w&&lv>best.lv+0.01))best={...o,d,lv}}
+    return rows.map(row=>{let best=null;for(const o of C){const d=stopT(k,row,Lk[o.i][1]),lv=d-o.w;if(!best||o.dm<best.dm)best={...o,d,lv}}
       return{r,k,row,dep:best.d,arr:stopT(k,row,Lk[ti][1])+after,w:best.w,b:best.c,bi:best.i,a:tgt,ai:ti,after,stop:STOPS[best.c][0],num:stopNum(best.c),id:k+row[0]}});
   }
   const from=pos&&dist(pos[0],pos[1],STOPS[tgt][1],STOPS[tgt][2])<3000?pos:P.ll,w=walkM(from,SLL(tgt));
@@ -496,7 +500,7 @@ function applyText(){
   document.title=t('title');
   $('buf').options[0].textContent=t('buf3');$('buf').options[1].textContent=t('buf5');
   $('dst').innerHTML=PL.map(x=>`<option value="${x.id}">${esc(nm(x.name))}</option>`).join('');$('dst').value=place;
-  alBtn();instText();if(!pos)$('st').textContent=t('stNoLoc');$('homeSt').textContent=homeSet?t('homeSaved'):t('homeApprox');
+  alBtn();instText();if(!pos)$('st').textContent=t('stNoLoc');$('homeSt').textContent=homeSet?t('homeSaved'):t('homeApprox');stopSel();
   last=null;render();wxShow();
 }
 
@@ -718,7 +722,10 @@ $('dst').onchange=e=>{place=e.target.value;store.set('place',place);render()};
 document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;store.set('mode',mode);render()});
 $('bLang').onclick=()=>{lang=lang=='ml'?'en':'ml';store.set('lang',lang);applyText()};
 $('ph').value=store.get('phone')||'';
-$('bHome').onclick=()=>{if(!pos){$('homeSt').textContent=t('homeNeedLoc');locate();return}HOME=[pos[0],pos[1]];homeSet=true;store.set('home',JSON.stringify(HOME));$('homeSt').textContent=t('homeSaved');render()};
+function stopSel(){for(const r of ['411','402']){const el=$('s'+r),v=store.get('stop'+r)||'';
+  el.innerHTML=`<option value="">${esc(t('autoStop'))}</option>`+NEAR_HOME['in'+r].map(c=>`<option value="${c}">${esc(nm(STOPS[c][0]))} · ${walkM(HOME,SLL(c))} ${esc(t('walk'))}</option>`).join('');el.value=v;
+  el.onchange=()=>{store.set('stop'+r,el.value);render()}}}
+$('bHome').onclick=()=>{if(!pos){$('homeSt').textContent=t('homeNeedLoc');locate();return}HOME=[pos[0],pos[1]];homeSet=true;store.set('home',JSON.stringify(HOME));$('homeSt').textContent=t('homeSaved');stopSel();render()};
 $('bPh').onclick=()=>{store.set('phone',$('ph').value.trim());$('phSt').textContent=t('saved');render()};
 
 // ---------- Planner ----------
