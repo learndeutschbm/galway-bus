@@ -148,7 +148,24 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 </style>
 <section>
 <h2 data-i="nextBuses"></h2>
+<p class="small" data-i="tapBus"></p>
 <div class="list" id="list"></div>
+</section>
+
+<style>
+.near{display:grid;gap:10px}
+.st2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.st2 .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.st2 .h b{font-size:16px}.st2 .h span{font-size:13px;color:var(--mute)}
+.st2 .d{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.st2 .d i{font-style:normal;color:var(--mute)}
+.st2 .d b{font-family:Figtree,sans-serif}
+.row{cursor:pointer}.row.sel{outline:3px solid #ffd166;outline-offset:-1px}
+</style>
+<section>
+<h2 data-i="nearH"></h2>
+<p class="small" data-i="nearNote"></p>
+<div class="near" id="near"></div>
 </section>
 
 <style>
@@ -324,7 +341,8 @@ planBtn:'🕒 Plan a time or date',planTitle:'Plan a trip',date:'Date',time:'Tim
 planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',walkAt:'Walk to the stop at',cal:'📅 Add to calendar',noBus:'No bus fits that time',
 hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus',
 s1x:'Walk {w} min to {stop}, the nearest stop for this bus.',s4x:'Then {n} min walk to {to}.',s4hx:'Then about {n} min walk home to 66 The Rise.',
-lineH:'Stops on your bus',pickHome:'🏠 Pick home on the map',pickNow:'Now tap your house on the map (zoom in first)',pickDone:'Home saved at {ll}.',getOn:'Get on here',getOff:'Get off here',busHere:'🚌 Bus is here',
+lineH:'Stops on your bus',tapBus:'Tap a bus to see where it is right now.',nearH:'Stops near home',nearNote:'Both sides of the road: buses going to town and buses coming home. Tap a stop to see it on the map.',
+dTown:'to town',dHome:'towards home',none:'no more today',busNow:'{r} is now near {p}',busNot:'{r} has not started yet. It leaves {p} at {t}.',busDone:'{r} has finished this trip.',reach:'Reaches {stop} at {t} (in {n} min).',reachPast:'Passed {stop} at {t}.',liveTag:'Live GPS',estTag:'Estimated from the timetable',pickHome:'🏠 Pick home on the map',pickNow:'Now tap your house on the map (zoom in first)',pickDone:'Home saved at {ll}.',getOn:'Get on here',getOff:'Get off here',busHere:'🚌 Bus is here',
 setHome:'📍 Set home here (tap when you are at home)',homeSaved:'Home is saved. Walking times start from here.',homeNeedLoc:'Turn on location first, then tap again.',homeApprox:'Home is set next to No 64 The Rise. Tap the button at home to make it exact.',myStop411:'My stop for the 411 (into town)',myStop402:'My stop for the 402 (into town)',autoStop:'Automatic (nearest stop)',
 pRelax:'😌 No need to go yet. Relax.',pReady:'👟 Get ready to leave.',pSlow:'🚶 Walk slowly, you have time.',pNorm:'🚶 Walk at a normal pace.',pFast:'💨 Walk fast!',pRun:'🏃‍♀️ Run! You can just make it.',
 bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
@@ -363,7 +381,8 @@ planBtn:'🕒 സമയം / തീയതി തിരഞ്ഞെടുക്�
 planFor:'പ്ലാൻ: {d}, {m} {t}',leaveAt:'വീട്ടിൽ നിന്ന് ഇറങ്ങേണ്ടത്',leaveAtShort:'ഇറങ്ങേണ്ടത്',walkAt:'സ്റ്റോപ്പിലേക്ക് നടക്കേണ്ടത്',cal:'📅 കലണ്ടറിൽ ചേർക്കുക',noBus:'ആ സമയത്തിന് പറ്റിയ ബസില്ല',
 hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി',
 s1x:'{stop}-ലേക്ക് {w} മിനിറ്റ് നടക്കുക. ഈ ബസിന് ഏറ്റവും അടുത്തുള്ള സ്റ്റോപ്പ് ഇതാണ്.',s4x:'പിന്നെ {to}-ലേക്ക് {n} മിനിറ്റ് നടത്തം.',s4hx:'പിന്നെ 66 ദ റൈസ് (66 The Rise)-ലേക്ക് ഏകദേശം {n} മിനിറ്റ് നടത്തം.',
-lineH:'നിങ്ങളുടെ ബസിന്റെ സ്റ്റോപ്പുകൾ',pickHome:'🏠 മാപ്പിൽ വീട് തിരഞ്ഞെടുക്കുക',pickNow:'ഇനി മാപ്പിൽ നിങ്ങളുടെ വീട്ടിൽ തൊടുക (ആദ്യം സൂം ചെയ്യുക)',pickDone:'വീട് സേവ് ചെയ്തു: {ll}.',getOn:'ഇവിടെ കയറുക',getOff:'ഇവിടെ ഇറങ്ങുക',busHere:'🚌 ബസ് ഇവിടെ',
+lineH:'നിങ്ങളുടെ ബസിന്റെ സ്റ്റോപ്പുകൾ',tapBus:'ബസ് ഇപ്പോൾ എവിടെയാണെന്ന് കാണാൻ ബസിൽ തൊടുക.',nearH:'വീടിനടുത്തുള്ള സ്റ്റോപ്പുകൾ',nearNote:'റോഡിന്റെ രണ്ട് വശവും: ടൗണിലേക്ക് പോകുന്ന ബസുകളും വീട്ടിലേക്ക് വരുന്ന ബസുകളും. മാപ്പിൽ കാണാൻ സ്റ്റോപ്പിൽ തൊടുക.',
+dTown:'ടൗണിലേക്ക്',dHome:'വീട്ടിലേക്ക്',none:'ഇന്ന് ഇനിയില്ല',busNow:'{r} ഇപ്പോൾ {p} അടുത്താണ്',busNot:'{r} ഇതുവരെ പുറപ്പെട്ടിട്ടില്ല. {t}-ന് {p}-ൽ നിന്ന് പുറപ്പെടും.',busDone:'{r} ഈ യാത്ര പൂർത്തിയാക്കി.',reach:'{stop}-ൽ {t}-ന് എത്തും ({n} മിനിറ്റിൽ).',reachPast:'{t}-ന് {stop} കടന്നുപോയി.',liveTag:'ലൈവ് GPS',estTag:'ടൈംടേബിൾ അനുസരിച്ചുള്ള ഏകദേശ സ്ഥാനം',pickHome:'🏠 മാപ്പിൽ വീട് തിരഞ്ഞെടുക്കുക',pickNow:'ഇനി മാപ്പിൽ നിങ്ങളുടെ വീട്ടിൽ തൊടുക (ആദ്യം സൂം ചെയ്യുക)',pickDone:'വീട് സേവ് ചെയ്തു: {ll}.',getOn:'ഇവിടെ കയറുക',getOff:'ഇവിടെ ഇറങ്ങുക',busHere:'🚌 ബസ് ഇവിടെ',
 setHome:'📍 ഇതാണ് വീട് (വീട്ടിലായിരിക്കുമ്പോൾ അമർത്തുക)',homeSaved:'വീട് സേവ് ചെയ്തു. നടത്ത സമയം ഇനി ഇവിടെ നിന്ന് കണക്കാക്കും.',homeNeedLoc:'ആദ്യം ലൊക്കേഷൻ ഓണാക്കി വീണ്ടും അമർത്തുക.',homeApprox:'വീട് No 64 The Rise-ന്റെ അടുത്തായി സെറ്റ് ചെയ്തിരിക്കുന്നു. കൃത്യമാക്കാൻ വീട്ടിൽ വെച്ച് ബട്ടൺ അമർത്തുക.',myStop411:'411-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',myStop402:'402-ന് എന്റെ സ്റ്റോപ്പ് (ടൗണിലേക്ക്)',autoStop:'ഓട്ടോമാറ്റിക് (ഏറ്റവും അടുത്ത സ്റ്റോപ്പ്)',
 pRelax:'😌 ഇപ്പോൾ പോകേണ്ട. വിശ്രമിക്കൂ.',pReady:'👟 ഇറങ്ങാൻ തയ്യാറാകൂ.',pSlow:'🚶 പതുക്കെ നടന്നാൽ മതി, സമയമുണ്ട്.',pNorm:'🚶 സാധാരണ വേഗത്തിൽ നടക്കുക.',pFast:'💨 വേഗം നടക്കൂ!',pRun:'🏃‍♀️ ഓടൂ! ഓടിയാൽ കിട്ടും.',
 bigSlow:'പതുക്കെ നടക്കൂ',bigNorm:'ഇപ്പോൾ നടക്കൂ',bigFast:'വേഗം നടക്കൂ',bigRun:'ഓടൂ!',
@@ -581,6 +600,44 @@ function findBus(x,dir){
   const r=B.filter(b=>toSea(b)&&b.lon>=bl-0.0008).sort((a,b)=>a.lon-b.lon)[0];return r?{...r,kind:'at'}:null;
 }
 
+// ---------- Tap a bus: where is it now ----------
+let selId=null,lastAll=[];
+function busWhere(x,dir){
+  const now=clock().min,Lk=LINES[x.k],tm=Lk.map(s=>stopT(x.k,x.row,s[1])+x.late);
+  // live GPS for the next 402
+  if(x.r=='402'&&live.ok){const nx=lastAll.find(y=>y.r=='402'&&y.dep2>=now-1&&y.k==x.k);
+    if(nx&&nx.id==x.id){const b=findBus(x,dir);if(b)return{ll:[b.lat,b.lon],live:true,tm,kind:b.kind}}}
+  if(now<tm[0])return{ll:SLL(Lk[0][0]),start:true,tm};
+  if(now>tm[tm.length-1])return{ll:SLL(Lk[Lk.length-1][0]),done:true,tm};
+  return{ll:posAt(x.k,x.row,now-x.late),tm};
+}
+function nearestOn(Lk,ll){return Lk.reduce((b,s)=>dist(ll[0],ll[1],STOPS[s[0]][1],STOPS[s[0]][2])<dist(ll[0],ll[1],STOPS[b[0]][1],STOPS[b[0]][2])?s:b,Lk[0])[0]}
+function showBus(x,dir){
+  if(!x||!map)return;const w=busWhere(x,dir);if(!w||!w.ll)return;
+  const Lk=LINES[x.k],now=clock().min,mine=x.bi,tB=w.tm[mine];
+  let h=`<b>${x.r}</b> · ${esc(w.live?t('liveTag'):t('estTag'))}<br>`;
+  if(w.start)h+=esc(t('busNot',{r:x.r,p:nm(STOPS[Lk[0][0]][0]),t:fmt(w.tm[0])}));
+  else if(w.done)h+=esc(t('busDone',{r:x.r}));
+  else h+=esc(t('busNow',{r:x.r,p:nm(STOPS[nearestOn(Lk,w.ll)][0])}));
+  h+='<br>'+esc(tB>=now?t('reach',{stop:nm(STOPS[x.b][0]),t:fmt(tB),n:Math.max(0,Math.round(tB-now))}):t('reachPast',{stop:nm(STOPS[x.b][0]),t:fmt(tB)}));
+  $('map').scrollIntoView({behavior:'smooth',block:'center'});
+  map.setView(w.ll,16);L.popup({maxWidth:260}).setLatLng(w.ll).setContent(h).openOn(map);
+}
+
+// ---------- Stops near home, both sides of the road ----------
+function nearBoard(c){
+  const now=c.planned?c.min:c.real,T=TTday(c.day),from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
+  const codes=[...new Set(Object.values(NEAR_HOME).flat())];
+  const rows=codes.map(cd=>{const d=dist(from[0],from[1],STOPS[cd][1],STOPS[cd][2]),parts=[];
+    for(const k of ['in402','in411','out402','out411']){if(!NEAR_HOME[k].includes(cd))continue;const i=LINES[k].findIndex(s=>s[0]==cd);if(i<0)continue;
+      const off=LINES[k][i][1],nx=T[k].map(row=>stopT(k,row,off)+(live.adj[k+row[0]]||0)).filter(v=>v>=now-0.5).sort((a,b)=>a-b).slice(0,3);
+      parts.push({r:k.slice(-3),dir:k.startsWith('in')?'dTown':'dHome',nx})}
+    return{cd,d,parts}}).filter(o=>o.parts.length&&o.d<=800).sort((a,b)=>a.d-b.d);
+  $('near').innerHTML=rows.map(o=>`<div class="st2" data-c="${o.cd}"><div class="h"><b>${esc(nm(STOPS[o.cd][0]))}</b><span>${stopNum(o.cd)?esc(t('stop'))+' '+stopNum(o.cd)+' · ':''}${Math.round(o.d)} m · ${walkM(from,SLL(o.cd))} ${esc(t('walk'))}</span></div>
+    <div class="d">${o.parts.map(q=>`<span><span class="b b${q.r}">${q.r}</span> <i>${esc(t(q.dir))}</i> ${q.nx.length?q.nx.map(v=>`<b>${fmt(v)}</b>`).join(' '):esc(t('none'))}</span>`).join('')}</div></div>`).join('');
+  $('near').querySelectorAll('.st2').forEach(el=>el.onclick=()=>{const s=STOPS[el.dataset.c];if(map){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17);L.popup().setLatLng([s[1],s[2]]).setContent(esc(nm(s[0]))).openOn(map)}});
+}
+
 // ---------- Main render ----------
 let last=null;
 function render(){
@@ -619,8 +676,10 @@ function render(){
   const shown=(c.planned&&plan.mode=='arrive'&&ok[0]?all.filter(x=>x.dep2>=ok[0].dep2-35):all.filter(x=>x.dep2>=c.min-2)).slice(0,6);
   $('list').innerHTML=shown.map(x=>{const li=c.planned&&!c.today?999999:Math.ceil(x.leave-c.real);
     const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
-    return `<div class="row${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
-  steps(dir,ok[0]||null);lineList(ok[0]||null,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
+    return `<div data-id="${x.id}" class="row${x.id==selId?' sel':''}${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
+  lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;render();showBus(lastAll.find(y=>y.id==selId),dir)});
+  const sel=all.find(y=>y.id==selId)||ok[0]||null;nearBoard(c);
+  steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(clock().min,ok[0]||null);
 }
