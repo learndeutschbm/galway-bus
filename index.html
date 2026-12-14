@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,81 +12,95 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bus to Eyre Square</title>
-<meta name="claude:search" content="A phone bus helper for the 402 and 411 buses between Knocknacarra (Seacrest, Shangort Road) and Eyre Square in Galway. It uses the phone's location to work out the walk to the stop, counts down to when to leave home, alerts a few minutes before, and shows a map, fares and today's timetable. Looks like a transit app with a deep sea-blue header and red and green route badges.">
+<meta name="claude:search" content="A phone bus helper for the 402 and 411 buses between Knocknacarra (Seacrest, Shangort Road) and Eyre Square and other places in Galway, in Malayalam and English. It shows when to leave home using the phone's location and live bus delays, alerts a few minutes before, shows the weather, and can send a WhatsApp message about the trip. Looks like a transit app with a deep sea-blue header and red and green route badges.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f9,#0c1620);--card:light-dark(#fff,#13212e);--ink:light-dark(#0f1c26,#e9f0f5);--mute:light-dark(#5a6b78,#9fb1bf);--sea:#0b3d5c;--r402:#d0202f;--r411:#00875a;--line:light-dark(#dde5eb,#223444)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{line-height:1.05;margin:0}h2{font-size:24px;margin-bottom:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+:lang(ml) body,body:lang(ml){font-family:"Noto Sans Malayalam",Figtree,system-ui,sans-serif}
+h1,h2{line-height:1.15;margin:0}h2{font-size:23px;margin-bottom:12px}
 section{max-width:760px;margin:0 auto;padding:22px 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .small{font-size:13px;color:var(--mute)}
 a{color:inherit}
-.b{display:inline-block;color:#fff;font-weight:800;border-radius:7px;padding:1px 8px;font-size:15px}
+.b{display:inline-block;color:#fff;font-weight:800;border-radius:7px;padding:0 8px;font-size:15px;font-family:Figtree,sans-serif}
 .b402{background:var(--r402)}.b411{background:var(--r411)}
-button,select,input{font:600 16px Figtree,sans-serif;min-height:44px;border-radius:12px}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+button,select,input{font:600 16px inherit;font-family:inherit;min-height:44px;border-radius:12px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--sea);color:#fff;padding:18px 16px 24px}
+header{background:var(--sea);color:#fff;padding:14px 16px 22px}
 header .in{max-width:760px;margin:0 auto}
-header h1{font-size:clamp(30px,8vw,46px);font-weight:800}
-.sub{margin-top:6px;opacity:.9}
-.dir{display:flex;gap:6px;margin:16px 0 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang{border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:0 12px;cursor:pointer;flex:none}
+header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
+.sub{margin-top:4px;opacity:.9;font-size:15px}
+.dest{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.dest select{flex:1 1 200px;border:0;padding:0 12px;background:#fff;color:var(--sea)}
+.dir{display:flex;gap:6px;margin:10px 0 12px}
 .dir button{flex:1;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;padding:0 6px}
 .dir button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
 .hero{background:rgba(255,255,255,.1);border-radius:16px;padding:16px}
-.hero .lab{font-size:15px;opacity:.88}
-.hero .big{font-size:clamp(46px,14vw,76px);font-weight:800;line-height:1}
-.hero .det{margin-top:8px;font-size:17px}
+.hero .lab{font-size:15px;opacity:.9}
+.hero .big{font-size:clamp(44px,13vw,72px);font-weight:800;line-height:1.05}
+.hero .det{margin-top:8px;font-size:16px}
+.hero .live{margin-top:8px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#9fb1bf;display:inline-block}
+.dot.on{background:#3ddc84;box-shadow:0 0 0 4px #3ddc8444}
 .hero.go{background:#ffd166;color:#2b2000}
 .hero.late{background:var(--r402)}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#06301a;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ctl button,.ctl select{border:0;padding:0 14px;background:#fff;color:var(--sea);cursor:pointer}
 .ctl .on{background:#ffd166;color:#2b2000}
-.st{margin-top:8px;font-size:14px;opacity:.88}
+.st{margin-top:8px;font-size:14px;opacity:.9}
+.wx{margin-top:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:15px}
+.wx[hidden]{display:none}
+.warn{margin-top:10px;background:#ffd166;color:#3a2a00;border-radius:10px;padding:8px 12px;font-size:14px}
 .inst{margin-top:12px;background:#fff;color:var(--sea);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .inst img{width:44px;height:44px;border-radius:10px}
 .inst div{flex:1 1 180px;font-size:15px}
 .inst button{border:0;background:var(--r402);color:#fff;padding:0 16px;cursor:pointer}
 .inst .x{background:transparent;color:var(--sea);padding:0 10px}
-.warn{margin-top:10px;background:#ffd166;color:#3a2a00;border-radius:10px;padding:8px 12px;font-size:14px}
 </style>
 <header>
 <div class="in">
-<h1>Bus to Eyre Square</h1>
-<div class="sub"><span class="b b402">402</span> <span class="b b411">411</span> · 66 The Rise, Knocknacarra ⇄ Eyre Square</div>
+<div class="top"><span class="sub"><span class="b b402">402</span> <span class="b b411">411</span> · 66 The Rise</span><button class="lang" id="bLang">English</button></div>
+<h1 data-i="title"></h1>
+<div class="dest"><label for="dst" data-i="whereTo"></label><select id="dst"></select></div>
 <div class="dir" role="group" aria-label="Direction">
-<button data-d="auto" aria-pressed="true">Auto</button>
-<button data-d="in" aria-pressed="false">Into town</button>
-<button data-d="out" aria-pressed="false">Going home</button>
+<button data-d="auto" aria-pressed="true" data-i="auto"></button>
+<button data-d="in" aria-pressed="false" data-i="toTown"></button>
+<button data-d="out" aria-pressed="false" data-i="toHome"></button>
 </div>
 <div class="hero" id="hero" aria-live="polite">
-<div class="lab" id="hLab">Leave home in</div>
+<div class="lab" id="hLab"></div>
 <div class="big" id="hBig">–</div>
-<div class="det" id="hDet">Loading times…</div>
+<div class="det" id="hDet"></div>
+<div class="live"><span class="dot" id="lDot"></span><span id="lTx"></span></div>
 </div>
+<a class="wa" id="wa" href="#" hidden></a>
 <div class="ctl">
-<button id="bLoc">Use my location</button>
-<button id="bAl">Turn on alerts</button>
-<select id="buf" aria-label="Alert me this many minutes before I must leave">
-<option value="3">Alert 3 min before</option>
-<option value="5">Alert 5 min before</option>
+<button id="bLoc" data-i="useLoc"></button>
+<button id="bAl"></button>
+<select id="buf" aria-label="Alert">
+<option value="3"></option>
+<option value="5"></option>
 </select>
 </div>
-<div class="st" id="st">Without your location, I assume a 4-minute walk to the stop.</div>
+<div class="st" id="st"></div>
+<div class="wx" id="wx" hidden></div>
 <div class="inst" id="inst" hidden>
 <img src="icon-192.png" alt="">
-<div id="instTx"><b>Install Galway Bus</b><br>Add it to your home screen so it opens like an app.</div>
-<button id="bInst">Install</button>
-<button class="x" id="bInstX" aria-label="Hide install message">Not now</button>
+<div id="instTx"></div>
+<button id="bInst" data-i="install"></button>
+<button class="x" id="bInstX" data-i="notNow"></button>
 </div>
 <div class="warn" id="wk" hidden></div>
 </div>
@@ -95,34 +109,38 @@ header h1{font-size:clamp(30px,8vw,46px);font-weight:800}
 <style>
 .list{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.row .t{font-size:22px;font-weight:800;line-height:1}
+.row .t{font-size:22px;font-weight:800;line-height:1;font-family:Figtree,sans-serif}
+.row .t s{font-size:15px;font-weight:400;color:var(--mute);margin-left:6px}
 .row .s{font-size:14px;color:var(--mute)}
 .row .lv{text-align:right;font-size:14px}
 .row .lv b{display:block;font-size:18px}
 .row.miss{opacity:.45}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 6px;background:#3ddc84;color:#06301a;margin-left:6px;vertical-align:2px}
+.tag.lt{background:#ffd166;color:#3a2a00}
 </style>
 <section>
-<h2>Next buses</h2>
+<h2 data-i="nextBuses"></h2>
 <div class="list" id="list"></div>
 </section>
 
 <style>
 #map{height:380px;border-radius:16px;border:1px solid var(--line);background:light-dark(#e6eef2,#182a38);z-index:0}
 .bus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font:800 11px Figtree,sans-serif;border:3px solid #fff;box-shadow:0 1px 4px #0006}
+.bus.lv{border-color:#3ddc84;box-shadow:0 0 0 4px #3ddc8466}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e844}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
 <section>
-<h2>Map</h2>
-<div id="map" role="img" aria-label="Map of bus routes 402 and 411 between Knocknacarra and Eyre Square"></div>
+<h2 data-i="map"></h2>
+<div id="map" role="img" aria-label="Map of bus routes 402 and 411"></div>
 <div class="legend">
-<span><i style="background:var(--r402)"></i>402 route and buses</span>
-<span><i style="background:var(--r411)"></i>411 route and buses</span>
-<span><i style="background:#1a73e8"></i>You</span>
-<span><i style="background:#555"></i>Live GPS bus (beta)</span>
+<span><i style="background:var(--r402)"></i>402</span>
+<span><i style="background:var(--r411)"></i>411</span>
+<span><i style="background:#3ddc84"></i><span data-i="lgLive"></span></span>
+<span><i style="background:#1a73e8"></i><span data-i="lgYou"></span></span>
 </div>
-<p class="small">The coloured bus dots are estimated from the timetable. Route lines and stop positions are approximate. For real GPS, use the live buttons or the beta live feed below.</p>
+<p class="small" data-i="mapNote"></p>
 </section>
 
 <style>
@@ -130,55 +148,46 @@ header h1{font-size:clamp(30px,8vw,46px);font-weight:800}
 .btns a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--sea);color:#fff;font-weight:600}
 .btns a span{font-weight:400;font-size:13px;opacity:.85}
 .btns a.r{background:var(--r402)}.btns a.g{background:var(--r411)}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.key{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.key input{flex:1 1 220px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
-.key button{border:0;background:var(--sea);color:#fff;padding:0 16px;cursor:pointer}
 </style>
 <section>
-<h2>Live bus times</h2>
+<h2 data-i="liveTimes"></h2>
 <div class="btns">
-<a class="r" href="https://bustimes.org/stops/8460B5223401">402 live · Seacrest stop<span>Círín na Mara, stop 522341 (into town)</span></a>
-<a class="g" href="https://bustimes.org/stops/8460PB003647">411 live · Seacrest stop<span>Círín na Mara, stop 13668 (into town)</span></a>
-<a class="r" href="https://bustimes.org/stops/8460B5230101">402 live · Eyre Square<span>Bus home, stop 523011</span></a>
-<a class="g" href="https://bustimes.org/stops/846000060">411 live · Eyre Square<span>Bus home, City Direct stop</span></a>
+<a class="r" href="https://bustimes.org/stops/8460B5223401"><b data-i="lk1"></b><span>Círín na Mara · 522341</span></a>
+<a class="g" href="https://bustimes.org/stops/8460PB003647"><b data-i="lk2"></b><span>Círín na Mara · 13668</span></a>
+<a class="r" href="https://bustimes.org/stops/8460B5230101"><b data-i="lk3"></b><span>Eyre Square · 523011</span></a>
+<a class="g" href="https://bustimes.org/stops/846000060"><b data-i="lk4"></b><span>Eyre Square · City Direct</span></a>
+<a href="https://www.leapcard.ie/"><b data-i="leap"></b><span>leapcard.ie</span></a>
 </div>
-<details>
-<summary>Live GPS buses on the map (beta)</summary>
-<p class="small">This needs a free key from the National Transport Authority (developer.nationaltransport.ie, product "GTFS-Realtime"). The key is saved only on this phone. It is untested: if the NTA server blocks the request, you will see an error here and the app keeps using the timetable. Live dots show every bus in the area, because the feed does not say the route number in a simple way.</p>
-<div class="key"><input id="key" type="password" placeholder="Paste NTA API key" autocomplete="off"><button id="bKey">Save and start</button></div>
-<p class="small" id="liveSt"></p>
-</details>
+<p class="small" data-i="liveNote"></p>
 </section>
 
 <style>
 .fares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
 .fare{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.fare b{display:block;font-size:30px;line-height:1.1;color:var(--r402)}
+.fare b{display:block;font-size:30px;line-height:1.1;color:var(--r402);font-family:Figtree,sans-serif}
 .fare.top{background:var(--sea);color:#fff;border-color:var(--sea)}.fare.top b{color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--mute);font-weight:600}
 </style>
 <section>
-<h2>How much it costs</h2>
+<h2 data-i="cost"></h2>
 <div class="fares">
-<div class="fare top">Leap card, 402 or 411<b>€1.35</b>one way, adult</div>
-<div class="fare">Cash on the 402<b>€1.90</b>one way, adult. Bring exact change</div>
-<div class="fare">Return with Leap<b>€2.70</b>there and back</div>
-<div class="fare">Taxi instead<b>~€11</b>daytime, about €14.50 at night or Sunday</div>
+<div class="fare top"><span data-i="f1"></span><b>€1.35</b><span data-i="f1b"></span></div>
+<div class="fare"><span data-i="f2"></span><b>€1.90</b><span data-i="f2b"></span></div>
+<div class="fare"><span data-i="f3"></span><b>€2.70</b><span data-i="f3b"></span></div>
+<div class="fare"><span data-i="f4"></span><b>~€11</b><span data-i="f4b"></span></div>
 </div>
 <table>
-<thead><tr><th>Ticket</th><th>Adult</th><th>Student / 19–25</th><th>Child</th></tr></thead>
+<thead><tr><th data-i="tk"></th><th data-i="adult"></th><th data-i="student"></th><th data-i="child"></th></tr></thead>
 <tbody>
-<tr><td>Leap single</td><td>€1.35</td><td>€0.65</td><td>€0.65</td></tr>
-<tr><td>Cash single (402)</td><td>€1.90</td><td>–</td><td>€0.90</td></tr>
-<tr><td>7-day Leap</td><td>€16.80</td><td>€13.40 (402 only)</td><td>€7.80</td></tr>
-<tr><td>Month Leap</td><td>€60</td><td>€42</td><td>€29</td></tr>
+<tr><td data-i="leapSingle"></td><td>€1.35</td><td>€0.65</td><td>€0.65</td></tr>
+<tr><td data-i="cashSingle"></td><td>€1.90</td><td>–</td><td>€0.90</td></tr>
+<tr><td data-i="week"></td><td>€16.80</td><td>€13.40</td><td>€7.80</td></tr>
+<tr><td data-i="month"></td><td>€60</td><td>€42</td><td>€29</td></tr>
 </tbody>
 </table>
-<p class="small">The 411 is run by City Direct, and I couldn't confirm its cash fare, so use a Leap card on it. A 24-hour Leap ticket (€3.80) covers the Bus Éireann 402 only. The taxi price is a rough estimate for about 5.5 km. Booking by phone or app can add up to €2. A flat €1.70 Leap fare is planned for Galway during 2027.</p>
+<p class="small" data-i="fareNote"></p>
 </section>
 
 <style>
@@ -188,191 +197,366 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .steps b{display:block}
 </style>
 <section>
-<h2 id="stH">The journey</h2>
+<h2 id="stH"></h2>
 <ol class="steps" id="steps"></ol>
 </section>
 
 <style>
 .tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .tt div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
-.tt div b{font-size:18px}
+.tt div b{font-size:18px;font-family:Figtree,sans-serif}
 .tt .past{opacity:.38}
+.set{display:grid;gap:8px;max-width:420px}
+.set input{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
+.set button{border:0;background:var(--sea);color:#fff;cursor:pointer}
 </style>
 <section>
-<h2 id="ttH">Today's timetable</h2>
+<h2 id="ttH"></h2>
 <div class="tt" id="tt"></div>
-<p class="small">These are the weekday (Monday to Friday) times from the published timetable. Saturday buses run about every 30 minutes. On Sundays the 402 runs about once an hour, so check the live times. Timetables can change.</p>
-<p class="small">Sources: Transport for Ireland (routes, frequencies, fares), Bus Éireann (cash fares), bustimes.org (402 and 411 timetables and stops), TFI taxi fares, NTA Fares Determination 2026. Checked 14 December 2026.</p>
+<p class="small" data-i="ttNote"></p>
+</section>
+
+<section>
+<h2 data-i="settings"></h2>
+<div class="set">
+<label for="ph" data-i="phLabel"></label>
+<input id="ph" type="tel" inputmode="tel" placeholder="+353 87 123 4567" autocomplete="tel">
+<button id="bPh" data-i="save"></button>
+<span class="small" id="phSt"></span>
+</div>
+<p class="small" data-i="sources"></p>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
+// ---------- Text in Malayalam and English ----------
+const TX={
+en:{title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
+leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
+det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
+stNoLoc:'Without your location, I assume a 4-minute walk to the stop.',stLoc:'Location on. You are about {m} m from the stop.',stFind:'Finding your location…',stOff:'Location is off, so I assume a 4-minute walk. You can allow it in your browser settings.',
+sat:'Today is Saturday. The 402 times are approximate, so check the live status.',sun:'Today is Sunday. Fewer buses run, and the 411 starts only after 11am. The 402 times are approximate.',
+liveOn:'Live: the 402 is running about {n} min late',liveOk:'Live: the 402 is on time',liveNone:'Live: no 402 near you right now',liveOff:'Live data not available, using the timetable',live411:'The 411 has no live tracking, so its times come from the timetable.',
+wa:'Send WhatsApp to husband',waMsg:'I am taking the {r} bus at {t} from {from}. I will reach {to} at about {a}.',
+nextBuses:'Next buses',stop:'Stop',arr:'arrives',walk:'min walk',leaveIn:'Leave in',leaveNow:'Leave now',tooLate:'Too late',late:'+{n} late',ontime:'live',
+map:'Map',lgLive:'Live GPS bus',lgYou:'You',mapNote:'Buses with a green ring are live GPS positions from bustimes.org. The others are estimated from the timetable. Route lines are approximate.',
+liveTimes:'Live bus times',lk1:'402 live · Seacrest stop',lk2:'411 · Seacrest stop',lk3:'402 live · Eyre Square',lk4:'411 · Eyre Square',leap:'Leap card balance',
+liveNote:'The free TFI Live app also shows real-time times for the 402. The 411 (City Direct) is not tracked live anywhere.',
+cost:'How much it costs',f1:'Leap card, 402 or 411',f1b:'one way, adult',f2:'Cash on the 402',f2b:'one way, adult. Bring exact change',f3:'Return with Leap',f3b:'there and back',f4:'Taxi',f4b:'daytime, about €14.50 at night or Sunday',
+tk:'Ticket',adult:'Adult',student:'Student / 19–25',child:'Child',leapSingle:'Leap single',cashSingle:'Cash single (402)',week:'7-day Leap',month:'Month Leap',
+fareNote:'The 411 is run by City Direct. Its cash fare could not be confirmed, so use a Leap card. The taxi price is a rough estimate for about 5.5 km; booking by phone or app can add up to €2. A flat €1.70 Leap fare is planned for Galway during 2027.',
+jOut:'The journey to {to}',jHome:'The journey home',
+ttIn:"Today's times from Seacrest",ttOut:"Today's times from {to}",
+ttNote:'Weekday and 411 weekend times are from the published timetables. 402 weekend times are approximate. Live delays for the 402 are added automatically when available.',
+settings:'Settings',phLabel:"Husband's WhatsApp number (with country code)",save:'Save',saved:'Saved.',
+sources:'Sources: Transport for Ireland, Bus Éireann, City Direct timetables, bustimes.org (live 402 positions), Open-Meteo (weather). Checked 14 December 2026.',
+install:'Install',notNow:'Not now',instA:'<b>Install Galway Bus</b><br>Add it to your home screen so it opens like an app.',instI:'<b>Install Galway Bus</b><br>In Safari, tap the Share button, then <b>Add to Home Screen</b>.',
+wxNow:'Now {t}°C, {d}.',wxRain:'Rain likely around {h} — take an umbrella ☂',wxDry:'Little rain expected for the rest of today.',wxWind:'Strong wind.',
+w0:'clear sky',w1:'some cloud',w3:'cloudy',w45:'fog',w51:'drizzle',w61:'rain',w71:'snow',w80:'showers',w95:'thunderstorms',
+s1:'Walk to the right stop',s1in402:'The 402 leaves from Círín na Mara, stop 522341, where its route starts.',s1in411:'The 411 leaves from the Círín na Mara stop 13668 (City Direct, buses heading east). The two stops are close together on Shangort Road, so check the stop number on the pole.',
+s2:'Pay as you get on',s2t:'Tap your Leap card (€1.35). On the 402 you can also pay €1.90 cash.',
+s3:'Get off at {stop}',s3t:'The ride takes about {m} minutes. Press the bell when you pass the stop before.',
+s4:'Then walk',s4home:'From the Círín na Mara stop it is a 3–5 minute walk home to 66 The Rise.',
+o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest or a 411 showing Cúirt an Mhainéir on the front.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.'},
+ml:{title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
+leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
+det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
+stNoLoc:'ലൊക്കേഷൻ ഇല്ലാതെ, സ്റ്റോപ്പിലേക്ക് 4 മിനിറ്റ് നടത്തം എന്ന് കണക്കാക്കുന്നു.',stLoc:'ലൊക്കേഷൻ ഓൺ. സ്റ്റോപ്പിലേക്ക് ഏകദേശം {m} മീറ്റർ.',stFind:'ലൊക്കേഷൻ കണ്ടെത്തുന്നു…',stOff:'ലൊക്കേഷൻ ഓഫാണ്, അതിനാൽ 4 മിനിറ്റ് നടത്തം എന്ന് കണക്കാക്കുന്നു. ബ്രൗസർ സെറ്റിംഗ്സിൽ അനുവദിക്കാം.',
+sat:'ഇന്ന് ശനിയാഴ്ച. 402-ന്റെ സമയം ഏകദേശമാണ്, ലൈവ് വിവരം നോക്കുക.',sun:'ഇന്ന് ഞായറാഴ്ച. ബസുകൾ കുറവാണ്; 411 രാവിലെ 11-ന് ശേഷം മാത്രം. 402-ന്റെ സമയം ഏകദേശമാണ്.',
+liveOn:'ലൈവ്: 402 ഏകദേശം {n} മിനിറ്റ് വൈകി ഓടുന്നു',liveOk:'ലൈവ്: 402 കൃത്യസമയത്ത്',liveNone:'ലൈവ്: ഇപ്പോൾ അടുത്ത് 402 ഇല്ല',liveOff:'ലൈവ് വിവരം കിട്ടുന്നില്ല, ടൈംടേബിൾ ഉപയോഗിക്കുന്നു',live411:'411-ന് ലൈവ് ട്രാക്കിംഗ് ഇല്ല, അതിന്റെ സമയം ടൈംടേബിളിൽ നിന്നാണ്.',
+wa:'ഭർത്താവിന് WhatsApp അയക്കുക',waMsg:'ഞാൻ {t}-ന്റെ {r} ബസിൽ {from}-ൽ നിന്ന് പോകുന്നു. ഏകദേശം {a}-ന് {to}-ൽ എത്തും.',
+nextBuses:'അടുത്ത ബസുകൾ',stop:'സ്റ്റോപ്പ്',arr:'എത്തുന്നത്',walk:'മിനിറ്റ് നടത്തം',leaveIn:'ഇറങ്ങാൻ',leaveNow:'ഇപ്പോൾ ഇറങ്ങൂ',tooLate:'വൈകി',late:'+{n} വൈകി',ontime:'ലൈവ്',
+map:'മാപ്പ്',lgLive:'ലൈവ് GPS ബസ്',lgYou:'നിങ്ങൾ',mapNote:'പച്ച വളയമുള്ള ബസുകൾ bustimes.org-ൽ നിന്നുള്ള യഥാർത്ഥ GPS സ്ഥാനമാണ്. മറ്റുള്ളവ ടൈംടേബിൾ അനുസരിച്ചുള്ള ഏകദേശ സ്ഥാനം. റൂട്ട് വരകൾ ഏകദേശമാണ്.',
+liveTimes:'ലൈവ് ബസ് സമയം',lk1:'402 ലൈവ് · Seacrest സ്റ്റോപ്പ്',lk2:'411 · Seacrest സ്റ്റോപ്പ്',lk3:'402 ലൈവ് · Eyre Square',lk4:'411 · Eyre Square',leap:'ലീപ് കാർഡ് ബാലൻസ്',
+liveNote:'സൗജന്യ TFI Live ആപ്പിലും 402-ന്റെ ലൈവ് സമയം കാണാം. 411 (City Direct) എവിടെയും ലൈവ് ആയി ട്രാക്ക് ചെയ്യുന്നില്ല.',
+cost:'യാത്രാക്കൂലി',f1:'ലീപ് കാർഡ്, 402 അല്ലെങ്കിൽ 411',f1b:'ഒരു വശം, മുതിർന്നവർ',f2:'402-ൽ കാശ്',f2b:'ഒരു വശം. കൃത്യമായ ചില്ലറ കരുതുക',f3:'ലീപ് – പോയി വരാൻ',f3b:'രണ്ട് വശവും',f4:'ടാക്സി',f4b:'പകൽ; രാത്രിയും ഞായറും ഏകദേശം €14.50',
+tk:'ടിക്കറ്റ്',adult:'മുതിർന്നവർ',student:'വിദ്യാർത്ഥി / 19–25',child:'കുട്ടി',leapSingle:'ലീപ് സിംഗിൾ',cashSingle:'കാശ് സിംഗിൾ (402)',week:'7 ദിവസ ലീപ്',month:'മാസ ലീപ്',
+fareNote:'411 ഓടിക്കുന്നത് City Direct ആണ്. അതിന്റെ കാശ് നിരക്ക് ഉറപ്പില്ല, അതിനാൽ ലീപ് കാർഡ് ഉപയോഗിക്കുക. ടാക്സി നിരക്ക് ഏകദേശം 5.5 കി.മീ.-ന്റെ കണക്കാണ്; ഫോൺ/ആപ്പ് വഴി ബുക്ക് ചെയ്താൽ €2 വരെ കൂടാം. 2027-ൽ ഗാൽവേയിൽ €1.70 എന്ന ഒറ്റ ലീപ് നിരക്ക് വരാൻ പദ്ധതിയുണ്ട്.',
+jOut:'{to}-ലേക്കുള്ള യാത്ര',jHome:'വീട്ടിലേക്കുള്ള യാത്ര',
+ttIn:'ഇന്ന് Seacrest-ൽ നിന്നുള്ള സമയം',ttOut:'ഇന്ന് {to}-ൽ നിന്നുള്ള സമയം',
+ttNote:'പ്രവൃത്തിദിവസ സമയവും 411-ന്റെ വാരാന്ത്യ സമയവും ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്നാണ്. 402-ന്റെ വാരാന്ത്യ സമയം ഏകദേശമാണ്. 402-ന്റെ ലൈവ് വൈകൽ കിട്ടുമ്പോൾ തനിയെ ചേർക്കും.',
+settings:'ക്രമീകരണങ്ങൾ',phLabel:'ഭർത്താവിന്റെ WhatsApp നമ്പർ (രാജ്യ കോഡ് സഹിതം)',save:'സേവ് ചെയ്യുക',saved:'സേവ് ചെയ്തു.',
+sources:'വിവരങ്ങൾ: Transport for Ireland, Bus Éireann, City Direct ടൈംടേബിളുകൾ, bustimes.org (402 ലൈവ് സ്ഥാനം), Open-Meteo (കാലാവസ്ഥ). 14 ഡിസംബർ 2026-ന് പരിശോധിച്ചത്.',
+install:'ഇൻസ്റ്റാൾ',notNow:'ഇപ്പോൾ വേണ്ട',instA:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>ഹോം സ്ക്രീനിൽ ചേർത്താൽ ആപ്പ് പോലെ തുറക്കും.',instI:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>Safari-യിൽ Share ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.',
+wxNow:'ഇപ്പോൾ {t}°C, {d}.',wxRain:'ഏകദേശം {h}-ന് മഴ സാധ്യത — കുട എടുക്കൂ ☂',wxDry:'ഇന്ന് ഇനി മഴ സാധ്യത കുറവ്.',wxWind:'ശക്തമായ കാറ്റ്.',
+w0:'തെളിഞ്ഞ ആകാശം',w1:'ഭാഗികമായി മേഘം',w3:'മേഘാവൃതം',w45:'മൂടൽമഞ്ഞ്',w51:'ചാറ്റൽ മഴ',w61:'മഴ',w71:'മഞ്ഞുവീഴ്ച',w80:'ഇടവിട്ട മഴ',w95:'ഇടിമിന്നൽ',
+s1:'ശരിയായ സ്റ്റോപ്പിലേക്ക് നടക്കുക',s1in402:'402 പുറപ്പെടുന്നത് Círín na Mara സ്റ്റോപ്പ് 522341-ൽ നിന്നാണ് (റൂട്ട് തുടങ്ങുന്നിടം).',s1in411:'411 പുറപ്പെടുന്നത് Círín na Mara സ്റ്റോപ്പ് 13668-ൽ നിന്നാണ് (City Direct). രണ്ട് സ്റ്റോപ്പുകളും Shangort Road-ൽ അടുത്താണ്, തൂണിലെ സ്റ്റോപ്പ് നമ്പർ നോക്കുക.',
+s2:'കയറുമ്പോൾ പണം നൽകുക',s2t:'ലീപ് കാർഡ് ടാപ്പ് ചെയ്യുക (€1.35). 402-ൽ €1.90 കാശായും നൽകാം.',
+s3:'{stop}-ൽ ഇറങ്ങുക',s3t:'യാത്രയ്ക്ക് ഏകദേശം {m} മിനിറ്റ്. തൊട്ടുമുമ്പത്തെ സ്റ്റോപ്പ് കഴിയുമ്പോൾ ബെൽ അമർത്തുക.',
+s4:'പിന്നെ നടക്കുക',s4home:'Círín na Mara സ്റ്റോപ്പിൽ നിന്ന് 66 The Rise-ലേക്ക് 3–5 മിനിറ്റ് നടത്തം.',
+o1:'{stop}-ലെ സ്റ്റോപ്പിലേക്ക് പോകുക',o1t:'മുന്നിൽ Seacrest എന്നെഴുതിയ 402 അല്ലെങ്കിൽ Cúirt an Mhainéir എന്നെഴുതിയ 411 നോക്കുക.',o3:'Círín na Mara (Seacrest)-ൽ ഇറങ്ങുക',o3t:'402-ൽ ഇത് അവസാന സ്റ്റോപ്പാണ്.'}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('lang')||'ml';
+const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+const $=id=>document.getElementById(id);
+
+// ---------- Timetables (minutes from Seacrest depart -> Eyre Square arrive) ----------
 const p=s=>s.split(' ').map(x=>x.split('-'));
-// [depart, arrive] weekday times
-const TT={
+const f2=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.round(x%60)).padStart(2,'0');
+const m=s=>{const[h,mi]=s.split(':');return +h*60+ +mi};
+const ser=(a,b,step,dur,sh=0)=>{const o=[];for(let x=m(a);x<=m(b);x+=step)o.push([f2(x+sh),f2(x+sh+dur)]);return o};
+const WK={
 in402:p("06:30-06:48 07:00-07:23 07:30-07:53 08:00-08:35 08:30-09:05 09:00-09:25 09:30-09:55 10:00-10:25 10:30-10:55 11:00-11:25 11:30-11:55 12:00-12:25 12:30-12:55 13:00-13:25 13:30-13:55 14:00-14:28 14:30-14:58 15:00-15:28 15:30-15:58 16:00-16:31 16:30-17:01 17:00-17:28 17:30-17:58 18:00-18:25 18:30-18:55 19:00-19:23 20:00-20:23 21:00-21:20 22:00-22:20 23:00-23:18"),
-in411:p("07:05-07:23 07:50-08:08 07:55-08:13 08:20-08:38 08:50-09:08 09:20-09:38 09:50-10:08 10:20-10:38 10:50-11:08 11:20-11:38 11:50-12:08 12:20-12:38 12:50-13:08 13:20-13:38 13:50-14:08 14:20-14:38 14:50-15:08 15:20-15:38 15:50-16:08 16:20-16:38 16:50-17:08 17:20-17:38 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:23-20:41 20:53-21:11 21:23-21:41 21:53-22:11 22:23-22:41 22:53-23:11"),
+in411:p("07:05-07:23 07:50-08:08 08:20-08:38 08:50-09:08 09:20-09:38 09:50-10:08 10:20-10:38 10:50-11:08 11:20-11:38 11:50-12:08 12:20-12:38 12:50-13:08 13:20-13:38 13:50-14:08 14:20-14:38 14:50-15:08 15:20-15:38 15:50-16:08 16:20-16:38 16:50-17:08 17:20-17:38 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:23-20:41 20:53-21:11 21:23-21:41 21:53-22:11 22:23-22:41 22:53-23:11"),
 out402:p("06:47-07:09 07:21-07:46 07:51-08:16 08:25-08:57 08:55-09:27 09:21-09:46 09:51-10:16 10:21-10:46 10:51-11:16 11:23-11:50 11:53-12:20 12:23-12:50 12:53-13:20 13:23-13:50 13:53-14:20 14:25-14:57 14:55-15:27 15:25-15:57 15:55-16:27 16:25-16:57 16:55-17:27 17:25-17:57 17:55-18:27 18:23-18:50 18:53-19:20 19:21-19:46 20:18-20:42 21:18-21:42 22:18-22:42 23:17-23:39"),
-out411:p("07:45-08:05 08:15-08:35 08:45-09:05 09:15-09:35 09:45-10:05 10:15-10:35 10:45-11:05 11:15-11:35 11:45-12:05 12:15-12:35 12:45-13:05 13:15-13:35 13:45-14:05 14:15-14:35 14:45-15:05 15:15-15:35 15:20-15:40 15:45-16:05 16:15-16:35 16:45-17:05 17:15-17:35 17:45-18:05 18:15-18:35 18:45-19:05 19:15-19:35 19:45-20:05 20:15-20:35 20:45-21:05 21:15-21:35 21:45-22:05 22:15-22:35 22:45-23:05 23:15-23:35")};
-// Boarding stops [name, number, lat, lon]
-const STOP={in402:["Círín na Mara (Seacrest)","522341",53.26211,-9.112869],in411:["Círín na Mara (Seacrest)","13668",53.26246,-9.11471],out402:["Eyre Square","523011",53.27385,-9.0497],out411:["Eyre Square (City Direct)","846000060",53.27489,-9.050031]};
-const HOME=[53.2640,-9.1130],EYRE=[53.2745,-9.0490];
-// Approximate route lines, Seacrest -> Eyre Square
+out411:p("07:45-08:05 08:15-08:35 08:45-09:05 09:15-09:35 09:45-10:05 10:15-10:35 10:45-11:05 11:15-11:35 11:45-12:05 12:15-12:35 12:45-13:05 13:15-13:35 13:45-14:05 14:15-14:35 14:45-15:05 15:15-15:35 15:45-16:05 16:15-16:35 16:45-17:05 17:15-17:35 17:45-18:05 18:15-18:35 18:45-19:05 19:15-19:35 19:45-20:05 20:15-20:35 20:45-21:05 21:15-21:35 21:45-22:05 22:15-22:35 22:45-23:05 23:15-23:35")};
+const SAT={
+in402:[["07:00","07:22"]].concat(ser("08:00","19:00",30,25),ser("20:00","23:00",60,20)),
+in411:p("07:53-08:11 08:23-08:41 08:53-09:11 09:23-09:41 09:53-10:11 10:23-10:41 10:53-11:11 11:23-11:41 11:53-12:11 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:53-20:11 20:53-21:11"),
+out402:ser("07:51","19:21",30,25).concat(ser("20:18","22:18",60,24),[["23:17","23:39"]]),
+out411:ser("08:15","19:15",30,20).concat([["20:15","20:35"],["21:15","21:35"]])};
+const SUN={
+in402:ser("08:00","22:00",60,22).concat([["23:00","23:18"]]),
+in411:p("11:23-11:41 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:53-21:11"),
+out402:ser("08:48","22:48",60,24),
+out411:[["11:45","12:05"]].concat(ser("12:45","20:15",30,20),[["21:15","21:35"]])};
+
+// ---------- Places ----------
+// f402/f411: share of the trip from Seacrest; null = route doesn't go there; xw: walk after/before (min)
+const PL=[
+{id:'eyre',name:'Eyre Square',ll:[53.2745,-9.0490],f402:1,f411:1,xw:0,stop402:'Eyre Square',stop411:'Eyre Square'},
+{id:'station',name:'Ceannt Station (train & bus)',ll:[53.2736,-9.0469],f402:1,f411:1,xw:4,stop402:'Eyre Square',stop411:'Eyre Square'},
+{id:'cath',name:'Galway Cathedral',ll:[53.2752,-9.0580],f402:.75,f411:.89,xw:0,stop402:'Galway Cathedral',stop411:'Galway Cathedral'},
+{id:'uni',name:'University of Galway',ll:[53.2775,-9.0610],f402:.62,f411:.83,xw:2,stop402:'University of Galway',stop411:'University (Main Gate)'},
+{id:'uhg',name:'University Hospital Galway',ll:[53.2760,-9.0670],f402:.5,f411:.8,xw:0,stop402:'University Hospital',stop411:'Lower Newcastle Road',xw411:6},
+{id:'west',name:'Westside Shopping Centre',ll:[53.2748,-9.0700],f402:null,f411:.67,xw:1,stop402:'',stop411:'Westside Centre'}];
+const HOME=[53.2640,-9.1130];
+const STOP={in402:['Círín na Mara','522341',53.26211,-9.112869],in411:['Círín na Mara','13668',53.26246,-9.11471],out402:['Eyre Square','523011',53.27385,-9.0497],out411:['Eyre Square (City Direct)','',53.27489,-9.050031]};
 const R402=[[53.26211,-9.11287],[53.26087,-9.10933],[53.2600,-9.1040],[53.2598,-9.0985],[53.2612,-9.0905],[53.2628,-9.0850],[53.2655,-9.0780],[53.2668,-9.0735],[53.2690,-9.0715],[53.2715,-9.0700],[53.2755,-9.0665],[53.2770,-9.0620],[53.2752,-9.0580],[53.2743,-9.0530],[53.2742,-9.0485]];
 const R411=[[53.26246,-9.11471],[53.2635,-9.1105],[53.2655,-9.1060],[53.2668,-9.1010],[53.2675,-9.0965],[53.2685,-9.0920],[53.2695,-9.0880],[53.2710,-9.0840],[53.2725,-9.0800],[53.2735,-9.0770],[53.2740,-9.0735],[53.2750,-9.0690],[53.2762,-9.0660],[53.2770,-9.0625],[53.2752,-9.0580],[53.2743,-9.0530],[53.27489,-9.05003]];
 
-const $=id=>document.getElementById(id);
-const m=t=>{const[h,mi]=t.split(':');return +h*60+ +mi};
-const fmt=x=>{x=(x+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0')};
-const dur=x=>x<60?x+' min':Math.floor(x/60)+' h '+(x%60)+' min';
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const clock=()=>{const q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());const g=t=>q.find(x=>x.type==t).value;return{min:+g('hour')*60+ +g('minute')+ +g('second')/60,day:g('weekday')}};
-const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R};
+// ---------- Helpers ----------
+const fmt=x=>{x=((x%1440)+1440)%1440;return f2(Math.floor(x))};
+const dur=x=>x<60?x+' '+t('min'):Math.floor(x/60)+' '+t('h')+' '+(x%60)+' '+t('min');
+const clock=()=>{const q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());const g=k=>q.find(x=>x.type==k).value;return{min:+g('hour')*60+ +g('minute')+ +g('second')/60,day:g('weekday')}};
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let mode=store.get('mode')||'auto',pos=null,alerts=store.get('alerts')=='1',buf=+(store.get('buf')||3),fired={},actx=null;
-$('buf').value=String(buf);
+let mode=store.get('mode')||'auto',pos=null,alerts=store.get('alerts')=='1',buf=+(store.get('buf')||3),fired={},actx=null,place=store.get('place')||'eyre',swReg=null;
+let live={ok:null,buses:[],adj:{}};
+const PLC=()=>PL.find(x=>x.id==place)||PL[0];
+const TTday=d=>d=='Sat'?SAT:d=='Sun'?SUN:WK;
+const dirNow=()=>{if(mode!='auto')return mode;const P=PLC();if(pos)return dist(pos[0],pos[1],HOME[0],HOME[1])<1200?'in':'out';return clock().min>=14*60?'out':'in'};
 
-const dirNow=()=>{if(mode!='auto')return mode;if(pos&&dist(pos[0],pos[1],EYRE[0],EYRE[1])<1500)return 'out';return clock().min>=14*60&&!pos?'out':'in'};
-const walk=k=>{const s=STOP[k];if(pos){const d=dist(pos[0],pos[1],s[2],s[3]);return Math.max(1,Math.ceil(d*1.3/75))}return k.startsWith('in')?4:2};
-
-function trips(dir,now){
+// Board/alight stop + timing for a route, direction and place
+function legs(dir,r){
+  const P=PLC(),f=P['f'+r];if(f==null)return null;
+  const k=dir+r,base=TTday(clock().day)[k],extra=(r=='411'&&P.xw411)||P.xw;
+  return base.map(x=>{const d0=m(x[0]),a0=m(x[1]),D=a0-d0;
+    if(dir=='in')return{r,k,dep:d0,arr:d0+D*f+extra,stop:STOP[k][0],num:STOP[k][1],to:P.name,id:k+x[0]};
+    // going home: board at the place stop. Out trips are timed from Eyre Square; places before Eyre on the way home are reached later
+    const dep=d0+D*(1-f);
+    return{r,k,dep:dep,arr:a0,stop:f==1?STOP[k][0]:P['stop'+r],num:f==1?STOP[k][1]:'',to:'Seacrest',id:k+x[0],pre:extra}});
+}
+function walkTo(dir,r){
+  const P=PLC();
+  if(dir=='in'){const s=STOP['in'+r];return pos?Math.max(1,Math.ceil(dist(pos[0],pos[1],s[2],s[3])*1.3/75)):4}
+  const ll=P['f'+r]==1?[STOP['out'+r][2],STOP['out'+r][3]]:P.ll;
+  return pos?Math.max(1,Math.ceil(dist(pos[0],pos[1],ll[0],ll[1])*1.3/75)):2+((r=='411'&&P.xw411)||P.xw);
+}
+function trips(dir){
   const out=[];
-  for(const r of ['402','411']){const k=dir+r,w=walk(k);
-    for(const t of TT[k]){const dep=m(t[0]);out.push({r,k,dep,arr:m(t[1]),t:t[0],a:t[1],w,leave:dep-w})}}
-  return out.sort((a,b)=>a.dep-b.dep);
+  for(const r of ['402','411']){const L=legs(dir,r);if(!L)continue;const w=walkTo(dir,r);
+    for(const x of L){const d=live.adj[x.id]||0;x.late=d;x.dep2=x.dep+d;x.arr2=x.arr+d;x.w=w;x.leave=x.dep2-w;out.push(x)}}
+  return out.sort((a,b)=>a.dep2-b.dep2);
 }
 
+// ---------- Static text ----------
+function applyText(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+  $('bLang').textContent=lang=='ml'?'English':'മലയാളം';
+  document.title=t('title');
+  $('buf').options[0].textContent=t('buf3');$('buf').options[1].textContent=t('buf5');
+  $('dst').innerHTML=PL.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('dst').value=place;
+  alBtn();instText();if(!pos)$('st').textContent=t('stNoLoc');
+  last=null;render();wxShow();
+}
+
+// ---------- Steps ----------
 function steps(dir){
-  const S=dir=='in'?[
-    ["Pick the bus that comes first","Both the 402 and the 411 go to Eyre Square. The app picks the next one you can reach, so just follow the big countdown."],
-    ["Walk to the right Seacrest stop","The 402 leaves from Círín na Mara, stop 522341, where it starts its route. The 411 uses the Círín na Mara stop 13668 (City Direct, buses heading east). The two stops are close together on Shangort Road, so check the stop number on the pole."],
-    ["Pay as you get on","Tap your Leap card (€1.35) on the reader. On the 402 you can also pay €1.90 cash."],
-    ["Ride to Eyre Square","The 411 takes about 18 minutes, via Rahoon, Westside and the University. The 402 takes about 25 minutes (up to 35 at rush hour), via Shantalla and University Hospital. Get off at Eyre Square, the stop after St Francis Street."]
-  ]:[
-    ["Go to the right Eyre Square stop","The 402 leaves from stop 523011 (look for Seacrest on the front). The 411 leaves from the City Direct Eyre Square stop (look for Cúirt an Mhainéir on the front). They are different stops."],
-    ["Pay as you get on","Leap card €1.35, or €1.90 cash on the 402."],
-    ["Ride for about 20–30 minutes","Both buses stop at Círín na Mara (Seacrest). On the 402 it is the last stop."],
-    ["Walk home","It is about a 3–5 minute walk from the stop to 66 The Rise."]];
-  $('steps').innerHTML=S.map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${s[0]}</b>${s[1]}</div></li>`).join('');
-  $('stH').textContent=dir=='in'?'The journey into town':'The journey home';
+  const P=PLC();let S;
+  if(dir=='in'){
+    const one=[];if(P.f402!=null)one.push(t('s1in402'));one.push(t('s1in411'));
+    const mins=P.f402!=null?`${Math.round(25*P.f402)}–${Math.round(18*P.f411)}`:Math.round(18*P.f411);
+    const stops=[P.f402!=null?'402: '+P.stop402:'',' 411: '+P.stop411].filter(Boolean).join(' ·');
+    S=[[t('s1'),one.join(' ')],[t('s2'),t('s2t')],[t('s3',{stop:stops}),t('s3t',{m:mins})]];
+    if(P.xw||P.xw411)S.push([t('s4'),`${P.xw||P.xw411}–${P.xw411||P.xw} ${t('walk')} → ${P.name}`]);
+  }else{
+    const stops=[P.f402!=null?'402: '+P.stop402:'','411: '+P.stop411].filter(Boolean).join(' · ');
+    S=[[t('o1',{stop:stops}),t('o1t')],[t('s2'),t('s2t')],[t('o3'),t('o3t')],[t('s4'),t('s4home')]];
+  }
+  $('steps').innerHTML=S.map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(s[0])}</b>${esc(s[1])}</div></li>`).join('');
+  $('stH').textContent=dir=='in'?t('jOut',{to:P.name}):t('jHome');
 }
 
+// ---------- Alerts ----------
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+1);o.start();o.stop(actx.currentTime+1)}catch(e){}}
 function notify(txt){
   beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}
-  try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[400,200,400]};if(swReg)swReg.showNotification('Bus to Eyre Square',o);else new Notification('Bus to Eyre Square',o)}}catch(e){}
+  try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[400,200,400]};if(swReg)swReg.showNotification(t('title'),o);else new Notification(t('title'),o)}}catch(e){}
 }
 
+// ---------- Main render ----------
 let last=null;
 function render(){
-  const c=clock(),dir=dirNow();
+  const c=clock(),dir=dirNow(),P=PLC();
   document.querySelectorAll('.dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==mode));
-  const wk=$('wk');
-  wk.hidden=!(c.day=='Sat'||c.day=='Sun');
-  wk.textContent=c.day=='Sun'?'Today is Sunday, and Sunday times are different. The 402 runs about once an hour, so check the live times.':'Today is Saturday. Buses run about every 30 minutes, but times may differ from these, so check the live times.';
-  const all=trips(dir,c.min),ok=all.filter(t=>t.leave>=c.min-1);
+  const wk=$('wk');wk.hidden=!(c.day=='Sat'||c.day=='Sun');wk.textContent=c.day=='Sun'?t('sun'):t('sat');
+  const all=trips(dir),ok=all.filter(x=>x.leave>=c.min-1);
   const hero=$('hero');hero.className='hero';
+  const wa=$('wa');
   if(ok.length){
-    const t=ok[0],li=t.leave-c.min,where=dir=='in'?'home':'now';
-    $('hLab').textContent=dir=='in'?'Leave home in':'Walk to the stop in';
-    if(li<=0.5){$('hBig').textContent='Go now';hero.classList.add('late')}
+    const x=ok[0],li=x.leave-c.min;
+    $('hLab').textContent=dir=='in'?t('leaveHome'):t('walkStop');
+    if(li<=0.5){$('hBig').textContent=t('goNow');hero.classList.add('late')}
     else{$('hBig').textContent=dur(Math.ceil(li));if(li<=buf)hero.classList.add('go')}
-    $('hDet').innerHTML=`<span class="b b${t.r}">${t.r}</span> leaves ${t.t} from ${STOP[t.k][0]} (stop ${STOP[t.k][1]}) · ${t.w} min walk · arrives ${dir=='in'?'Eyre Square':'Seacrest'} ${t.a}`;
-    const id=t.k+t.t;
-    if(alerts&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`Leave ${where} for the ${t.r} at ${t.t} (stop ${STOP[t.k][1]}, ${t.w} min walk).`)}
-  }else{$('hLab').textContent='No more buses today';$('hBig').textContent='–';$('hDet').textContent='First bus tomorrow: '+all[0].t+' ('+all[0].r+'). A taxi costs about €14.50 at night.'}
-  const shown=all.filter(t=>t.dep>=c.min-2).slice(0,6);
-  $('list').innerHTML=shown.map(t=>{const li=Math.round(t.leave-c.min);return `<div class="row${t.leave<c.min-1?' miss':''}"><span class="b b${t.r}">${t.r}</span><div><div class="t">${t.t}</div><div class="s">Stop ${STOP[t.k][1]} · arrives ${t.a} · ${t.w} min walk</div></div><div class="lv">${li<0?'Too late':li==0?'Leave now':'Leave in'}<b>${li>0?dur(li):fmt(t.leave)}</b></div></div>`}).join('');
-  if(last!=dir){last=dir;steps(dir);
-    $('ttH').textContent=dir=='in'?"Today's times into town (from Seacrest)":"Today's times home (from Eyre Square)";}
-  $('tt').innerHTML=all.map(t=>`<div class="${t.dep<c.min?'past':''}"><span class="b b${t.r}">${t.r}</span> <b>${t.t}</b><br>arr ${t.a}</div>`).join('');
+    $('hDet').innerHTML=`<span class="b b${x.r}">${x.r}</span> `+esc(t('det',{r:'',t:fmt(x.dep2),stop:x.stop+(x.num?' ('+t('stop')+' '+x.num+')':''),w:x.w,to:dir=='in'?P.name:'Seacrest',a:fmt(x.arr2)}))+(x.late>=2?` <span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:'');
+    const id=x.id;
+    if(alerts&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`${x.r} · ${fmt(x.dep2)} · ${x.stop} · ${x.w} ${t('walk')}`)}
+    const msg=t('waMsg',{r:x.r,t:fmt(x.dep2),from:dir=='in'?'Seacrest':x.stop,to:dir=='in'?P.name:'Seacrest (home)',a:fmt(x.arr2+(dir=='out'?4:0))});
+    const ph=(store.get('phone')||'').replace(/[^0-9]/g,'');
+    wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
+  }else{$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
+  // live status line
+  const dot=$('lDot'),lt=$('lTx');
+  if(live.ok===false){dot.className='dot';lt.textContent=t('liveOff')}
+  else if(live.ok){const n=ok.find(x=>x.r=='402');dot.className='dot on';
+    lt.textContent=n&&live.adj[n.id]>=2?t('liveOn',{n:Math.round(live.adj[n.id])}):live.buses.some(b=>b.line=='402')?t('liveOk'):t('liveNone')}
+  else{dot.className='dot';lt.textContent='…'}
+  // list
+  const shown=all.filter(x=>x.dep2>=c.min-2).slice(0,6);
+  $('list').innerHTML=shown.map(x=>{const li=Math.ceil(x.leave-c.min);
+    const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
+    return `<div class="row${x.leave<c.min-1?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(x.stop)}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))}<b>${li>0?esc(dur(li)):fmt(x.leave)}</b></div></div>`}).join('');
+  if(last!=dir+place+lang){last=dir+place+lang;steps(dir);$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:P.name})}
+  $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(c.min);
 }
 
-// Map
-let map=null,layer=null,me=null,live=null;
+// ---------- Map ----------
+let map=null,layer=null,me=null,liveL=null,destM=null;
 if(window.L){
-  map=L.map('map',{zoomControl:true,attributionControl:true}).setView([53.268,-9.082],14);
+  map=L.map('map').setView([53.268,-9.082],14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
   L.polyline(R402,{color:'#d0202f',weight:6,opacity:.8}).addTo(map);
   L.polyline(R411,{color:'#00875a',weight:6,opacity:.8,dashArray:'10 6'}).addTo(map);
-  const dot=(ll,col,txt)=>L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:col,fillOpacity:1}).addTo(map).bindTooltip(txt);
-  dot(HOME,'#2a9d8f','Home · 66 The Rise (approximate)');
-  dot(EYRE,'#f4a300','Eyre Square');
-  for(const k in STOP){const s=STOP[k];L.circleMarker([s[2],s[3]],{radius:6,color:k.endsWith('402')?'#d0202f':'#00875a',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip(`${s[0]} · stop ${s[1]} · ${k.slice(-3)} ${k.startsWith('in')?'into town':'going home'}`)}
-  layer=L.layerGroup().addTo(map);live=L.layerGroup().addTo(map);
+  L.circleMarker(HOME,{radius:9,color:'#fff',weight:3,fillColor:'#2a9d8f',fillOpacity:1}).addTo(map).bindTooltip('66 The Rise');
+  for(const k in STOP){const s=STOP[k];L.circleMarker([s[2],s[3]],{radius:6,color:k.endsWith('402')?'#d0202f':'#00875a',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip(`${s[0]} ${s[1]} · ${k.slice(-3)}`)}
+  layer=L.layerGroup().addTo(map);liveL=L.layerGroup().addTo(map);
   map.fitBounds(L.latLngBounds(R402.concat(R411)),{padding:[20,20]});
-}else{$('map').innerHTML='<p style="padding:16px">The map could not load. Check your internet connection.</p>'}
-const along=(line,f)=>{const seg=[0];for(let i=1;i<line.length;i++)seg.push(seg[i-1]+Math.hypot(line[i][0]-line[i-1][0],(line[i][1]-line[i-1][1])*.6));const d=f*seg[seg.length-1];let i=1;while(i<seg.length-1&&seg[i]<d)i++;const t=(d-seg[i-1])/(seg[i]-seg[i-1]||1);return[line[i-1][0]+(line[i][0]-line[i-1][0])*t,line[i-1][1]+(line[i][1]-line[i-1][1])*t]};
-const icon=(r,out)=>L.divIcon({className:'',html:`<div class="bus" style="background:${r=='402'?'#d0202f':'#00875a'}${out?';opacity:.75':''}">${r}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+}
+const along=(line,f)=>{const seg=[0];for(let i=1;i<line.length;i++)seg.push(seg[i-1]+Math.hypot(line[i][0]-line[i-1][0],(line[i][1]-line[i-1][1])*.6));const d=f*seg[seg.length-1];let i=1;while(i<seg.length-1&&seg[i]<d)i++;const q=(d-seg[i-1])/(seg[i]-seg[i-1]||1);return[line[i-1][0]+(line[i][0]-line[i-1][0])*q,line[i-1][1]+(line[i][1]-line[i-1][1])*q]};
+const icon=(r,cls)=>L.divIcon({className:'',html:`<div class="bus ${cls}" style="background:${r=='402'?'#d0202f':'#00875a'}">${r}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
 function moveBuses(now){
   if(!layer)return;layer.clearLayers();
-  for(const k in TT){const r=k.slice(-3),out=k.startsWith('out'),line=r=='402'?R402:R411;
-    for(const t of TT[k]){const a=m(t[0]),b=m(t[1]);if(now>=a&&now<=b){const f=(now-a)/(b-a);L.marker(along(line,out?1-f:f),{icon:icon(r,out)}).addTo(layer).bindTooltip(`${r} ${out?'going to Seacrest':'going to Eyre Square'}, left ${t[0]} (timetable estimate)`)}}}
+  const P=PLC();
+  if(destM)destM.remove();destM=L.circleMarker(P.ll,{radius:11,color:'#fff',weight:3,fillColor:'#f4a300',fillOpacity:1}).addTo(map).bindTooltip(P.name);
+  const T=TTday(clock().day);
+  for(const k in T){const r=k.slice(-3),out=k.startsWith('out');
+    if(r=='402'&&live.ok)continue; // real positions shown instead
+    for(const x of T[k]){const a=m(x[0]),b=m(x[1]);if(now>=a&&now<=b){const f=(now-a)/(b-a);L.marker(along(r=='402'?R402:R411,out?1-f:f),{icon:icon(r,'')}).addTo(layer).bindTooltip(`${r} · ${x[0]}`)}}}
+  liveL.clearLayers();
+  for(const b of live.buses)L.marker([b.lat,b.lon],{icon:icon(b.line,'lv')}).addTo(liveL).bindTooltip(`${esc(b.line)} → ${esc(b.dest)} · ${b.delay>=1?'+'+Math.round(b.delay)+' min':'on time'}`);
 }
 
-// Location
-function locate(){
-  if(!navigator.geolocation){$('st').textContent='This phone cannot share its location here, so I assume a 4-minute walk.';return}
-  $('st').textContent='Finding your location…';
-  navigator.geolocation.watchPosition(g=>{pos=[g.coords.latitude,g.coords.longitude];store.set('loc','1');
-    const s=STOP[dirNow()+'402'];$('st').textContent=`Location on. You are about ${Math.round(dist(pos[0],pos[1],s[2],s[3]))} m from the ${dirNow()=='in'?'Seacrest':'Eyre Square'} stop.`;
-    if(map){if(!me)me=L.marker(pos,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map).bindTooltip('You');else me.setLatLng(pos)}
-    render()},
-    e=>{$('st').textContent='Location is off or blocked, so I assume a 4-minute walk. You can allow location in your browser settings.'},
-    {enableHighAccuracy:true,maximumAge:30000,timeout:20000});
-}
-$('bLoc').onclick=locate;
-if(store.get('loc')=='1')locate();
-
-// Alerts
-const alBtn=()=>{$('bAl').textContent=alerts?'Alerts on ✓':'Turn on alerts';$('bAl').classList.toggle('on',alerts)};
-$('bAl').onclick=async()=>{
-  alerts=!alerts;store.set('alerts',alerts?'1':'0');
-  if(alerts){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
-    try{if('Notification' in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}
-    beep()}
-  alBtn();render()};
-alBtn();
-$('buf').onchange=e=>{buf=+e.target.value;store.set('buf',buf);render()};
-document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;store.set('mode',mode);render()});
-
-// Live GPS (beta): NTA GTFS-Realtime vehicle positions
-let keyT=null;
+// ---------- Live 402 from bustimes.org ----------
 async function pull(){
-  const k=store.get('ntakey');if(!k||!live)return;
+  if(document.hidden)return;
   try{
-    const r=await fetch('https://api.nationaltransport.ie/gtfsr/v2/Vehicles?format=json',{headers:{'x-api-key':k}});
-    if(!r.ok)throw new Error('server said '+r.status);
-    const j=await r.json();live.clearLayers();let n=0;
-    for(const e of (j.entity||j.Entity||[])){const v=e.vehicle||e.Vehicle;const ps=v&&(v.position||v.Position);if(!ps)continue;
-      const la=+(ps.latitude??ps.Latitude),lo=+(ps.longitude??ps.Longitude);
-      if(la>53.255&&la<53.285&&lo>-9.125&&lo<-9.04){n++;const tr=(v.trip||v.Trip||{});
-        L.circleMarker([la,lo],{radius:8,color:'#fff',weight:3,fillColor:'#555',fillOpacity:1}).addTo(live).bindTooltip('Live GPS bus · route id '+String(tr.route_id||tr.routeId||'unknown').replace(/[<>&"']/g,''))}}
-    $('liveSt').textContent=`Live feed working: ${n} bus${n==1?'':'es'} in the area. Updated ${new Date().toLocaleTimeString('en-IE')}.`;
-  }catch(e){$('liveSt').textContent='The live feed did not work ('+String(e.message||e).replace(/[<>&]/g,'')+'). The app is still using the timetable. Use the live buttons above instead.'}
+    const r=await fetch('https://bustimes.org/vehicles.json?ymax=53.29&xmax=-8.97&ymin=53.25&xmin=-9.13',{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const j=await r.json(),now=Date.now();
+    live.buses=(Array.isArray(j)?j:[]).filter(v=>v&&v.service&&['402','411'].includes(String(v.service.line_name))&&Array.isArray(v.coordinates)&&(now-Date.parse(v.datetime))<5*60000)
+      .map(v=>({line:String(v.service.line_name),dest:String(v.destination||''),lon:+v.coordinates[0],lat:+v.coordinates[1],delay:Math.max(-5,Math.min(40,(+v.delay||0)/60))}));
+    live.ok=true;match();
+  }catch(e){live.ok=false;live.buses=[];live.adj={}}
+  render();
 }
-$('bKey').onclick=()=>{const v=$('key').value.trim();if(!v)return;store.set('ntakey',v);$('key').value='';clearInterval(keyT);pull();keyT=setInterval(pull,30000)};
-if(store.get('ntakey')){$('liveSt').textContent='Key saved. Connecting…';pull();keyT=setInterval(pull,30000)}
+// Link live buses to timetable trips to get expected times
+function match(){
+  const adj={},c=clock(),T=TTday(c.day),EY=-9.0497;
+  const home=live.buses.filter(b=>b.line=='402'&&/seacrest|shangort|c[ií]r[ií]n/i.test(b.dest)).sort((a,b)=>a.lon-b.lon);
+  // buses already past Eyre Square heading home: in-progress out trips, earliest first
+  const run=home.filter(b=>b.lon<EY),appr=home.filter(b=>b.lon>=EY);
+  const inprog=T.out402.filter(x=>m(x[0])<=c.min+1&&m(x[1])+10>=c.min).sort((a,b)=>m(a[0])-m(b[0]));
+  const upcoming=T.out402.filter(x=>m(x[0])>c.min-2).sort((a,b)=>m(a[0])-m(b[0]));
+  appr.slice(0,2).forEach((b,i)=>{const x=upcoming[i];if(x)adj['out402'+x[0]]=b.delay});
+  // the next bus out of Seacrest waits for the incoming bus; estimate its late start
+  const lastIn=run[0],tr=inprog[inprog.length-run.length]||inprog[0];
+  if(lastIn&&tr){const eta=m(tr[1])+lastIn.delay;const nx=T.in402.find(x=>m(x[0])>=c.min-1);if(nx&&eta+1>m(nx[0]))adj['in402'+nx[0]]=Math.min(40,eta+1-m(nx[0]))}
+  // buses already running into town: add their delay to their trip
+  const towards=live.buses.filter(b=>b.line=='402'&&!/seacrest|shangort|c[ií]r[ií]n/i.test(b.dest)).sort((a,b)=>b.lon-a.lon);
+  const inprogIn=T.in402.filter(x=>m(x[0])<=c.min&&m(x[1])+10>=c.min).sort((a,b)=>m(a[0])-m(b[0]));
+  towards.forEach((b,i)=>{const x=inprogIn[i];if(x&&!adj['in402'+x[0]])adj['in402'+x[0]]=b.delay});
+  for(const k in adj)if(adj[k]<1)adj[k]=Math.max(0,adj[k]);
+  live.adj=adj;
+}
 
-// App install and offline support
-let swReg=null,deferred=null;
+// ---------- Weather (Open-Meteo, no key) ----------
+let wx=null;
+async function weather(){
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=53.27&longitude=-9.08&current=temperature_2m,weather_code,wind_speed_10m&hourly=precipitation_probability&timezone=Europe%2FDublin&forecast_days=1');
+    if(!r.ok)throw 0;wx=await r.json();wxShow()}catch(e){}
+}
+function wxShow(){
+  if(!wx||!wx.current)return;const c=wx.current,code=+c.weather_code;
+  const key=code>=95?'w95':code>=80?'w80':code>=71&&code<80?'w71':code>=61?'w61':code>=51?'w51':code>=45?'w45':code>=3?'w3':code>=1?'w1':'w0';
+  let s=t('wxNow',{t:Math.round(c.temperature_2m),d:t(key)});
+  const hr=clock().min/60|0,H=wx.hourly||{},times=H.time||[],pr=H.precipitation_probability||[];
+  let rain=null;for(let i=0;i<times.length;i++){const h=+times[i].slice(11,13);if(h>=hr&&h<=23&&pr[i]>=50){rain=times[i].slice(11,16);break}}
+  s+=' '+(rain?t('wxRain',{h:rain}):t('wxDry'));if(+c.wind_speed_10m>=40)s+=' '+t('wxWind');
+  $('wx').textContent=s;$('wx').hidden=false;
+}
+
+// ---------- Location ----------
+function locate(){
+  if(!navigator.geolocation){$('st').textContent=t('stOff');return}
+  $('st').textContent=t('stFind');
+  navigator.geolocation.watchPosition(g=>{pos=[g.coords.latitude,g.coords.longitude];store.set('loc','1');
+    const d=dirNow(),s=d=='in'?STOP.in402:{2:PLC().ll[0],3:PLC().ll[1]};$('st').textContent=t('stLoc',{m:Math.round(dist(pos[0],pos[1],s[2],s[3]))});
+    if(map){if(!me)me=L.marker(pos,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map);else me.setLatLng(pos)}
+    render()},()=>{$('st').textContent=t('stOff')},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+}
+
+// ---------- Controls ----------
+function alBtn(){$('bAl').textContent=alerts?t('alOn'):t('alOff');$('bAl').classList.toggle('on',alerts)}
+$('bLoc').onclick=locate;
+$('bAl').onclick=async()=>{alerts=!alerts;store.set('alerts',alerts?'1':'0');
+  if(alerts){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+    try{if('Notification' in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}beep()}
+  alBtn();render()};
+$('buf').value=String(buf);
+$('buf').onchange=e=>{buf=+e.target.value;store.set('buf',buf);render()};
+$('dst').onchange=e=>{place=e.target.value;store.set('place',place);render()};
+document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;store.set('mode',mode);render()});
+$('bLang').onclick=()=>{lang=lang=='ml'?'en':'ml';store.set('lang',lang);applyText()};
+$('ph').value=store.get('phone')||'';
+$('bPh').onclick=()=>{store.set('phone',$('ph').value.trim());$('phSt').textContent=t('saved');render()};
+
+// ---------- Install + offline ----------
+let deferred=null;
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
-const inst=$('inst');
-const hideInst=()=>{inst.hidden=true};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function instText(){$('instTx').innerHTML=ios?t('instI'):t('instA');$('bInst').hidden=ios||!deferred}
 if(!standalone&&store.get('instX')!='1'){
-  if(ios){inst.hidden=false;$('bInst').hidden=true;$('instTx').innerHTML='<b>Install Galway Bus</b><br>In Safari, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>.'}
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;inst.hidden=false;$('bInst').hidden=false});
+  if(ios)$('inst').hidden=false;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false;instText()});
 }
-$('bInst').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hideInst()};
-$('bInstX').onclick=()=>{store.set('instX','1');hideInst()};
-window.addEventListener('appinstalled',hideInst);
+$('bInst').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('inst').hidden=true};
+$('bInstX').onclick=()=>{store.set('instX','1');$('inst').hidden=true};
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
 
-render();setInterval(render,10000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+if(store.get('loc')=='1')locate();
+applyText();
+pull();setInterval(pull,20000);
+weather();setInterval(weather,30*60000);
+setInterval(render,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();render()}});
 }
 </script>
 </body>
