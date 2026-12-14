@@ -62,6 +62,18 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .st{margin-top:8px;font-size:14px;opacity:.9}
 .wx{margin-top:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:15px}
 .wx[hidden]{display:none}
+.plan{margin-top:12px;background:#fff;color:var(--sea);border-radius:14px;padding:14px;display:grid;gap:10px}
+.plan[hidden],.pbar[hidden],.cal[hidden]{display:none}
+.plan .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.plan label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.plan input{border:1px solid #c9d6df;padding:0 10px;background:#fff;color:var(--sea);width:100%}
+.plan .md{display:flex;gap:6px}
+.plan .md button{flex:1;border:2px solid var(--sea);background:#fff;color:var(--sea);cursor:pointer;padding:0 6px;font-size:15px}
+.plan .md button[aria-pressed=true]{background:var(--sea);color:#fff}
+.plan .go{border:0;background:var(--r402);color:#fff;cursor:pointer}
+.pbar{margin-top:10px;background:#ffd166;color:#2b2000;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600}
+.pbar button{border:0;background:var(--sea);color:#fff;padding:0 14px;cursor:pointer}
+.cal{display:inline-flex;align-items:center;margin:12px 0 0 8px;background:#fff;color:var(--sea);border:0;font-weight:800;padding:0 14px;cursor:pointer}
 .warn{margin-top:10px;background:#ffd166;color:#3a2a00;border-radius:10px;padding:8px 12px;font-size:14px}
 .inst{margin-top:12px;background:#fff;color:var(--sea);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .inst img{width:44px;height:44px;border-radius:10px}
@@ -85,7 +97,7 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <div class="det" id="hDet"></div>
 <div class="live"><span class="dot" id="lDot"></span><span id="lTx"></span></div>
 </div>
-<a class="wa" id="wa" href="#" hidden></a>
+<a class="wa" id="wa" href="#" hidden></a><button class="cal" id="cal" hidden data-i="cal"></button>
 <div class="ctl">
 <button id="bLoc" data-i="useLoc"></button>
 <button id="bAl"></button>
@@ -93,6 +105,14 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <option value="3"></option>
 <option value="5"></option>
 </select>
+</div>
+<div class="pbar" id="pbar" hidden><span id="pbTx"></span><button id="bNow" data-i="backNow"></button></div>
+<button id="bPlan" class="lang" style="margin-top:10px;width:100%" data-i="planBtn"></button>
+<div class="plan" id="plan" hidden>
+<b data-i="planTitle"></b>
+<div class="md" role="group"><button id="mLeave" aria-pressed="true" data-i="leaveAfter"></button><button id="mArr" aria-pressed="false" data-i="arriveBy"></button></div>
+<div class="g"><label><span data-i="date"></span><input type="date" id="pD"></label><label><span data-i="time"></span><input type="time" id="pT" step="300"></label></div>
+<button class="go" id="bShow" data-i="show"></button>
 </div>
 <div class="st" id="st"></div>
 <div class="wx" id="wx" hidden></div>
@@ -237,7 +257,7 @@ useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
 stNoLoc:'Without your location, I assume a 4-minute walk to the stop.',stLoc:'Location on. You are about {m} m from the stop.',stFind:'Finding your location…',stOff:'Location is off, so I assume a 4-minute walk. You can allow it in your browser settings.',
-sat:'Today is Saturday. The 402 times are approximate, so check the live status.',sun:'Today is Sunday. Fewer buses run, and the 411 starts only after 11am. The 402 times are approximate.',
+sat:'Saturday timetable: the 402 times are approximate, so check the live status.',sun:'Sunday timetable: fewer buses run, and the 411 starts only after 11am. The 402 times are approximate.',
 liveOn:'Live: the 402 is running about {n} min late',liveOk:'Live: the 402 is on time',liveNone:'Live: no 402 near you right now',liveOff:'Live data not available, using the timetable',live411:'The 411 has no live tracking, so its times come from the timetable.',
 wa:'Send WhatsApp to husband',waMsg:'I am taking the {r} bus at {t} from {from}. I will reach {to} at about {a}.',
 nextBuses:'Next buses',stop:'Stop',arr:'arrives',walk:'min walk',leaveIn:'Leave in',leaveNow:'Leave now',tooLate:'Too late',late:'+{n} late',ontime:'live',
@@ -259,13 +279,16 @@ s1:'Walk to the right stop',s1in402:'The 402 leaves from Círín na Mara, stop 5
 s2:'Pay as you get on',s2t:'Tap your Leap card (€1.35). On the 402 you can also pay €1.90 cash.',
 s3:'Get off at {stop}',s3t:'The ride takes about {m} minutes. Press the bell when you pass the stop before.',
 s4:'Then walk',s4home:'From the Círín na Mara stop it is a 3–5 minute walk home to 66 The Rise.',
-o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest or a 411 showing Cúirt an Mhainéir on the front.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.'},
+o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest or a 411 showing Cúirt an Mhainéir on the front.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.',
+planBtn:'🕒 Plan a time or date',planTitle:'Plan a trip',date:'Date',time:'Time',leaveAfter:'Leave after',arriveBy:'Arrive by',show:'Show buses',backNow:'Back to now',
+planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',walkAt:'Walk to the stop at',cal:'📅 Add to calendar',noBus:'No bus fits that time',
+hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus'},
 ml:{title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
 stNoLoc:'ലൊക്കേഷൻ ഇല്ലാതെ, സ്റ്റോപ്പിലേക്ക് 4 മിനിറ്റ് നടത്തം എന്ന് കണക്കാക്കുന്നു.',stLoc:'ലൊക്കേഷൻ ഓൺ. സ്റ്റോപ്പിലേക്ക് ഏകദേശം {m} മീറ്റർ.',stFind:'ലൊക്കേഷൻ കണ്ടെത്തുന്നു…',stOff:'ലൊക്കേഷൻ ഓഫാണ്, അതിനാൽ 4 മിനിറ്റ് നടത്തം എന്ന് കണക്കാക്കുന്നു. ബ്രൗസർ സെറ്റിംഗ്സിൽ അനുവദിക്കാം.',
-sat:'ഇന്ന് ശനിയാഴ്ച. 402-ന്റെ സമയം ഏകദേശമാണ്, ലൈവ് വിവരം നോക്കുക.',sun:'ഇന്ന് ഞായറാഴ്ച. ബസുകൾ കുറവാണ്; 411 രാവിലെ 11-ന് ശേഷം മാത്രം. 402-ന്റെ സമയം ഏകദേശമാണ്.',
+sat:'ശനിയാഴ്ച സമയക്രമം: 402-ന്റെ സമയം ഏകദേശമാണ്, ലൈവ് വിവരം നോക്കുക.',sun:'ഞായറാഴ്ച സമയക്രമം: ബസുകൾ കുറവാണ്; 411 രാവിലെ 11-ന് ശേഷം മാത്രം. 402-ന്റെ സമയം ഏകദേശമാണ്.',
 liveOn:'ലൈവ്: 402 ഏകദേശം {n} മിനിറ്റ് വൈകി ഓടുന്നു',liveOk:'ലൈവ്: 402 കൃത്യസമയത്ത്',liveNone:'ലൈവ്: ഇപ്പോൾ അടുത്ത് 402 ഇല്ല',liveOff:'ലൈവ് വിവരം കിട്ടുന്നില്ല, ടൈംടേബിൾ ഉപയോഗിക്കുന്നു',live411:'411-ന് ലൈവ് ട്രാക്കിംഗ് ഇല്ല, അതിന്റെ സമയം ടൈംടേബിളിൽ നിന്നാണ്.',
 wa:'ഭർത്താവിന് WhatsApp അയക്കുക',waMsg:'ഞാൻ {t}-ന്റെ {r} ബസിൽ {from}-ൽ നിന്ന് പോകുന്നു. ഏകദേശം {a}-ന് {to}-ൽ എത്തും.',
 nextBuses:'അടുത്ത ബസുകൾ',stop:'സ്റ്റോപ്പ്',arr:'എത്തുന്നത്',walk:'മിനിറ്റ് നടത്തം',leaveIn:'ഇറങ്ങാൻ',leaveNow:'ഇപ്പോൾ ഇറങ്ങൂ',tooLate:'വൈകി',late:'+{n} വൈകി',ontime:'ലൈവ്',
@@ -287,11 +310,16 @@ s1:'ശരിയായ സ്റ്റോപ്പിലേക്ക് നട�
 s2:'കയറുമ്പോൾ പണം നൽകുക',s2t:'ലീപ് കാർഡ് ടാപ്പ് ചെയ്യുക (€1.35). 402-ൽ €1.90 കാശായും നൽകാം.',
 s3:'{stop}-ൽ ഇറങ്ങുക',s3t:'യാത്രയ്ക്ക് ഏകദേശം {m} മിനിറ്റ്. തൊട്ടുമുമ്പത്തെ സ്റ്റോപ്പ് കഴിയുമ്പോൾ ബെൽ അമർത്തുക.',
 s4:'പിന്നെ നടക്കുക',s4home:'Círín na Mara സ്റ്റോപ്പിൽ നിന്ന് 66 The Rise-ലേക്ക് 3–5 മിനിറ്റ് നടത്തം.',
-o1:'{stop}-ലെ സ്റ്റോപ്പിലേക്ക് പോകുക',o1t:'മുന്നിൽ Seacrest എന്നെഴുതിയ 402 അല്ലെങ്കിൽ Cúirt an Mhainéir എന്നെഴുതിയ 411 നോക്കുക.',o3:'Círín na Mara (Seacrest)-ൽ ഇറങ്ങുക',o3t:'402-ൽ ഇത് അവസാന സ്റ്റോപ്പാണ്.'}};
+o1:'{stop}-ലെ സ്റ്റോപ്പിലേക്ക് പോകുക',o1t:'മുന്നിൽ Seacrest എന്നെഴുതിയ 402 അല്ലെങ്കിൽ Cúirt an Mhainéir എന്നെഴുതിയ 411 നോക്കുക.',o3:'Círín na Mara (Seacrest)-ൽ ഇറങ്ങുക',o3t:'402-ൽ ഇത് അവസാന സ്റ്റോപ്പാണ്.',
+planBtn:'🕒 സമയം / തീയതി തിരഞ്ഞെടുക്കുക',planTitle:'യാത്ര പ്ലാൻ ചെയ്യുക',date:'തീയതി',time:'സമയം',leaveAfter:'ഈ സമയത്തിന് ശേഷം പോകാൻ',arriveBy:'ഈ സമയത്തിനകം എത്താൻ',show:'ബസുകൾ കാണിക്കുക',backNow:'ഇപ്പോഴത്തേക്ക്',
+planFor:'പ്ലാൻ: {d}, {m} {t}',leaveAt:'വീട്ടിൽ നിന്ന് ഇറങ്ങേണ്ടത്',leaveAtShort:'ഇറങ്ങേണ്ടത്',walkAt:'സ്റ്റോപ്പിലേക്ക് നടക്കേണ്ടത്',cal:'📅 കലണ്ടറിൽ ചേർക്കുക',noBus:'ആ സമയത്തിന് പറ്റിയ ബസില്ല',
+hol:'പൊതു അവധി സമയം: ബസുകൾ ഓടാതിരിക്കാം, അല്ലെങ്കിൽ ഞായറാഴ്ച സമയക്രമം ആകാം. അന്ന് ലൈവ് സമയം നോക്കുക.',calSum:'{r} ബസ് – {to}',calDesc:'{l}-ന് ഇറങ്ങുക. {r} ബസ് {t}-ന് {stop}-ൽ നിന്ന്. {a}-ന് എത്തും.',calAl:'ബസിനായി ഇറങ്ങാൻ സമയമായി'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('lang')||'ml';
 const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const $=id=>document.getElementById(id);
+const NM={'Eyre Square':'ഐർ സ്ക്വയർ','Eyre Square (City Direct)':'ഐർ സ്ക്വയർ (City Direct)','Ceannt Station (train & bus)':'കെന്റ് സ്റ്റേഷൻ (ട്രെയിൻ & ബസ്)','Galway Cathedral':'ഗാൽവേ കത്തീഡ്രൽ','University of Galway':'യൂണിവേഴ്സിറ്റി ഓഫ് ഗാൽവേ','University Hospital Galway':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ ഗാൽവേ','University Hospital':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ','Westside Shopping Centre':'വെസ്റ്റ്സൈഡ് ഷോപ്പിംഗ് സെന്റർ','Westside Centre':'വെസ്റ്റ്സൈഡ് സെന്റർ','University (Main Gate)':'യൂണിവേഴ്സിറ്റി (മെയിൻ ഗേറ്റ്)','Lower Newcastle Road':'ലോവർ ന്യൂകാസിൽ റോഡ്','Seacrest':'സീക്രെസ്റ്റ്','Seacrest (home)':'സീക്രെസ്റ്റ് (വീട്)','Círín na Mara':'കിരീൻ ന മാര'};
+const nm=x=>lang=='ml'&&NM[x]?NM[x]+' / '+x:x;
 
 // ---------- Timetables (minutes from Seacrest depart -> Eyre Square arrive) ----------
 const p=s=>s.split(' ').map(x=>x.split('-'));
@@ -339,12 +367,17 @@ let mode=store.get('mode')||'auto',pos=null,alerts=store.get('alerts')=='1',buf=
 let live={ok:null,buses:[],adj:{}};
 const PLC=()=>PL.find(x=>x.id==place)||PL[0];
 const TTday=d=>d=='Sat'?SAT:d=='Sun'?SUN:WK;
-const dirNow=()=>{if(mode!='auto')return mode;const P=PLC();if(pos)return dist(pos[0],pos[1],HOME[0],HOME[1])<1200?'in':'out';return clock().min>=14*60?'out':'in'};
+const todayStr=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let plan=null;try{plan=JSON.parse(store.get('plan')||'null');if(plan&&plan.date<todayStr())plan=null}catch(e){plan=null}
+function ctx(){const c=clock();if(!plan)return{...c,planned:false,today:true,real:c.min};
+  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(plan.date+'T12:00:00Z').getUTCDay()];
+  return{min:m(plan.time),day,planned:true,today:plan.date==todayStr(),real:c.min}}
+const dirNow=()=>{if(mode!='auto')return mode;const P=PLC();if(pos&&!plan)return dist(pos[0],pos[1],HOME[0],HOME[1])<1200?'in':'out';return ctx().min>=14*60?'out':'in'};
 
 // Board/alight stop + timing for a route, direction and place
 function legs(dir,r){
   const P=PLC(),f=P['f'+r];if(f==null)return null;
-  const k=dir+r,base=TTday(clock().day)[k],extra=(r=='411'&&P.xw411)||P.xw;
+  const k=dir+r,base=TTday(ctx().day)[k],extra=(r=='411'&&P.xw411)||P.xw;
   return base.map(x=>{const d0=m(x[0]),a0=m(x[1]),D=a0-d0;
     if(dir=='in')return{r,k,dep:d0,arr:d0+D*f+extra,stop:STOP[k][0],num:STOP[k][1],to:P.name,id:k+x[0]};
     // going home: board at the place stop. Out trips are timed from Eyre Square; places before Eyre on the way home are reached later
@@ -358,9 +391,9 @@ function walkTo(dir,r){
   return pos?Math.max(1,Math.ceil(dist(pos[0],pos[1],ll[0],ll[1])*1.3/75)):2+((r=='411'&&P.xw411)||P.xw);
 }
 function trips(dir){
-  const out=[];
+  const out=[],cx=ctx(),useLive=!cx.planned||(cx.today&&Math.abs(cx.min-cx.real)<90);
   for(const r of ['402','411']){const L=legs(dir,r);if(!L)continue;const w=walkTo(dir,r);
-    for(const x of L){const d=live.adj[x.id]||0;x.late=d;x.dep2=x.dep+d;x.arr2=x.arr+d;x.w=w;x.leave=x.dep2-w;out.push(x)}}
+    for(const x of L){const d=useLive?(live.adj[x.id]||0):0;x.late=d;x.dep2=x.dep+d;x.arr2=x.arr+d;x.w=w;x.leave=x.dep2-w;out.push(x)}}
   return out.sort((a,b)=>a.dep2-b.dep2);
 }
 
@@ -371,7 +404,7 @@ function applyText(){
   $('bLang').textContent=lang=='ml'?'English':'മലയാളം';
   document.title=t('title');
   $('buf').options[0].textContent=t('buf3');$('buf').options[1].textContent=t('buf5');
-  $('dst').innerHTML=PL.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('dst').value=place;
+  $('dst').innerHTML=PL.map(x=>`<option value="${x.id}">${esc(nm(x.name))}</option>`).join('');$('dst').value=place;
   alBtn();instText();if(!pos)$('st').textContent=t('stNoLoc');
   last=null;render();wxShow();
 }
@@ -382,15 +415,15 @@ function steps(dir){
   if(dir=='in'){
     const one=[];if(P.f402!=null)one.push(t('s1in402'));one.push(t('s1in411'));
     const mins=P.f402!=null?`${Math.round(25*P.f402)}–${Math.round(18*P.f411)}`:Math.round(18*P.f411);
-    const stops=[P.f402!=null?'402: '+P.stop402:'',' 411: '+P.stop411].filter(Boolean).join(' ·');
+    const stops=[P.f402!=null?'402: '+nm(P.stop402):'',' 411: '+nm(P.stop411)].filter(Boolean).join(' ·');
     S=[[t('s1'),one.join(' ')],[t('s2'),t('s2t')],[t('s3',{stop:stops}),t('s3t',{m:mins})]];
-    if(P.xw||P.xw411)S.push([t('s4'),`${P.xw||P.xw411}–${P.xw411||P.xw} ${t('walk')} → ${P.name}`]);
+    if(P.xw||P.xw411)S.push([t('s4'),`${P.xw||P.xw411}–${P.xw411||P.xw} ${t('walk')} → ${nm(P.name)}`]);
   }else{
-    const stops=[P.f402!=null?'402: '+P.stop402:'','411: '+P.stop411].filter(Boolean).join(' · ');
+    const stops=[P.f402!=null?'402: '+nm(P.stop402):'','411: '+nm(P.stop411)].filter(Boolean).join(' · ');
     S=[[t('o1',{stop:stops}),t('o1t')],[t('s2'),t('s2t')],[t('o3'),t('o3t')],[t('s4'),t('s4home')]];
   }
   $('steps').innerHTML=S.map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(s[0])}</b>${esc(s[1])}</div></li>`).join('');
-  $('stH').textContent=dir=='in'?t('jOut',{to:P.name}):t('jHome');
+  $('stH').textContent=dir=='in'?t('jOut',{to:nm(P.name)}):t('jHome');
 }
 
 // ---------- Alerts ----------
@@ -403,24 +436,30 @@ function notify(txt){
 // ---------- Main render ----------
 let last=null;
 function render(){
-  const c=clock(),dir=dirNow(),P=PLC();
+  const c=ctx(),dir=dirNow(),P=PLC();
   document.querySelectorAll('.dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==mode));
-  const wk=$('wk');wk.hidden=!(c.day=='Sat'||c.day=='Sun');wk.textContent=c.day=='Sun'?t('sun'):t('sat');
-  const all=trips(dir),ok=all.filter(x=>x.leave>=c.min-1);
+  const wk=$('wk'),hol=c.planned&&/-(12-2[4-7]|12-31|01-01)$/.test(plan.date);wk.hidden=!(hol||c.day=='Sat'||c.day=='Sun');wk.textContent=hol?t('hol'):c.day=='Sun'?t('sun'):t('sat');
+  $('pbar').hidden=!c.planned;$('cal').hidden=!c.planned;
+  if(c.planned){const dl=new Intl.DateTimeFormat(lang=='ml'?'ml-IN':'en-IE',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(plan.date+'T12:00:00Z'));$('pbTx').textContent=t('planFor',{d:dl,t:plan.time,m:plan.mode=='arrive'?t('arriveBy'):t('leaveAfter')})}
+  const all=trips(dir);let ok=all.filter(x=>x.leave>=c.min-1);
+  if(c.planned&&plan.mode=='arrive'){const a=all.filter(x=>x.arr2<=c.min).sort((p,q)=>q.dep2-p.dep2);ok=a.length?[a[0]].concat(all.filter(x=>x.dep2>a[0].dep2)):[]}
+  calTrip=ok[0]||null;
   const hero=$('hero');hero.className='hero';
   const wa=$('wa');
   if(ok.length){
-    const x=ok[0],li=x.leave-c.min;
-    $('hLab').textContent=dir=='in'?t('leaveHome'):t('walkStop');
+    const x=ok[0],li=x.leave-c.real;
+    if(c.planned&&!(c.today&&li<=60&&li>-1)){$('hLab').textContent=dir=='in'?t('leaveAt'):t('walkAt');$('hBig').textContent=fmt(x.leave)}
+    else{$('hLab').textContent=dir=='in'?t('leaveHome'):t('walkStop');
     if(li<=0.5){$('hBig').textContent=t('goNow');hero.classList.add('late')}
-    else{$('hBig').textContent=dur(Math.ceil(li));if(li<=buf)hero.classList.add('go')}
-    $('hDet').innerHTML=`<span class="b b${x.r}">${x.r}</span> `+esc(t('det',{r:'',t:fmt(x.dep2),stop:x.stop+(x.num?' ('+t('stop')+' '+x.num+')':''),w:x.w,to:dir=='in'?P.name:'Seacrest',a:fmt(x.arr2)}))+(x.late>=2?` <span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:'');
+    else{$('hBig').textContent=dur(Math.ceil(li));if(li<=buf)hero.classList.add('go')}}
+    $('hDet').innerHTML=`<span class="b b${x.r}">${x.r}</span> `+esc(t('det',{r:'',t:fmt(x.dep2),stop:nm(x.stop)+(x.num?' ('+t('stop')+' '+x.num+')':''),w:x.w,to:dir=='in'?nm(P.name):nm('Seacrest'),a:fmt(x.arr2)}))+(x.late>=2?` <span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:'');
     const id=x.id;
-    if(alerts&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`${x.r} · ${fmt(x.dep2)} · ${x.stop} · ${x.w} ${t('walk')}`)}
-    const msg=t('waMsg',{r:x.r,t:fmt(x.dep2),from:dir=='in'?'Seacrest':x.stop,to:dir=='in'?P.name:'Seacrest (home)',a:fmt(x.arr2+(dir=='out'?4:0))});
+    if(alerts&&c.today&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`${x.r} · ${fmt(x.dep2)} · ${x.stop} · ${x.w} ${t('walk')}`)}
+    const msg=t('waMsg',{r:x.r,t:fmt(x.dep2),from:dir=='in'?nm('Seacrest'):nm(x.stop),to:dir=='in'?nm(P.name):nm('Seacrest (home)'),a:fmt(x.arr2+(dir=='out'?4:0))});
     const ph=(store.get('phone')||'').replace(/[^0-9]/g,'');
     wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
-  }else{$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
+  }else if(c.planned){$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
+  else{$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
   // live status line
   const dot=$('lDot'),lt=$('lTx');
   if(live.ok===false){dot.className='dot';lt.textContent=t('liveOff')}
@@ -428,11 +467,11 @@ function render(){
     lt.textContent=n&&live.adj[n.id]>=2?t('liveOn',{n:Math.round(live.adj[n.id])}):live.buses.some(b=>b.line=='402')?t('liveOk'):t('liveNone')}
   else{dot.className='dot';lt.textContent='…'}
   // list
-  const shown=all.filter(x=>x.dep2>=c.min-2).slice(0,6);
-  $('list').innerHTML=shown.map(x=>{const li=Math.ceil(x.leave-c.min);
+  const shown=(c.planned&&plan.mode=='arrive'&&ok[0]?all.filter(x=>x.dep2>=ok[0].dep2-35):all.filter(x=>x.dep2>=c.min-2)).slice(0,6);
+  $('list').innerHTML=shown.map(x=>{const li=c.planned&&!c.today?999999:Math.ceil(x.leave-c.real);
     const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
-    return `<div class="row${x.leave<c.min-1?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(x.stop)}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))}<b>${li>0?esc(dur(li)):fmt(x.leave)}</b></div></div>`}).join('');
-  if(last!=dir+place+lang){last=dir+place+lang;steps(dir);$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:P.name})}
+    return `<div class="row${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
+  if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;steps(dir);$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(c.min);
 }
@@ -536,6 +575,26 @@ document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.datase
 $('bLang').onclick=()=>{lang=lang=='ml'?'en':'ml';store.set('lang',lang);applyText()};
 $('ph').value=store.get('phone')||'';
 $('bPh').onclick=()=>{store.set('phone',$('ph').value.trim());$('phSt').textContent=t('saved');render()};
+
+// ---------- Planner ----------
+let calTrip=null,pm=(plan&&plan.mode)||'leave';
+const setPm=v=>{pm=v;$('mLeave').setAttribute('aria-pressed',v=='leave');$('mArr').setAttribute('aria-pressed',v=='arrive')};
+$('bPlan').onclick=()=>{const pl=$('plan');pl.hidden=!pl.hidden;if(!pl.hidden){const td=todayStr();$('pD').min=td;$('pD').value=(plan&&plan.date)||td;$('pT').value=(plan&&plan.time)||fmt(Math.ceil((clock().min+30)/5)*5);setPm(pm)}};
+$('mLeave').onclick=()=>setPm('leave');$('mArr').onclick=()=>setPm('arrive');
+$('bShow').onclick=()=>{const d=$('pD').value,tm=$('pT').value;if(!d||!tm)return;plan={date:d<todayStr()?todayStr():d,time:tm,mode:pm};store.set('plan',JSON.stringify(plan));$('plan').hidden=true;if(mode=='auto'){}render();window.scrollTo({top:0,behavior:'smooth'})};
+$('bNow').onclick=()=>{plan=null;store.set('plan','');render()};
+// Calendar file with reminders, so the phone alerts even when the app is closed
+const dubOff=ms=>{const q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms));const g=k=>+q.find(x=>x.type==k).value;return Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'))-ms};
+const utc=(ds,mins)=>{const[Y,M,D]=ds.split('-').map(Number);const g=Date.UTC(Y,M-1,D,0,Math.round(mins));return new Date(g-dubOff(g)).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')};
+$('cal').onclick=()=>{
+  const x=calTrip;if(!x||!plan)return;const dir=dirNow(),P=PLC(),to=dir=='in'?nm(P.name):nm('Seacrest');
+  const L=[ 'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Galway Bus//EN','BEGIN:VEVENT','UID:'+Date.now()+'@galway-bus','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+    'DTSTART:'+utc(plan.date,x.leave),'DTEND:'+utc(plan.date,x.arr2),'SUMMARY:'+t('calSum',{r:x.r,to}),
+    'DESCRIPTION:'+t('calDesc',{l:fmt(x.leave),r:x.r,t:fmt(x.dep2),stop:nm(x.stop)+(x.num?' '+x.num:''),a:fmt(x.arr2)}).replace(/,/g,'\\,'),
+    'LOCATION:'+nm(x.stop),'BEGIN:VALARM','TRIGGER:-PT'+buf+'M','ACTION:DISPLAY','DESCRIPTION:'+t('calAl'),'END:VALARM',
+    'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+t('calAl'),'END:VALARM','END:VEVENT','END:VCALENDAR'];
+  try{const u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='bus-'+plan.date+'-'+fmt(x.leave).replace(':','')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){}
+};
 
 // ---------- Install + offline ----------
 let deferred=null;
