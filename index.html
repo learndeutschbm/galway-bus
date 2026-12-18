@@ -32,7 +32,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-tab="now">
 
 <style>
 header{background:var(--sea);color:#fff;padding:14px 16px 22px}
@@ -216,6 +216,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 </style>
 <style>
 .tab[hidden]{display:none}
+body:not([data-tab=now]) header .in>*:not(.top):not(h1){display:none}
+body:not([data-tab=now]) header{padding-bottom:14px}
+.lsw{display:flex;gap:8px;margin:0 0 10px}.lsw button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Figtree,sans-serif;cursor:pointer}.lsw button[aria-pressed=true]{border-color:var(--sea);outline:2px solid #ffd166;outline-offset:-2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{border:0;background:none;color:var(--mute);font:600 13px Figtree,"Noto Sans Malayalam",sans-serif;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 .tabs button span{font-size:22px;line-height:1}
@@ -263,6 +266,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 
 <section>
 <h2 data-i="lineH"></h2>
+<div class="lsw" role="group"><button data-l="402" aria-pressed="false">402</button><button data-l="411" aria-pressed="false">411</button></div>
 <div class="lsub" id="lineSub"></div>
 <ol class="line" id="line"></ol>
 </section>
@@ -407,8 +411,9 @@ pMiss:'✋ {t}-ന്റെ {r} ബസിനായി ഓടേണ്ട, അത
 busAt:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സ്റ്റോപ്പിൽ നിന്ന് {d} അകലെ{late}.',busComing:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സീക്രെസ്റ്റിലേക്ക് (Seacrest) വരുന്നു{late}.',busEast:'📍 നിങ്ങളുടെ 402 മെർലിൻ പാർക്ക് (Merlin Park) ഭാഗത്താണ്, ഐർ സ്ക്വയറിൽ (Eyre Square) നിന്ന് {d} അകലെ{late}.',
 lateS:', {n} മിനിറ്റ് വൈകി',onS:', കൃത്യസമയം',no411:'📍 411-ന് ലൈവ് ലൊക്കേഷൻ ഇല്ല. സമയം ടൈംടേബിളിൽ നിന്നാണ്.',seeMap:'മാപ്പിൽ കാണുക',mAway:'{n} മീ',kmAway:'{n} കി.മീ'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>{lineSel=b.dataset.l;render()});
 
-function goTab(n){document.querySelectorAll('.tab').forEach(e=>e.hidden=e.id!=='tab-'+n);
+function goTab(n){document.body.dataset.tab=n;document.querySelectorAll('.tab').forEach(e=>e.hidden=e.id!=='tab-'+n);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
   store.set('tab',n);if(n==='now'&&typeof map!=='undefined'&&map)setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
@@ -623,7 +628,7 @@ function findBus(x,dir){
 }
 
 // ---------- Tap a bus: where is it now ----------
-let selId=null,lastAll=[];
+let selId=null,lastAll=[],lineSel=null;
 function busWhere(x,dir){
   const now=clock().min,Lk=LINES[x.k],tm=Lk.map(s=>stopT(x.k,x.row,s[1])+x.late);
   // live GPS for the next 402
@@ -699,8 +704,8 @@ function render(){
   $('list').innerHTML=shown.map(x=>{const li=c.planned&&!c.today?999999:Math.ceil(x.leave-c.real);
     const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
     return `<div data-id="${x.id}" class="row${x.id==selId?' sel':''}${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
-  lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;render();showBus(lastAll.find(y=>y.id==selId),dir)});
-  const sel=all.find(y=>y.id==selId)||ok[0]||null;nearBoard(c);
+  lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;lineSel=null;render();showBus(lastAll.find(y=>y.id==selId),dir)});
+  const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);
   steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(clock().min,ok[0]||null);
