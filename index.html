@@ -325,6 +325,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <button id="bHome" data-i="setHome"></button>
 <span class="small" id="homeSt"></span>
 </div>
+<button id="bTest" class="pick" style="margin-top:14px" data-i="testAl"></button>
 <button id="bUpd" class="pick" style="margin-top:14px" data-i="upd"></button>
 <p class="small" data-i="sources"></p>
 </section>
@@ -340,7 +341,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -380,7 +381,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -430,6 +431,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.datas
 let lang=store.get('lang')||'ml';
 const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const $=id=>document.getElementById(id);
+$('bTest').onclick=async()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume()}catch(e){}try{if('Notification' in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}alarm(t('alarmB'))};
 $('bUpd').onclick=async()=>{try{const r=await navigator.serviceWorker.getRegistrations();for(const x of r)await x.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sub').forEach(e=>e.hidden=e.id!=='sub-'+b.dataset.sub);document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 const NM={'Eyre Square':'ഐർ സ്ക്വയർ','Eyre Square (City Direct)':'ഐർ സ്ക്വയർ, City Direct','Ceannt Station':'ഗാൽവേ ട്രെയിൻ & ബസ് സ്റ്റേഷൻ','Galway Cathedral':'ഗാൽവേ കത്തീഡ്രൽ','University of Galway':'യൂണിവേഴ്സിറ്റി ഓഫ് ഗാൽവേ','University Hospital Galway':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ ഗാൽവേ','University Hospital':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ','Westside Shopping Centre':'വെസ്റ്റ്സൈഡ് ഷോപ്പിംഗ് സെന്റർ','Westside Centre':'വെസ്റ്റ്സൈഡ് സെന്റർ','University (Main Gate)':'യൂണിവേഴ്സിറ്റി മെയിൻ ഗേറ്റ്','Lower Newcastle Road':'ലോവർ ന്യൂകാസിൽ റോഡ്','Seacrest':'സീക്രെസ്റ്റ്','Seacrest (home)':'സീക്രെസ്റ്റ്, വീട്','Círín na Mara':'സീക്രെസ്റ്റ്','Cúirt an Mhainéir':'മാനർ കോർട്ട്','An Cimín Mór':'കിമ്മീൻമോർ',
@@ -603,6 +605,11 @@ function lineList(x,c){
 
 // ---------- Alerts ----------
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+1);o.start();o.stop(actx.currentTime+1)}catch(e){}}
+function alarm(txt){
+  try{if(actx){actx.resume();for(let i=0;i<10;i++){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+i*.45;o.type='square';o.frequency.value=i%2?1100:880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,t0);g.gain.setValueAtTime(.001,t0+.3);o.start(t0);o.stop(t0+.32)}}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(Array.from({length:10},()=>[300,150]).flat())}catch(e){}
+  try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus-run',renotify:true,requireInteraction:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:Array.from({length:10},()=>[300,150]).flat()};if(swReg)swReg.showNotification(t('alarmT'),o);else new Notification(t('alarmT'),o)}}catch(e){}
+}
 function notify(txt){
   beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}
   try{if('Notification' in window&&Notification.permission=='granted'){const o={body:txt,tag:'bus',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[400,200,400]};if(swReg)swReg.showNotification(t('title'),o);else new Notification(t('title'),o)}}catch(e){}
@@ -699,6 +706,7 @@ function render(){
     $('hDet').innerHTML=`<span class="b b${x.r}">${x.r}</span> `+esc(t('det',{r:'',t:fmt(x.dep2),stop:nm(x.stop)+(x.num?', '+t('stop')+' '+x.num:''),w:x.w,to:dir=='in'?nm(P.name):'66 The Rise',a:fmt(x.arr2)}))+(x.late>=2?` <span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:'');
     const id=x.id;
     if(alerts&&c.today&&li<=buf&&li>-1&&!fired[id]){fired[id]=1;notify(`${x.r} · ${fmt(x.dep2)} · ${x.stop} · ${x.w} ${t('walk')}`)}
+    if(alerts&&c.today&&li<=1&&li>-3&&!fired[id+'u']){fired[id+'u']=1;alarm(`${x.r} · ${fmt(x.dep2)} · ${x.stop}`)}
     paceLines(x,c,dir,all);
     const msg=t('waMsg',{r:x.r,t:fmt(x.dep2),from:dir=='in'?nm('Seacrest'):nm(x.stop),to:dir=='in'?nm(P.name):nm('Seacrest (home)'),a:fmt(x.arr2+(dir=='out'?4:0))});
     const ph=(store.get('phone')||'').replace(/[^0-9]/g,'');
