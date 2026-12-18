@@ -1,5 +1,5 @@
 // Galway Bus service worker: works offline and shows alerts
-const CACHE = 'galway-bus-v11';
+const CACHE = 'galway-bus-v12';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
