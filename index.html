@@ -146,12 +146,6 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 6px;background:#3ddc84;color:#06301a;margin-left:6px;vertical-align:2px}
 .tag.lt{background:#ffd166;color:#3a2a00}
 </style>
-<section>
-<h2 data-i="nextBuses"></h2>
-<p class="small" data-i="tapBus"></p>
-<div class="list" id="list"></div>
-</section>
-
 <style>
 .near{display:grid;gap:10px}
 .st2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
@@ -162,12 +156,6 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .st2 .d b{font-family:Figtree,sans-serif}
 .row{cursor:pointer}.row.sel{outline:3px solid #ffd166;outline-offset:-1px}
 </style>
-<section>
-<h2 data-i="nearH"></h2>
-<p class="small" data-i="nearNote"></p>
-<div class="near" id="near"></div>
-</section>
-
 <style>
 .lsub{margin:-4px 0 10px;color:var(--mute);font-size:15px}
 .line{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 0}
@@ -185,12 +173,6 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .line li.out{opacity:.45}.line li.past .tm{color:var(--mute);text-decoration:line-through}
 .line li.out .tr::before{background:var(--line)}
 </style>
-<section>
-<h2 data-i="lineH"></h2>
-<div class="lsub" id="lineSub"></div>
-<ol class="line" id="line"></ol>
-</section>
-
 <style>
 #map{height:380px;border-radius:16px;border:1px solid var(--line);background:light-dark(#e6eef2,#182a38);z-index:0}
 .bus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font:800 11px Figtree,sans-serif;border:3px solid #fff;box-shadow:0 1px 4px #0006}
@@ -201,6 +183,57 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
+<style>
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.btns a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--sea);color:#fff;font-weight:600}
+.btns a span{font-weight:400;font-size:13px;opacity:.85}
+.btns a.r{background:var(--r402)}.btns a.g{background:var(--r411)}
+</style>
+<style>
+.fares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.fare{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fare b{display:block;font-size:30px;line-height:1.1;color:var(--r402);font-family:Figtree,sans-serif}
+.fare.top{background:var(--sea);color:#fff;border-color:var(--sea)}.fare.top b{color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+</style>
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+</style>
+<style>
+.tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.tt div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.tt div b{font-size:18px;font-family:Figtree,sans-serif}
+.tt .past{opacity:.38}
+.set{display:grid;gap:8px;max-width:420px}
+.set select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
+.set input{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
+.set button{border:0;background:var(--sea);color:#fff;cursor:pointer}
+</style>
+<style>
+.tab[hidden]{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;color:var(--mute);font:600 13px Figtree,"Noto Sans Malayalam",sans-serif;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.tabs button span{font-size:22px;line-height:1}
+.tabs button[aria-selected=true]{color:var(--sea);box-shadow:inset 0 3px 0 var(--sea)}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+</style>
+<div class="tab" id="tab-now" role="tabpanel">
+<section>
+<h2 data-i="nextBuses"></h2>
+<p class="small" data-i="tapBus"></p>
+<div class="list" id="list"></div>
+</section>
+
+<section>
+<h2 id="stH"></h2>
+<ol class="steps" id="steps"></ol>
+</section>
+
 <section>
 <h2 data-i="map"></h2>
 <div id="map" role="img" aria-label="Map of bus routes 402 and 411"></div>
@@ -214,13 +247,27 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <p class="small" id="pickSt"></p>
 <p class="small" data-i="mapNote"></p>
 </section>
+</div>
+<div class="tab" id="tab-times" role="tabpanel" hidden>
+<section>
+<h2 id="ttH"></h2>
+<div class="tt" id="tt"></div>
+<p class="small" data-i="ttNote"></p>
+</section>
 
-<style>
-.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.btns a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--sea);color:#fff;font-weight:600}
-.btns a span{font-weight:400;font-size:13px;opacity:.85}
-.btns a.r{background:var(--r402)}.btns a.g{background:var(--r411)}
-</style>
+<section>
+<h2 data-i="nearH"></h2>
+<p class="small" data-i="nearNote"></p>
+<div class="near" id="near"></div>
+</section>
+
+<section>
+<h2 data-i="lineH"></h2>
+<div class="lsub" id="lineSub"></div>
+<ol class="line" id="line"></ol>
+</section>
+</div>
+<div class="tab" id="tab-more" role="tabpanel" hidden>
 <section>
 <h2 data-i="liveTimes"></h2>
 <div class="btns">
@@ -233,15 +280,6 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <p class="small" data-i="liveNote"></p>
 </section>
 
-<style>
-.fares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
-.fare{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.fare b{display:block;font-size:30px;line-height:1.1;color:var(--r402);font-family:Figtree,sans-serif}
-.fare.top{background:var(--sea);color:#fff;border-color:var(--sea)}.fare.top b{color:#fff}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--mute);font-weight:600}
-</style>
 <section>
 <h2 data-i="cost"></h2>
 <div class="fares">
@@ -262,33 +300,6 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 <p class="small" data-i="fareNote"></p>
 </section>
 
-<style>
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.steps .n{width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:800}
-.steps b{display:block}
-</style>
-<section>
-<h2 id="stH"></h2>
-<ol class="steps" id="steps"></ol>
-</section>
-
-<style>
-.tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.tt div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
-.tt div b{font-size:18px;font-family:Figtree,sans-serif}
-.tt .past{opacity:.38}
-.set{display:grid;gap:8px;max-width:420px}
-.set select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
-.set input{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-weight:400}
-.set button{border:0;background:var(--sea);color:#fff;cursor:pointer}
-</style>
-<section>
-<h2 id="ttH"></h2>
-<div class="tt" id="tt"></div>
-<p class="small" data-i="ttNote"></p>
-</section>
-
 <section>
 <h2 data-i="settings"></h2>
 <div class="set">
@@ -303,13 +314,19 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 </div>
 <p class="small" data-i="sources"></p>
 </section>
+</div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="now" aria-selected="true"><span>🚌</span><b data-i="tabNow"></b></button>
+<button role="tab" data-tab="times" aria-selected="false"><span>🕒</span><b data-i="tabTimes"></b></button>
+<button role="tab" data-tab="more" aria-selected="false"><span>ℹ️</span><b data-i="tabMore"></b></button>
+</nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -349,7 +366,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -390,6 +407,11 @@ pMiss:'✋ {t}-ന്റെ {r} ബസിനായി ഓടേണ്ട, അത
 busAt:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സ്റ്റോപ്പിൽ നിന്ന് {d} അകലെ{late}.',busComing:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സീക്രെസ്റ്റിലേക്ക് (Seacrest) വരുന്നു{late}.',busEast:'📍 നിങ്ങളുടെ 402 മെർലിൻ പാർക്ക് (Merlin Park) ഭാഗത്താണ്, ഐർ സ്ക്വയറിൽ (Eyre Square) നിന്ന് {d} അകലെ{late}.',
 lateS:', {n} മിനിറ്റ് വൈകി',onS:', കൃത്യസമയം',no411:'📍 411-ന് ലൈവ് ലൊക്കേഷൻ ഇല്ല. സമയം ടൈംടേബിളിൽ നിന്നാണ്.',seeMap:'മാപ്പിൽ കാണുക',mAway:'{n} മീ',kmAway:'{n} കി.മീ'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function goTab(n){document.querySelectorAll('.tab').forEach(e=>e.hidden=e.id!=='tab-'+n);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
+  store.set('tab',n);if(n==='now'&&typeof map!=='undefined'&&map)setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 let lang=store.get('lang')||'ml';
 const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const $=id=>document.getElementById(id);
@@ -559,7 +581,7 @@ function lineList(x,c){
     const bus=i==here?`<em class="bh">${esc(t('busHere'))}</em>`:'';
     h+=`<li class="${cls}" data-c="${Lk[i][0]}"><span class="tm">${fmt(times[i])}</span><span class="tr"></span><span class="sn">${esc(nm(s[0]))}${stopNum(Lk[i][0])?` <small>${stopNum(Lk[i][0])}</small>`:''}${tag}${bus}</span></li>`}
   box.innerHTML=h;
-  box.querySelectorAll('li').forEach(li=>li.onclick=()=>{const s=STOPS[li.dataset.c];if(map&&s){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17)}});
+  box.querySelectorAll('li').forEach(li=>li.onclick=()=>{const s=STOPS[li.dataset.c];if(map&&s){goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17)}});
 }
 
 // ---------- Alerts ----------
@@ -588,7 +610,7 @@ function paceLines(x,c,dir,all){
   else if(b.kind=='coming')txt=t('busComing',{p:nm(near),late:lateTx});
   else txt=t('busAt',{p:nm(near),d:far(dist(b.lat,b.lon,bp[0],bp[1])),late:lateTx});
   $('bnTx').textContent=txt;$('bnMap').hidden=!map;bn.hidden=false;
-  $('bnMap').onclick=()=>{if(!map)return;$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([b.lat,b.lon],16)};
+  $('bnMap').onclick=()=>{if(!map)return;goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([b.lat,b.lon],16)};
 }
 const toSea=b=>/seacrest|shangort|c[ií]r[ií]n/i.test(b.dest);
 function findBus(x,dir){
@@ -620,7 +642,7 @@ function showBus(x,dir){
   else if(w.done)h+=esc(t('busDone',{r:x.r}));
   else h+=esc(t('busNow',{r:x.r,p:nm(STOPS[nearestOn(Lk,w.ll)][0])}));
   h+='<br>'+esc(tB>=now?t('reach',{stop:nm(STOPS[x.b][0]),t:fmt(tB),n:Math.max(0,Math.round(tB-now))}):t('reachPast',{stop:nm(STOPS[x.b][0]),t:fmt(tB)}));
-  $('map').scrollIntoView({behavior:'smooth',block:'center'});
+  goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});
   map.setView(w.ll,16);L.popup({maxWidth:260}).setLatLng(w.ll).setContent(h).openOn(map);
 }
 
@@ -635,7 +657,7 @@ function nearBoard(c){
     return{cd,d,parts}}).filter(o=>o.parts.length&&o.d<=800).sort((a,b)=>a.d-b.d);
   $('near').innerHTML=rows.map(o=>`<div class="st2" data-c="${o.cd}"><div class="h"><b>${esc(nm(STOPS[o.cd][0]))}</b><span>${stopNum(o.cd)?esc(t('stop'))+' '+stopNum(o.cd)+' · ':''}${Math.round(o.d)} m · ${walkM(from,SLL(o.cd))} ${esc(t('walk'))}</span></div>
     <div class="d">${o.parts.map(q=>`<span><span class="b b${q.r}">${q.r}</span> <i>${esc(t(q.dir))}</i> ${q.nx.length?q.nx.map(v=>`<b>${fmt(v)}</b>`).join(' '):esc(t('none'))}</span>`).join('')}</div></div>`).join('');
-  $('near').querySelectorAll('.st2').forEach(el=>el.onclick=()=>{const s=STOPS[el.dataset.c];if(map){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17);L.popup().setLatLng([s[1],s[2]]).setContent(esc(nm(s[0]))).openOn(map)}});
+  $('near').querySelectorAll('.st2').forEach(el=>el.onclick=()=>{const s=STOPS[el.dataset.c];if(map){goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17);L.popup().setLatLng([s[1],s[2]]).setContent(esc(nm(s[0]))).openOn(map)}});
 }
 
 // ---------- Main render ----------
@@ -791,7 +813,7 @@ function stopSel(){for(const r of ['411','402']){const el=$('s'+r),v=store.get('
 // pick home by tapping the map
 let picking=false;
 $('bPick').onclick=()=>{if(!map)return;picking=!picking;$('bPick').classList.toggle('on',picking);$('bPick').textContent=picking?t('pickNow'):t('pickHome');$('pickSt').textContent='';
-  if(picking){map.setView(HOME,18);$('map').scrollIntoView({behavior:'smooth',block:'center'})}};
+  if(picking){map.setView(HOME,18);goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'})}};
 if(map)map.on('click',e=>{if(!picking)return;picking=false;HOME=[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)];homeSet=true;store.set('home',JSON.stringify(HOME));
   $('bPick').classList.remove('on');$('bPick').textContent=t('pickHome');$('pickSt').textContent=t('pickDone',{ll:HOME.join(', ')});$('homeSt').textContent=t('homeSaved');stopSel();render()});
 $('bHome').onclick=()=>{if(!pos){$('homeSt').textContent=t('homeNeedLoc');locate();return}HOME=[pos[0],pos[1]];homeSet=true;store.set('home',JSON.stringify(HOME));$('homeSt').textContent=t('homeSaved');stopSel();render()};
