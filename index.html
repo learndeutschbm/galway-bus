@@ -100,6 +100,7 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <div class="lab" id="hLab"></div>
 <div class="big" id="hBig">–</div>
 <div class="det" id="hDet"></div>
+<div class="det" id="tmr" hidden style="font-weight:700"></div>
 <div class="pace" id="pace" hidden></div>
 <div class="busnow" id="bnow" hidden><span id="bnTx"></span> <button id="bnMap" data-i="seeMap"></button></div>
 <div class="miss" id="miss" hidden></div>
@@ -338,7 +339,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -378,7 +379,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -703,6 +704,7 @@ function render(){
     wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
   }else if(c.planned){paceLines(null,c,dir,all);$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
   else{paceLines(null,c,dir,all);$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
+  {const n=ok[0],tm=$('tmr');if(alerts&&dir=='in'&&n&&n.leave-c.real>buf){tm.hidden=false;tm.textContent=t('tmrOn',{a:fmt(n.leave-buf),b:buf,r:n.r,t:fmt(n.dep2)})}else if(alerts&&dir=='in'&&n){tm.hidden=false;tm.textContent=t('tmrNow')}else tm.hidden=true}
   // live status line
   const dot=$('lDot'),lt=$('lTx');
   if(live.ok===false){dot.className='dot';lt.textContent=t('liveOff')}
@@ -819,7 +821,7 @@ $('bAl').onclick=async()=>{alerts=!alerts;store.set('alerts',alerts?'1':'0');
 $('buf').value=String(buf);
 $('buf').onchange=e=>{buf=+e.target.value;store.set('buf',buf);render()};
 $('dst').onchange=e=>{place=e.target.value;store.set('place',place);render()};
-document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;store.set('mode',mode);render()});
+document.querySelectorAll('.dir button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;store.set('mode',mode);if(mode=='in'&&!alerts)$('bAl').onclick();else render()});
 $('bLang').onclick=()=>{lang=lang=='ml'?'en':'ml';store.set('lang',lang);applyText()};
 $('ph').value=store.get('phone')||'';
 function stopSel(){for(const r of ['411','402']){const el=$('s'+r),v=store.get('stop'+r)||'';
@@ -860,13 +862,14 @@ if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceW
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 function instText(){$('instTx').innerHTML=ios?t('instI'):t('instA');$('bInst').hidden=ios||!deferred}
-if(!standalone&&store.get('instX')!='1'){
+if(standalone)store.set('installed','1');
+if(!standalone&&store.get('instX')!='1'&&store.get('installed')!='1'){
   if(ios)$('inst').hidden=false;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false;instText()});
 }
 $('bInst').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('inst').hidden=true};
 $('bInstX').onclick=()=>{store.set('instX','1');$('inst').hidden=true};
-window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
+window.addEventListener('appinstalled',()=>{store.set('installed','1');$('inst').hidden=true});
 
 if(store.get('loc')=='1')locate();
 applyText();
