@@ -316,6 +316,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <button id="bHome" data-i="setHome"></button>
 <span class="small" id="homeSt"></span>
 </div>
+<button id="bUpd" class="pick" style="margin-top:14px" data-i="upd"></button>
 <p class="small" data-i="sources"></p>
 </section>
 </div>
@@ -330,7 +331,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -370,7 +371,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -420,6 +421,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.datas
 let lang=store.get('lang')||'ml';
 const t=(k,v={})=>String((TX[lang][k]??TX.en[k])||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const $=id=>document.getElementById(id);
+$('bUpd').onclick=async()=>{try{const r=await navigator.serviceWorker.getRegistrations();for(const x of r)await x.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 const NM={'Eyre Square':'ഐർ സ്ക്വയർ','Eyre Square (City Direct)':'ഐർ സ്ക്വയർ, City Direct','Ceannt Station':'ഗാൽവേ ട്രെയിൻ & ബസ് സ്റ്റേഷൻ','Galway Cathedral':'ഗാൽവേ കത്തീഡ്രൽ','University of Galway':'യൂണിവേഴ്സിറ്റി ഓഫ് ഗാൽവേ','University Hospital Galway':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ ഗാൽവേ','University Hospital':'യൂണിവേഴ്സിറ്റി ഹോസ്പിറ്റൽ','Westside Shopping Centre':'വെസ്റ്റ്സൈഡ് ഷോപ്പിംഗ് സെന്റർ','Westside Centre':'വെസ്റ്റ്സൈഡ് സെന്റർ','University (Main Gate)':'യൂണിവേഴ്സിറ്റി മെയിൻ ഗേറ്റ്','Lower Newcastle Road':'ലോവർ ന്യൂകാസിൽ റോഡ്','Seacrest':'സീക്രെസ്റ്റ്','Seacrest (home)':'സീക്രെസ്റ്റ്, വീട്','Círín na Mara':'സീക്രെസ്റ്റ്','Cúirt an Mhainéir':'മാനർ കോർട്ട്','An Cimín Mór':'കിമ്മീൻമോർ',
 'Seanghort':'ഷാങ്ഗോർട്ട്','Gentian Hill':'ജെൻഷ്യൻ ഹിൽ','Knocknacarra Road':'നോക്നകാര റോഡ്','Kingston Gardens':'കിംഗ്സ്റ്റൺ ഗാർഡൻസ്','Manor Drive':'മാനർ ഡ്രൈവ്','Shantalla':'ഷാന്റല്ല','Maunsells Road':'മോൺസൽസ് റോഡ്','Colmcille Road':'കോൾംകിൽ റോഡ്','Costello Road':'കോസ്റ്റെല്ലോ റോഡ്','St Francis Street':'സെന്റ് ഫ്രാൻസിസ് സ്ട്രീറ്റ്','Merlin Park':'മെർലിൻ പാർക്ക്','Shangort Road':'ഷാങ്ഗോർട്ട് റോഡ്','Mainéar Mhóin na Lao':'മോണലീ മാനർ','Clós na dTúdarach':'ട്യൂഡർ ക്ലോസ്','Páirc Chnoc na Cathrach':'നോക്നകാര പാർക്ക്','Arda an Chlaí Bháin':'ക്ലൈബോൺ ഹൈറ്റ്സ്','Ionad Siopadóireachta Chnoc na Cathrach':'നോക്നകാര ഷോപ്പിംഗ് സെന്റർ','Páirc na Ceapaí':'കപ്പാ പാർക്ക്','University South':'യൂണിവേഴ്സിറ്റി സൗത്ത്','Lower Newcastle':'ലോവർ ന്യൂകാസിൽ','Saint Francis Street':'സെന്റ് ഫ്രാൻസിസ് സ്ട്രീറ്റ്','Clybaun Court':'ക്ലൈബോൺ കോർട്ട്','Westside Community Centre':'വെസ്റ്റ്സൈഡ് കമ്മ്യൂണിറ്റി സെന്റർ','Westside Park':'വെസ്റ്റ്സൈഡ് പാർക്ക്','Hawthorn Place':'ഹോത്തോൺ പ്ലേസ്','Rockfield Park':'റോക്ക്ഫീൽഡ് പാർക്ക്','Brooklawn':'ബ്രൂക്ക്ലോൺ','Costello Road':'കോസ്റ്റെല്ലോ റോഡ്','McDara Road':'മക്ദാര റോഡ്'};
 // Irish names on signs, with the English name people use

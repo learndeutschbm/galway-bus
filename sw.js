@@ -1,5 +1,5 @@
 // Galway Bus service worker: works offline and shows alerts
-const CACHE = 'galway-bus-v8';
+const CACHE = 'galway-bus-v9';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.hostname.includes('nationaltransport.ie')) return;
   // The app page: get the newest version, fall back to the saved copy when offline
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => {
+    e.respondWith(fetch(e.request, {cache: 'reload'}).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r;
     }).catch(() => caches.match('./index.html')));
     return;
