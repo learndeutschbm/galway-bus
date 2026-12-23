@@ -218,7 +218,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 <style>
 [hidden]{display:none!important}
 .tab[hidden],.sub[hidden]{display:none}
-.seg{max-width:760px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,"Noto Sans Malayalam",sans-serif;cursor:pointer;padding:0 4px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.seg{max-width:760px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.seg button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,"Noto Sans Malayalam",sans-serif;cursor:pointer;padding:0 4px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 @media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#ffd166;color:#2b2000;border-color:#ffd166}}
 body:not([data-tab=now]) header .in>*:not(.top):not(h1){display:none}
 body:not([data-tab=now]) header{padding-bottom:14px}
@@ -256,7 +256,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </section>
 </div>
 <div class="tab" id="tab-times" role="tabpanel" hidden>
-<div class="seg" role="tablist"><button data-sub="today" aria-pressed="true" data-i="subToday"></button><button data-sub="near" aria-pressed="false" data-i="subNear"></button><button data-sub="stops" aria-pressed="false" data-i="subStops"></button></div>
+<div class="seg" role="tablist"><button data-sub="today" aria-pressed="true" data-i="subToday"></button><button data-sub="near" aria-pressed="false" data-i="subNear"></button><button data-sub="stops" aria-pressed="false" data-i="subStops"></button><button data-sub="other" aria-pressed="false" data-i="subOther"></button></div>
 <div class="sub" id="sub-today">
 <section>
 <h2 id="ttH"></h2>
@@ -278,6 +278,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <div class="lsub" id="lineSub"></div>
 <ol class="line" id="line"></ol>
 </section>
+</div>
+<div class="sub" id="sub-other" hidden>
+<style>.oth{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}.oth h3{margin:0 0 4px;font-size:18px}.oth .nx{font-size:15px;margin:6px 0}.oth .nx b{font-size:20px;font-family:Figtree,sans-serif}.oth .cs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.oth .cs span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font:600 14px Figtree,sans-serif}.oth .cs span.past{opacity:.38}</style>
+<section><h2 data-i="othH"></h2><p class="small" data-i="othNote"></p><div id="oth"></div></section>
 </div>
 </div>
 <div class="tab" id="tab-more" role="tabpanel" hidden>
@@ -341,7 +345,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{subOther:'Other buses',othH:'Other buses near home (410 and 412)',othNote:'These City Direct buses use the same stops as the 411. They run on weekdays only. Times are from the published timetable (checked 23 December 2026). Pay with Leap like the 411. Check the Christmas week timetable on citydirect.ie.',oth412:'412 · via Rahoon and Westside',oth410:'410 · via Salthill',oth412we:'The 412 does not run on Saturday or Sunday.',oth410we:'The 410 runs on weekdays. Saturday service began on 19 December, but its times could not be found. Check citydirect.ie.',othIn:'Next to Eyre Square from {s}',othOut:'Next bus home, reaching {s}',othArr:'arrives {a}',othIn2:'in {n} min',othNone:'No more today',othLeft:'leaves Eyre Square {a}',alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -381,7 +385,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{subOther:'മറ്റ് ബസുകൾ',othH:'വീടിനടുത്തുള്ള മറ്റ് ബസുകൾ (410, 412)',othNote:'ഈ City Direct ബസുകൾ 411-ന്റെ അതേ സ്റ്റോപ്പുകൾ ഉപയോഗിക്കുന്നു. പ്രവൃത്തിദിവസങ്ങളിൽ മാത്രം. സമയം ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്ന് (2026 ഡിസംബർ 23-ന് പരിശോധിച്ചത്). Leap ഉപയോഗിച്ച് പണമടയ്ക്കാം. ക്രിസ്മസ് ആഴ്ചയിലെ സമയം citydirect.ie-ൽ നോക്കുക.',oth412:'412 · റാഹൂൺ, വെസ്റ്റ്സൈഡ് വഴി',oth410:'410 · സാൾത്തിൽ വഴി',oth412we:'412 ശനി, ഞായർ ദിവസങ്ങളിൽ ഓടില്ല.',oth410we:'410 പ്രവൃത്തിദിവസങ്ങളിൽ ഓടുന്നു. ശനിയാഴ്ച സർവീസ് ഡിസംബർ 19-ന് തുടങ്ങി, പക്ഷേ സമയം കണ്ടെത്താനായില്ല. citydirect.ie നോക്കുക.',othIn:'{s}-ൽ നിന്ന് ഐർ സ്ക്വയറിലേക്ക് അടുത്തത്',othOut:'വീട്ടിലേക്കുള്ള അടുത്ത ബസ്, {s}-ൽ എത്തുന്നു',othArr:'{a}-ന് എത്തും',othIn2:'{n} മിനിറ്റിൽ',othNone:'ഇന്ന് ഇനി ഇല്ല',othLeft:'ഐർ സ്ക്വയറിൽ നിന്ന് {a}-ന് പുറപ്പെടും',alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -534,6 +538,24 @@ function stopT(k,row,off){const b=m(row[0]),D=m(row[1])-b,R=DREF[k];return off<=
 const walkM=(a,b)=>{const d=dist(a[0],a[1],b[0],b[1]);return d<40?0:Math.max(1,Math.ceil(d*1.3/75))};
 const SLL=c=>[STOPS[c][1],STOPS[c][2]];
 // Best stops for each trip: get on at the nearest stop, get off where she gets home first
+const OTH=[
+{r:'412',days:'wk',dirs:[
+ {k:'in',stop:'Arda an Chlaí Bháin',off:10,dur:13,first:'07:30',last:'17:00',step:30,toK:'Eyre Square'},
+ {k:'out',stop:'Clybaun Court',off:12,dur:12,first:'07:30',last:'17:00',step:30,from:'Eyre Square'}]},
+{r:'410',days:'wk',dirs:[
+ {k:'in',stop:'Arda an Chlaí Bháin',off:10,dur:18,first:'08:20',last:'17:20',step:60,toK:'Eyre Square'},
+ {k:'out',stop:'Páirc Chnoc na Cathrach',off:20,dur:8,first:'08:50',last:'17:50',step:60,from:'Eyre Square'}]}];
+function otherBuses(c){
+  const now=c.planned?c.min:c.real,wk=!['Sat','Sun'].includes(c.day);let h='';
+  for(const R of OTH){
+    h+=`<div class="oth"><h3><span class="b b${R.r}" style="background:#6b4eff">${R.r}</span> ${esc(t('oth'+R.r))}</h3>`;
+    if(!wk){h+=`<p class="small">${esc(t(R.r=='410'?'oth410we':'oth412we'))}</p></div>`;continue}
+    for(const d of R.dirs){
+      const ts=[];for(let x=m(d.first);x<=m(d.last);x+=d.step)ts.push(x+d.off);
+      const nx=ts.find(x=>x>=now),lab=d.k=='in'?t('othIn',{s:nm(d.stop)}):t('othOut',{s:nm(d.stop)});
+      h+=`<div class="nx">${esc(lab)}: `+(nx!=null?`<b>${fmt(nx)}</b> (${esc(d.k=='in'?t('othArr',{a:fmt(nx+d.dur)}):t('othLeft',{a:fmt(nx-d.off)}))}${nx-now>=0&&!c.planned?', '+esc(t('othIn2',{n:Math.max(0,Math.round(nx-now))})):''})`:esc(t('othNone')))+`</div><div class="cs">${ts.map(x=>`<span class="${x<now?'past':''}">${fmt(x)}</span>`).join('')}</div>`}
+    h+='</div>'}
+  $('oth').innerHTML=h}
 function legs(dir,r){
   const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;const pref=store.get('stop'+r);
   const ix=c=>Lk.findIndex(s=>s[0]==c),rows=TTday(ctx().day)[k],ti=ix(tgt);
@@ -726,7 +748,7 @@ function render(){
     const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
     return `<div data-id="${x.id}" class="row${x.id==selId?' sel':''}${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
   lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;lineSel=null;render();showBus(lastAll.find(y=>y.id==selId),dir)});
-  const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);
+  const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);otherBuses(c);
   steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(clock().min,ok[0]||null);
