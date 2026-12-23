@@ -26,7 +26,7 @@ section{max-width:760px;margin:0 auto;padding:22px 16px}
 .small{font-size:13px;color:var(--mute)}
 a{color:inherit}
 .b{display:inline-block;color:#fff;font-weight:800;border-radius:7px;padding:0 8px;font-size:15px;font-family:Figtree,sans-serif}
-.b402{background:var(--r402)}.b411{background:var(--r411)}
+.b402{background:var(--r402)}.b411{background:var(--r411)}.b410{background:#7a3fc4}.b412{background:#b35400}
 button,select,input{font:600 16px inherit;font-family:inherit;min-height:44px;border-radius:12px}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -88,7 +88,7 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 </style>
 <header>
 <div class="in">
-<div class="top"><span class="sub"><span class="b b402">402</span> <span class="b b411">411</span> · 66 The Rise</span><button class="lang" id="bLang">English</button></div>
+<div class="top"><span class="sub"><span class="b b402">402</span> <span class="b b411">411</span> <span class="b b412">412</span> <span class="b b410">410</span> · 66 The Rise</span><button class="lang" id="bLang">English</button></div>
 <h1 data-i="title"></h1>
 <div class="dest"><label for="dst" data-i="whereTo"></label><select id="dst"></select></div>
 <div class="dir" role="group" aria-label="Direction">
@@ -218,7 +218,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 <style>
 [hidden]{display:none!important}
 .tab[hidden],.sub[hidden]{display:none}
-.seg{max-width:760px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.seg button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,"Noto Sans Malayalam",sans-serif;cursor:pointer;padding:0 4px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.seg{max-width:760px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,"Noto Sans Malayalam",sans-serif;cursor:pointer;padding:0 4px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 @media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#ffd166;color:#2b2000;border-color:#ffd166}}
 body:not([data-tab=now]) header .in>*:not(.top):not(h1){display:none}
 body:not([data-tab=now]) header{padding-bottom:14px}
@@ -243,10 +243,12 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 
 <section>
 <h2 data-i="map"></h2>
-<div id="map" role="img" aria-label="Map of bus routes 402 and 411"></div>
+<div id="map" role="img" aria-label="Map of bus routes 402, 410, 411 and 412"></div>
 <div class="legend">
 <span><i style="background:var(--r402)"></i>402</span>
 <span><i style="background:var(--r411)"></i>411</span>
+<span><i style="background:#b35400"></i>412</span>
+<span><i style="background:#7a3fc4"></i>410</span>
 <span><i style="background:#3ddc84"></i><span data-i="lgLive"></span></span>
 <span><i style="background:#1a73e8"></i><span data-i="lgYou"></span></span>
 </div>
@@ -256,7 +258,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </section>
 </div>
 <div class="tab" id="tab-times" role="tabpanel" hidden>
-<div class="seg" role="tablist"><button data-sub="today" aria-pressed="true" data-i="subToday"></button><button data-sub="near" aria-pressed="false" data-i="subNear"></button><button data-sub="stops" aria-pressed="false" data-i="subStops"></button><button data-sub="other" aria-pressed="false" data-i="subOther"></button></div>
+<div class="seg" role="tablist"><button data-sub="today" aria-pressed="true" data-i="subToday"></button><button data-sub="near" aria-pressed="false" data-i="subNear"></button><button data-sub="stops" aria-pressed="false" data-i="subStops"></button></div>
 <div class="sub" id="sub-today">
 <section>
 <h2 id="ttH"></h2>
@@ -274,14 +276,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <div class="sub" id="sub-stops" hidden>
 <section>
 <h2 data-i="lineH"></h2>
-<div class="lsw" role="group"><button data-l="402" aria-pressed="false">402</button><button data-l="411" aria-pressed="false">411</button></div>
+<div class="lsw" role="group"><button data-l="402" aria-pressed="false">402</button><button data-l="411" aria-pressed="false">411</button><button data-l="412" aria-pressed="false">412</button><button data-l="410" aria-pressed="false">410</button></div>
 <div class="lsub" id="lineSub"></div>
 <ol class="line" id="line"></ol>
 </section>
-</div>
-<div class="sub" id="sub-other" hidden>
-<style>.oth{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}.oth h3{margin:0 0 4px;font-size:18px}.oth .nx{font-size:15px;margin:6px 0}.oth .nx b{font-size:20px;font-family:Figtree,sans-serif}.oth .cs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.oth .cs span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font:600 14px Figtree,sans-serif}.oth .cs span.past{opacity:.38}</style>
-<section><h2 data-i="othH"></h2><p class="small" data-i="othNote"></p><div id="oth"></div></section>
 </div>
 </div>
 <div class="tab" id="tab-more" role="tabpanel" hidden>
@@ -345,7 +343,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{subOther:'Other buses',othH:'Other buses near home (410 and 412)',othNote:'These City Direct buses use the same stops as the 411. They run on weekdays only. Times are from the published timetable (checked 23 December 2026). Pay with Leap like the 411. Check the Christmas week timetable on citydirect.ie.',oth412:'412 · via Rahoon and Westside',oth410:'410 · via Salthill',oth412we:'The 412 does not run on Saturday or Sunday.',oth410we:'The 410 runs on weekdays. Saturday service began on 19 December, but its times could not be found. Check citydirect.ie.',othIn:'Next to Eyre Square from {s}',othOut:'Next bus home, reaching {s}',othArr:'arrives {a}',othIn2:'in {n} min',othNone:'No more today',othLeft:'leaves Eyre Square {a}',alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrSoon:'⏱ Timer on: leave in {n} min',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -354,15 +352,15 @@ sat:'Saturday timetable: the 402 times are approximate, so check the live status
 liveOn:'Live: the 402 is running about {n} min late',liveOk:'Live: the 402 is on time',liveNone:'Live: no 402 near you right now',liveOff:'Live data not available, using the timetable',live411:'The 411 has no live tracking, so its times come from the timetable.',
 wa:'Send WhatsApp to husband',waMsg:'I am taking the {r} bus at {t} from {from}. I will reach {to} at about {a}.',
 nextBuses:'Next buses',stop:'Stop',arr:'arrives',walk:'min walk',leaveIn:'Leave in',leaveNow:'Leave now',tooLate:'Too late',late:'+{n} late',ontime:'live',
-map:'Map',lgLive:'Live GPS bus',lgYou:'You',mapNote:'Buses with a green ring are live GPS positions from bustimes.org. The others are estimated from the timetable. Route lines are approximate.',
+map:'Map',lgLive:'Live GPS bus',lgYou:'You',mapNote:'Buses with a green ring are live GPS positions from bustimes.org. The others are estimated from the timetable. Route lines are approximate, above all the 410 through Salthill and the 412 through Rahoon.',
 liveTimes:'Live bus times',lk1:'402 live · Seacrest stop',lk2:'411 · Seacrest stop',lk3:'402 live · Eyre Square',lk4:'411 · Eyre Square',leap:'Leap card balance',
-liveNote:'The free TFI Live app also shows real-time times for the 402. The 411 (City Direct) is not tracked live anywhere.',
-cost:'How much it costs',f1:'Leap card, 402 or 411',f1b:'one way, adult',f2:'Cash on the 402',f2b:'one way, adult. Bring exact change',f3:'Return with Leap',f3b:'there and back',f4:'Taxi',f4b:'daytime, about €14.50 at night or Sunday',
+liveNote:'The free TFI Live app also shows real-time times for the 402. The City Direct buses (410, 411, 412) are not tracked live.',
+cost:'How much it costs',f1:'Leap card, any of these buses',f1b:'one way, adult',f2:'Cash on the 402',f2b:'one way, adult. Bring exact change',f3:'Return with Leap',f3b:'there and back',f4:'Taxi',f4b:'daytime, about €14.50 at night or Sunday',
 tk:'Ticket',adult:'Adult',student:'Student / 19–25',child:'Child',leapSingle:'Leap single',cashSingle:'Cash single (402)',week:'7-day Leap',month:'Month Leap',
 fareNote:'The 411 is run by City Direct. Its cash fare could not be confirmed, so use a Leap card. The taxi price is a rough estimate for about 5.5 km; booking by phone or app can add up to €2. A flat €1.70 Leap fare is planned for Galway during 2027.',
 jOut:'The journey to {to}',jHome:'The journey home',
 ttIn:"Today's times from Seacrest",ttOut:"Today's times from {to}",
-ttNote:'Weekday and 411 weekend times are from the published timetables. 402 weekend times are approximate. Live delays for the 402 are added automatically when available.',
+ttNote:'The 410 and 412 are shown Monday to Friday only. The 410 also has a new Saturday service, but its times are not in the app yet. Holiday times (Christmas, bank holidays) can differ, so check citydirect.ie and buseireann.ie. Weekday and 411 weekend times are from the published timetables. 402 weekend times are approximate. Live delays for the 402 are added automatically when available.',
 settings:'Settings',phLabel:"Husband's WhatsApp number (with country code)",save:'Save',saved:'Saved.',
 sources:'Sources: Transport for Ireland, Bus Éireann, City Direct timetables, bustimes.org (live 402 positions), Open-Meteo (weather). Checked 14 December 2026.',
 install:'Install',notNow:'Not now',instA:'<b>Install Galway Bus</b><br>Add it to your home screen so it opens like an app.',instI:'<b>Install Galway Bus</b><br>In Safari, tap the Share button, then <b>Add to Home Screen</b>.',
@@ -372,7 +370,7 @@ s1:'Walk to the right stop',s1in402:'The 402 leaves from Círín na Mara (Seacre
 s2:'Pay as you get on',s2t:'Tap your Leap card (€1.35). On the 402 you can also pay €1.90 cash.',
 s3:'Get off at {stop}',s3t:'The ride takes about {m} minutes. Press the bell when you pass the stop before.',
 s4:'Then walk',s4home:'From the Círín na Mara (Seacrest) stop it is a 3–5 minute walk home to 66 The Rise.',
-o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest or a 411 showing Cúirt an Mhainéir (Manor Court) on the front.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.',
+o1:'Go to the stop at {stop}',o1t:'Look for a 402 showing Seacrest, or a City Direct 410, 411 or 412 heading to Knocknacarra.',o3:'Get off at Círín na Mara (Seacrest)',o3t:'On the 402 it is the last stop.',
 planBtn:'🕒 Plan a time or date',planTitle:'Plan a trip',date:'Date',time:'Time',leaveAfter:'Leave after',arriveBy:'Arrive by',show:'Show buses',backNow:'Back to now',
 planFor:'Planned: {d}, {m} {t}',leaveAt:'Leave home at',leaveAtShort:'Leave at',walkAt:'Walk to the stop at',cal:'📅 Add to calendar',noBus:'No bus fits that time',
 hol:'Public holiday period: buses may not run, or may run a Sunday timetable. Check the live times on the day.',calSum:'Bus {r} to {to}',calDesc:'Leave at {l}. Bus {r} leaves {t} from {stop}. Arrives {a}.',calAl:'Time to leave for the bus',
@@ -384,8 +382,8 @@ pRelax:'😌 No need to go yet. Relax.',pReady:'👟 Get ready to leave.',pSlow:
 bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
-lateS:', {n} min late',onS:', on time',no411:'📍 The 411 has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{subOther:'മറ്റ് ബസുകൾ',othH:'വീടിനടുത്തുള്ള മറ്റ് ബസുകൾ (410, 412)',othNote:'ഈ City Direct ബസുകൾ 411-ന്റെ അതേ സ്റ്റോപ്പുകൾ ഉപയോഗിക്കുന്നു. പ്രവൃത്തിദിവസങ്ങളിൽ മാത്രം. സമയം ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്ന് (2026 ഡിസംബർ 23-ന് പരിശോധിച്ചത്). Leap ഉപയോഗിച്ച് പണമടയ്ക്കാം. ക്രിസ്മസ് ആഴ്ചയിലെ സമയം citydirect.ie-ൽ നോക്കുക.',oth412:'412 · റാഹൂൺ, വെസ്റ്റ്സൈഡ് വഴി',oth410:'410 · സാൾത്തിൽ വഴി',oth412we:'412 ശനി, ഞായർ ദിവസങ്ങളിൽ ഓടില്ല.',oth410we:'410 പ്രവൃത്തിദിവസങ്ങളിൽ ഓടുന്നു. ശനിയാഴ്ച സർവീസ് ഡിസംബർ 19-ന് തുടങ്ങി, പക്ഷേ സമയം കണ്ടെത്താനായില്ല. citydirect.ie നോക്കുക.',othIn:'{s}-ൽ നിന്ന് ഐർ സ്ക്വയറിലേക്ക് അടുത്തത്',othOut:'വീട്ടിലേക്കുള്ള അടുത്ത ബസ്, {s}-ൽ എത്തുന്നു',othArr:'{a}-ന് എത്തും',othIn2:'{n} മിനിറ്റിൽ',othNone:'ഇന്ന് ഇനി ഇല്ല',othLeft:'ഐർ സ്ക്വയറിൽ നിന്ന് {a}-ന് പുറപ്പെടും',alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+lateS:', {n} min late',onS:', on time',no411:'📍 The {r} has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
+ml:{alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrSoon:'⏱ ടൈമർ ഓൺ: {n} മിനിറ്റിൽ പുറപ്പെടുക',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -396,13 +394,13 @@ wa:'ഭർത്താവിന് WhatsApp അയക്കുക',waMsg:'ഞാ
 nextBuses:'അടുത്ത ബസുകൾ',stop:'സ്റ്റോപ്പ്',arr:'എത്തുന്നത്',walk:'മിനിറ്റ് നടത്തം',leaveIn:'ഇറങ്ങാൻ',leaveNow:'ഇപ്പോൾ ഇറങ്ങൂ',tooLate:'വൈകി',late:'+{n} വൈകി',ontime:'ലൈവ്',
 map:'മാപ്പ്',lgLive:'ലൈവ് GPS ബസ്',lgYou:'നിങ്ങൾ',mapNote:'പച്ച വളയമുള്ള ബസുകൾ bustimes.org-ൽ നിന്നുള്ള യഥാർത്ഥ GPS സ്ഥാനമാണ്. മറ്റുള്ളവ ടൈംടേബിൾ അനുസരിച്ചുള്ള ഏകദേശ സ്ഥാനം. റൂട്ട് വരകൾ ഏകദേശമാണ്.',
 liveTimes:'ലൈവ് ബസ് സമയം',lk1:'402 ലൈവ് · സീക്രെസ്റ്റ് (Seacrest) സ്റ്റോപ്പ്',lk2:'411 · സീക്രെസ്റ്റ് (Seacrest) സ്റ്റോപ്പ്',lk3:'402 ലൈവ് · ഐർ സ്ക്വയർ (Eyre Square)',lk4:'411 · ഐർ സ്ക്വയർ (Eyre Square)',leap:'ലീപ് കാർഡ് ബാലൻസ്',
-liveNote:'സൗജന്യ TFI Live ആപ്പിലും 402-ന്റെ ലൈവ് സമയം കാണാം. 411 (City Direct) എവിടെയും ലൈവ് ആയി ട്രാക്ക് ചെയ്യുന്നില്ല.',
-cost:'യാത്രാക്കൂലി',f1:'ലീപ് കാർഡ്, 402 അല്ലെങ്കിൽ 411',f1b:'ഒരു വശം, മുതിർന്നവർ',f2:'402-ൽ കാശ്',f2b:'ഒരു വശം. കൃത്യമായ ചില്ലറ കരുതുക',f3:'ലീപ് – പോയി വരാൻ',f3b:'രണ്ട് വശവും',f4:'ടാക്സി',f4b:'പകൽ; രാത്രിയും ഞായറും ഏകദേശം €14.50',
+liveNote:'സൗജന്യ TFI Live ആപ്പിലും 402-ന്റെ ലൈവ് സമയം കാണാം. City Direct ബസുകൾ (410, 411, 412) ലൈവ് ആയി ട്രാക്ക് ചെയ്യുന്നില്ല.',
+cost:'യാത്രാക്കൂലി',f1:'ലീപ് കാർഡ്, ഈ ബസുകളിലെല്ലാം',f1b:'ഒരു വശം, മുതിർന്നവർ',f2:'402-ൽ കാശ്',f2b:'ഒരു വശം. കൃത്യമായ ചില്ലറ കരുതുക',f3:'ലീപ് – പോയി വരാൻ',f3b:'രണ്ട് വശവും',f4:'ടാക്സി',f4b:'പകൽ; രാത്രിയും ഞായറും ഏകദേശം €14.50',
 tk:'ടിക്കറ്റ്',adult:'മുതിർന്നവർ',student:'വിദ്യാർത്ഥി / 19–25',child:'കുട്ടി',leapSingle:'ലീപ് സിംഗിൾ',cashSingle:'കാശ് സിംഗിൾ (402)',week:'7 ദിവസ ലീപ്',month:'മാസ ലീപ്',
 fareNote:'411 ഓടിക്കുന്നത് City Direct ആണ്. അതിന്റെ കാശ് നിരക്ക് ഉറപ്പില്ല, അതിനാൽ ലീപ് കാർഡ് ഉപയോഗിക്കുക. ടാക്സി നിരക്ക് ഏകദേശം 5.5 കി.മീ.-ന്റെ കണക്കാണ്; ഫോൺ/ആപ്പ് വഴി ബുക്ക് ചെയ്താൽ €2 വരെ കൂടാം. 2027-ൽ ഗാൽവേയിൽ €1.70 എന്ന ഒറ്റ ലീപ് നിരക്ക് വരാൻ പദ്ധതിയുണ്ട്.',
 jOut:'{to}-ലേക്കുള്ള യാത്ര',jHome:'വീട്ടിലേക്കുള്ള യാത്ര',
 ttIn:'ഇന്ന് സീക്രെസ്റ്റിൽ (Seacrest) നിന്നുള്ള സമയം',ttOut:'ഇന്ന് {to}-ൽ നിന്നുള്ള സമയം',
-ttNote:'പ്രവൃത്തിദിവസ സമയവും 411-ന്റെ വാരാന്ത്യ സമയവും ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്നാണ്. 402-ന്റെ വാരാന്ത്യ സമയം ഏകദേശമാണ്. 402-ന്റെ ലൈവ് വൈകൽ കിട്ടുമ്പോൾ തനിയെ ചേർക്കും.',
+ttNote:'410, 412 ബസുകൾ തിങ്കൾ മുതൽ വെള്ളി വരെ മാത്രം കാണിക്കുന്നു. 410-ന് പുതിയ ശനിയാഴ്ച സർവീസുണ്ട്, പക്ഷേ സമയം ആപ്പിൽ ഇല്ല. ക്രിസ്മസ്, അവധി ദിവസങ്ങളിൽ സമയം മാറാം; citydirect.ie, buseireann.ie നോക്കുക. പ്രവൃത്തിദിവസ സമയവും 411-ന്റെ വാരാന്ത്യ സമയവും ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്നാണ്. 402-ന്റെ വാരാന്ത്യ സമയം ഏകദേശമാണ്. 402-ന്റെ ലൈവ് വൈകൽ കിട്ടുമ്പോൾ തനിയെ ചേർക്കും.',
 settings:'ക്രമീകരണങ്ങൾ',phLabel:'ഭർത്താവിന്റെ WhatsApp നമ്പർ (രാജ്യ കോഡ് സഹിതം)',save:'സേവ് ചെയ്യുക',saved:'സേവ് ചെയ്തു.',
 sources:'വിവരങ്ങൾ: Transport for Ireland, Bus Éireann, City Direct ടൈംടേബിളുകൾ, bustimes.org (402 ലൈവ് സ്ഥാനം), Open-Meteo (കാലാവസ്ഥ). 14 ഡിസംബർ 2026-ന് പരിശോധിച്ചത്.',
 install:'ഇൻസ്റ്റാൾ',notNow:'ഇപ്പോൾ വേണ്ട',instA:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>ഹോം സ്ക്രീനിൽ ചേർത്താൽ ആപ്പ് പോലെ തുറക്കും.',instI:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>Safari-യിൽ Share ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.',
@@ -424,7 +422,7 @@ pRelax:'😌 ഇപ്പോൾ പോകേണ്ട. വിശ്രമിക�
 bigSlow:'പതുക്കെ നടക്കൂ',bigNorm:'ഇപ്പോൾ നടക്കൂ',bigFast:'വേഗം നടക്കൂ',bigRun:'ഓടൂ!',
 pMiss:'✋ {t}-ന്റെ {r} ബസിനായി ഓടേണ്ട, അത് കിട്ടില്ല. അടുത്തത്: {t2}-ന് {r2}.',
 busAt:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സ്റ്റോപ്പിൽ നിന്ന് {d} അകലെ{late}.',busComing:'📍 നിങ്ങളുടെ 402 ഇപ്പോൾ {p} അടുത്താണ്, സീക്രെസ്റ്റിലേക്ക് (Seacrest) വരുന്നു{late}.',busEast:'📍 നിങ്ങളുടെ 402 മെർലിൻ പാർക്ക് (Merlin Park) ഭാഗത്താണ്, ഐർ സ്ക്വയറിൽ (Eyre Square) നിന്ന് {d} അകലെ{late}.',
-lateS:', {n} മിനിറ്റ് വൈകി',onS:', കൃത്യസമയം',no411:'📍 411-ന് ലൈവ് ലൊക്കേഷൻ ഇല്ല. സമയം ടൈംടേബിളിൽ നിന്നാണ്.',seeMap:'മാപ്പിൽ കാണുക',mAway:'{n} മീ',kmAway:'{n} കി.മീ'}};
+lateS:', {n} മിനിറ്റ് വൈകി',onS:', കൃത്യസമയം',no411:'📍 {r}-ന് ലൈവ് ലൊക്കേഷൻ ഇല്ല. സമയം ടൈംടേബിളിൽ നിന്നാണ്.',seeMap:'മാപ്പിൽ കാണുക',mAway:'{n} മീ',kmAway:'{n} കി.മീ'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>{lineSel=b.dataset.l;render()});
 
@@ -450,17 +448,21 @@ const p=s=>s.split(' ').map(x=>x.split('-'));
 const f2=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.round(x%60)).padStart(2,'0');
 const m=s=>{const[h,mi]=s.split(':');return +h*60+ +mi};
 const ser=(a,b,step,dur,sh=0)=>{const o=[];for(let x=m(a);x<=m(b);x+=step)o.push([f2(x+sh),f2(x+sh+dur)]);return o};
-const WK={
+// 410 and 412: Monday to Friday. The 410 also has a Saturday service from 19 Dec 2026, times not found
+const WK={in412:ser("07:30","17:00",30,23),out412:ser("07:30","17:00",30,22),in410:ser("08:20","17:20",60,28),out410:ser("08:50","17:50",60,28),
+
 in402:p("06:30-06:48 07:00-07:23 07:30-07:53 08:00-08:35 08:30-09:05 09:00-09:25 09:30-09:55 10:00-10:25 10:30-10:55 11:00-11:25 11:30-11:55 12:00-12:25 12:30-12:55 13:00-13:25 13:30-13:55 14:00-14:28 14:30-14:58 15:00-15:28 15:30-15:58 16:00-16:31 16:30-17:01 17:00-17:28 17:30-17:58 18:00-18:25 18:30-18:55 19:00-19:23 20:00-20:23 21:00-21:20 22:00-22:20 23:00-23:18"),
 in411:p("07:05-07:23 07:50-08:08 08:20-08:38 08:50-09:08 09:20-09:38 09:50-10:08 10:20-10:38 10:50-11:08 11:20-11:38 11:50-12:08 12:20-12:38 12:50-13:08 13:20-13:38 13:50-14:08 14:20-14:38 14:50-15:08 15:20-15:38 15:50-16:08 16:20-16:38 16:50-17:08 17:20-17:38 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:23-20:41 20:53-21:11 21:23-21:41 21:53-22:11 22:23-22:41 22:53-23:11"),
 out402:p("06:47-07:09 07:21-07:46 07:51-08:16 08:25-08:57 08:55-09:27 09:21-09:46 09:51-10:16 10:21-10:46 10:51-11:16 11:23-11:50 11:53-12:20 12:23-12:50 12:53-13:20 13:23-13:50 13:53-14:20 14:25-14:57 14:55-15:27 15:25-15:57 15:55-16:27 16:25-16:57 16:55-17:27 17:25-17:57 17:55-18:27 18:23-18:50 18:53-19:20 19:21-19:46 20:18-20:42 21:18-21:42 22:18-22:42 23:17-23:39"),
 out411:p("07:45-08:05 08:15-08:35 08:45-09:05 09:15-09:35 09:45-10:05 10:15-10:35 10:45-11:05 11:15-11:35 11:45-12:05 12:15-12:35 12:45-13:05 13:15-13:35 13:45-14:05 14:15-14:35 14:45-15:05 15:15-15:35 15:45-16:05 16:15-16:35 16:45-17:05 17:15-17:35 17:45-18:05 18:15-18:35 18:45-19:05 19:15-19:35 19:45-20:05 20:15-20:35 20:45-21:05 21:15-21:35 21:45-22:05 22:15-22:35 22:45-23:05 23:15-23:35")};
-const SAT={
+const SAT={in410:[],in412:[],out410:[],out412:[],
+
 in402:[["07:00","07:22"]].concat(ser("08:00","19:00",30,25),ser("20:00","23:00",60,20)),
 in411:p("07:53-08:11 08:23-08:41 08:53-09:11 09:23-09:41 09:53-10:11 10:23-10:41 10:53-11:11 11:23-11:41 11:53-12:11 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:53-20:11 20:53-21:11"),
 out402:ser("07:51","19:21",30,25).concat(ser("20:18","22:18",60,24),[["23:17","23:39"]]),
 out411:ser("08:15","19:15",30,20).concat([["20:15","20:35"],["21:15","21:35"]])};
-const SUN={
+const SUN={in410:[],in412:[],out410:[],out412:[],
+
 in402:ser("08:00","22:00",60,22).concat([["23:00","23:18"]]),
 in411:p("11:23-11:41 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:53-21:11"),
 out402:ser("08:48","22:48",60,24),
@@ -469,6 +471,10 @@ out411:[["11:45","12:05"]].concat(ser("12:45","20:15",30,20),[["21:15","21:35"]]
 // ---------- Bus stops (exact positions from the official stop list) ----------
 // code: [name on the sign, lat, lon]
 const STOPS={
+// approximate places: used for the route line only, never shown as an exact stop
+a412a:['Altan',53.2688,-9.1015,1],a412b:['An Logan',53.2697,-9.0985,1],a412c:['Gort na Bró',53.2706,-9.0955,1],a412d:['Garraí de Brún',53.2718,-9.0900,1],a412e:["Bishop O'Donnell Road",53.2727,-9.0868,1],
+a410a:['Seamount',53.2585,-9.0945,1],a410b:['Ladies Beach',53.2578,-9.0890,1],a410c:['Salthill Promenade',53.2584,-9.0845,1],a410d:['Salthill Upper',53.2600,-9.0795,1],a410e:['Lenaboy Park',53.2622,-9.0755,1],a410f:['Devon Park',53.2645,-9.0725,1],a410g:['Salthill Road Lower',53.2668,-9.0695,1],a410h:['Lios Ealtan',53.2690,-9.0675,1],a410i:["Saint Mary's Road",53.2718,-9.0650,1],
+
 '8460B5223401':['Círín na Mara',53.26211,-9.11287],'8460B5223501':['Cnoic na Foraoise',53.26264,-9.11617],'8460B5223601':['Sruthán Thiar',53.26067,-9.11758],'8460B5223701':['Seanghort',53.26087,-9.10933],
 '8460B5223801':['Gentian Hill',53.2586,-9.10396],'8460B5223901':['Knocknacarra Road',53.25958,-9.10201],'8460B5224001':['Brooklawn',53.26195,-9.10105],'8460B5224101':['Kingston Gardens',53.26458,-9.10051],
 '8460B5224201':['Manor Drive',53.2667,-9.09322],'8460B5224301':['The Gardens',53.26725,-9.08692],'8460B5224401':['Ardmore',53.26822,-9.08321],'8460B5224701':['Mount Eaton',53.26917,-9.07767],
@@ -493,23 +499,30 @@ const STOPS={
 '846000546':['Fána an Bhúrcaigh',53.26727,-9.12099],'846000447':['Cúirt an Mhainéir',53.26721,-9.12349]};
 // Each route: [stop code, minutes from the timetable's start point]. Into town the start point is Círín na Mara; going home it is Eyre Square.
 const LINES={
+in412:[['846000522',3],['846000523',4],['846000581',5],['846000282',6],['846000600',7],['8460PB003647',8],['846000580',9],['8460PB003658',10],['846000457',11],['a412a',13],['a412b',14],['a412c',15],['a412d',16],['a412e',17],['8460B5257201',18],['84605257301',19],['8460B5257401',19],['8460B5257501',19],['8460B5257601',20],['8460B5256801',20],['8460B5225601',20],['8460B5231801',21],['8460B5225901',22],['846000060',23]],
+out412:[['846000060',0],['8460B5230201',1],['8460B5225701',2],['8460B5230301',3],['8460B5256501',4],['8460B5259301',5],['8460B5259401',5],['8460B5259501',5],['8460B5259601',6],['a412e',6],['a412d',7],['a412c',8],['a412b',9],['a412a',10],['846000391',11],['846000385',12],['8460PB003671',13],['8460B5223401',14],['846000589',15],['846000563',16],['846000546',17],['846000447',18]],
+in410:[['846000522',3],['846000523',4],['846000581',5],['846000282',6],['846000600',7],['8460PB003647',8],['846000580',9],['8460PB003658',10],['a410a',15],['a410b',16],['a410c',17],['a410d',18],['a410e',19],['a410f',20],['a410g',21],['a410h',22],['a410i',23],['8460B5225501',24],['8460B5225601',25],['8460B5231801',26],['8460B5225901',27],['846000060',28]],
+out410:[['846000060',0],['8460B5230201',4],['8460B5225701',6],['8460B5230301',7],['8460B5230401',8],['a410i',9],['a410h',10],['a410g',11],['a410f',12],['a410e',13],['a410d',14],['a410c',15],['a410b',16],['8460B5231601',19],['8460PB003671',20],['8460B5223401',21],['846000589',22],['846000563',23],['846000546',24],['846000447',25]],
+
 in402:[['8460B5223401',0],['8460B5223501',0],['8460B5223601',1],['8460B5223701',3],['8460B5223801',4],['8460B5223901',5],['8460B5224001',6],['8460B5224101',7],['8460B5224201',8],['8460B5224301',9],['8460B5224401',10],['8460B5224701',11],['8460B5224801',12],['8460B5231701',13],['8460B5225001',14],['8460B5225101',15],['8460B5225201',15],['8460B5225301',16],['8460B5225401',17],['8460B5225501',18],['8460B5225601',20],['8460B5231801',21],['8460B5225901',23],['8460B5226101',25]],
 out402:[['8460B5230101',0],['8460B5230201',7],['8460B5225701',9],['8460B5230301',10],['8460B5230401',12],['8460B5230501',14],['8460B5230601',14],['8460B5230701',15],['8460B5230801',16],['8460B5230901',16],['8460B5224901',17],['8460B5231001',17],['8460B5231101',19],['8460B5231201',20],['8460B5231301',21],['8460B5231401',21],['8460B5231501',22],['8460B5231601',23],['8460B5223401',25]],
 in411:[['846000522',-5],['846000523',-4],['846000581',-3],['846000282',-2],['846000600',-1],['8460PB003647',0],['846000580',1],['8460PB003658',2],['846000457',3],['8460PB003639',4],['846000274',5],['8460PB003625',6],['846000642',7],['846000647',8],['846000643',9],['846000644',10],['8460B5257201',11],['84605257301',11],['8460B5257401',12],['8460B5257501',13],['8460B5257601',14],['8460B5256801',14],['8460B5225601',15],['8460B5231801',16],['8460B5225901',17],['846000060',18]],
 out411:[['846000060',0],['8460B5230201',3],['8460B5225701',4],['8460B5230301',5],['8460B5256501',6],['8460B5259301',6],['8460B5259401',7],['8460B5259501',9],['8460B5259601',10],['846000028',11],['846000646',12],['846000645',13],['846000650',14],['846000389',15],['8460PB003627',16],['846000391',17],['846000385',18],['8460PB003671',19],['8460B5223401',20],['846000589',21],['846000563',22],['846000546',23],['846000447',25]]};
-const DREF={in402:25,in411:18,out402:25,out411:20};
+const DREF={in412:23,out412:22,in410:28,out410:28,in402:25,in411:18,out402:25,out411:20};
 // Stops near home she could use
 const NEAR_HOME={in402:['8460B5223401','8460B5223501','8460B5223601','8460B5223701'],in411:['846000523','846000581','846000282','846000600','8460PB003647','846000580','8460PB003658','846000457'],
   out402:['8460B5231501','8460B5231601','8460B5223401'],out411:['846000391','846000385','8460PB003671','8460B5223401','846000589','846000563','846000546']};
+NEAR_HOME.in412=NEAR_HOME.in411;NEAR_HOME.out412=NEAR_HOME.out411;
+NEAR_HOME.in410=NEAR_HOME.in411.filter(c=>c!='846000457');NEAR_HOME.out410=['8460B5231601','8460PB003671','8460B5223401','846000589','846000563','846000546'];
 
 // ---------- Places ----------
 const PL=[
-{id:'eyre',name:'Eyre Square',ll:[53.27495,-9.0498],in:{'402':'8460B5226101','411':'846000060'},out:{'402':'8460B5230101','411':'846000060'}},
-{id:'station',name:'Ceannt Station',ll:[53.27377,-9.04708],in:{'402':'8460B5226101','411':'846000060'},out:{'402':'8460B5230101','411':'846000060'}},
-{id:'cath',name:'Galway Cathedral',ll:[53.2752,-9.0580],in:{'402':'8460B5231801','411':'8460B5231801'},out:{'402':'8460B5225701','411':'8460B5225701'}},
-{id:'uni',name:'University of Galway',ll:[53.2784,-9.0613],in:{'402':'8460B5225601','411':'8460B5225601'},out:{'402':'8460B5230301','411':'8460B5230301'}},
-{id:'uhg',name:'University Hospital Galway',ll:[53.2767,-9.0664],in:{'402':'8460B5225501','411':'8460B5256801'},out:{'402':'8460B5230401','411':'8460B5256501'}},
-{id:'west',name:'Westside Shopping Centre',ll:[53.2758,-9.0752],in:{'411':'8460B5257401'},out:{'411':'8460B5259501'}}];
+{id:'eyre',name:'Eyre Square',ll:[53.27495,-9.0498],in:{'402':'8460B5226101','411':'846000060','412':'846000060','410':'846000060'},out:{'402':'8460B5230101','411':'846000060','412':'846000060','410':'846000060'}},
+{id:'station',name:'Ceannt Station',ll:[53.27377,-9.04708],in:{'402':'8460B5226101','411':'846000060','412':'846000060','410':'846000060'},out:{'402':'8460B5230101','411':'846000060','412':'846000060','410':'846000060'}},
+{id:'cath',name:'Galway Cathedral',ll:[53.2752,-9.0580],in:{'402':'8460B5231801','411':'8460B5231801','412':'8460B5231801','410':'8460B5231801'},out:{'402':'8460B5225701','411':'8460B5225701','412':'8460B5225701','410':'8460B5225701'}},
+{id:'uni',name:'University of Galway',ll:[53.2784,-9.0613],in:{'402':'8460B5225601','411':'8460B5225601','412':'8460B5225601','410':'8460B5225601'},out:{'402':'8460B5230301','411':'8460B5230301','412':'8460B5230301','410':'8460B5230301'}},
+{id:'uhg',name:'University Hospital Galway',ll:[53.2767,-9.0664],in:{'402':'8460B5225501','411':'8460B5256801','412':'8460B5256801','410':'8460B5225501'},out:{'402':'8460B5230401','411':'8460B5256501','412':'8460B5256501','410':'8460B5230401'}},
+{id:'west',name:'Westside Shopping Centre',ll:[53.2758,-9.0752],in:{'411':'8460B5257401','412':'8460B5257401'},out:{'411':'8460B5259501','412':'8460B5259501'}}];
 // 66 The Rise: next door to No 64 (H91 TPP3, 53.265319, -9.110436)
 let HOME=[53.26533,-9.11040],homeSet=false;
 try{const h=JSON.parse(localStorage.getItem('home')||'null');if(h&&h.length==2){HOME=h;homeSet=true}}catch(e){}
@@ -538,26 +551,8 @@ function stopT(k,row,off){const b=m(row[0]),D=m(row[1])-b,R=DREF[k];return off<=
 const walkM=(a,b)=>{const d=dist(a[0],a[1],b[0],b[1]);return d<40?0:Math.max(1,Math.ceil(d*1.3/75))};
 const SLL=c=>[STOPS[c][1],STOPS[c][2]];
 // Best stops for each trip: get on at the nearest stop, get off where she gets home first
-const OTH=[
-{r:'412',days:'wk',dirs:[
- {k:'in',stop:'Arda an Chlaí Bháin',off:10,dur:13,first:'07:30',last:'17:00',step:30,toK:'Eyre Square'},
- {k:'out',stop:'Clybaun Court',off:12,dur:12,first:'07:30',last:'17:00',step:30,from:'Eyre Square'}]},
-{r:'410',days:'wk',dirs:[
- {k:'in',stop:'Arda an Chlaí Bháin',off:10,dur:18,first:'08:20',last:'17:20',step:60,toK:'Eyre Square'},
- {k:'out',stop:'Páirc Chnoc na Cathrach',off:20,dur:8,first:'08:50',last:'17:50',step:60,from:'Eyre Square'}]}];
-function otherBuses(c){
-  const now=c.planned?c.min:c.real,wk=!['Sat','Sun'].includes(c.day);let h='';
-  for(const R of OTH){
-    h+=`<div class="oth"><h3><span class="b b${R.r}" style="background:#6b4eff">${R.r}</span> ${esc(t('oth'+R.r))}</h3>`;
-    if(!wk){h+=`<p class="small">${esc(t(R.r=='410'?'oth410we':'oth412we'))}</p></div>`;continue}
-    for(const d of R.dirs){
-      const ts=[];for(let x=m(d.first);x<=m(d.last);x+=d.step)ts.push(x+d.off);
-      const nx=ts.find(x=>x>=now),lab=d.k=='in'?t('othIn',{s:nm(d.stop)}):t('othOut',{s:nm(d.stop)});
-      h+=`<div class="nx">${esc(lab)}: `+(nx!=null?`<b>${fmt(nx)}</b> (${esc(d.k=='in'?t('othArr',{a:fmt(nx+d.dur)}):t('othLeft',{a:fmt(nx-d.off)}))}${nx-now>=0&&!c.planned?', '+esc(t('othIn2',{n:Math.max(0,Math.round(nx-now))})):''})`:esc(t('othNone')))+`</div><div class="cs">${ts.map(x=>`<span class="${x<now?'past':''}">${fmt(x)}</span>`).join('')}</div>`}
-    h+='</div>'}
-  $('oth').innerHTML=h}
 function legs(dir,r){
-  const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;const pref=store.get('stop'+r);
+  const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;const pref=store.get('stop'+(r=='402'?r:'411'));
   const ix=c=>Lk.findIndex(s=>s[0]==c),rows=TTday(ctx().day)[k],ti=ix(tgt);
   if(dir=='in'){
     const from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
@@ -573,7 +568,7 @@ function legs(dir,r){
 }
 function trips(dir){
   const out=[],cx=ctx(),useLive=!cx.planned||(cx.today&&Math.abs(cx.min-cx.real)<90);
-  for(const r of ['402','411']){const L=legs(dir,r);if(!L)continue;
+  for(const r of ['402','411','412','410']){const L=legs(dir,r);if(!L)continue;
     for(const x of L){const d=useLive?(live.adj[x.id]||0):0;x.late=d;x.dep2=x.dep+d;x.arr2=x.arr+d;x.leave=x.dep2-x.w;out.push(x)}}
   return out.sort((a,b)=>a.dep2-b.dep2);
 }
@@ -622,7 +617,7 @@ function lineList(x,c){
     const bus=i==here?`<em class="bh">${esc(t('busHere'))}</em>`:'';
     h+=`<li class="${cls}" data-c="${Lk[i][0]}"><span class="tm">${fmt(times[i])}</span><span class="tr"></span><span class="sn">${esc(nm(s[0]))}${stopNum(Lk[i][0])?` <small>${stopNum(Lk[i][0])}</small>`:''}${tag}${bus}</span></li>`}
   box.innerHTML=h;
-  box.querySelectorAll('li').forEach(li=>li.onclick=()=>{const s=STOPS[li.dataset.c];if(map&&s){goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17)}});
+  box.querySelectorAll('li').forEach(li=>li.onclick=()=>{const s=STOPS[li.dataset.c];if(map&&s&&!s[3]){goTab('now');$('map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([s[1],s[2]],17)}});
 }
 
 // ---------- Alerts ----------
@@ -647,7 +642,7 @@ function paceLines(x,c,dir,all){
   pc.textContent=li>10?t('pRelax'):li>1?t('pReady'):sl>3?t('pSlow'):sl>=1?t('pNorm'):sl>=0?t('pFast'):t('pRun');pc.hidden=false;
   const gone=all.filter(y=>y.dep2>c.real&&y.dep2<x.dep2&&y.dep2-c.real<y.w/2.2).pop();
   if(gone){ms.textContent=t('pMiss',{r:gone.r,t:fmt(gone.dep2),r2:x.r,t2:fmt(x.dep2)});ms.hidden=false}
-  if(x.r=='411'){$('bnTx').textContent=t('no411');$('bnMap').hidden=true;bn.hidden=false;return}
+  if(x.r!='402'){$('bnTx').textContent=t('no411',{r:x.r});$('bnMap').hidden=true;bn.hidden=false;return}
   const b=findBus(x,dir);if(!b)return;
   const lateTx=b.delay>=1.5?t('lateS',{n:Math.round(b.delay)}):t('onS');
   const near=STOPS[ALL402.reduce((bc,cd)=>dist(b.lat,b.lon,STOPS[cd][1],STOPS[cd][2])<dist(b.lat,b.lon,STOPS[bc][1],STOPS[bc][2])?cd:bc,ALL402[0])][0];
@@ -697,7 +692,7 @@ function nearBoard(c){
   const now=c.planned?c.min:c.real,T=TTday(c.day),from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
   const codes=[...new Set(Object.values(NEAR_HOME).flat())];
   const rows=codes.map(cd=>{const d=dist(from[0],from[1],STOPS[cd][1],STOPS[cd][2]),parts=[];
-    for(const k of ['in402','in411','out402','out411']){if(!NEAR_HOME[k].includes(cd))continue;const i=LINES[k].findIndex(s=>s[0]==cd);if(i<0)continue;
+    for(const k of ['in402','in411','in412','in410','out402','out411','out412','out410']){if(!NEAR_HOME[k].includes(cd))continue;const i=LINES[k].findIndex(s=>s[0]==cd);if(i<0)continue;
       const off=LINES[k][i][1],nx=T[k].map(row=>stopT(k,row,off)+(live.adj[k+row[0]]||0)).filter(v=>v>=now-0.5).sort((a,b)=>a-b).slice(0,3);
       parts.push({r:k.slice(-3),dir:k.startsWith('in')?'dTown':'dHome',nx})}
     return{cd,d,parts}}).filter(o=>o.parts.length&&o.d<=800).sort((a,b)=>a.d-b.d);
@@ -735,7 +730,7 @@ function render(){
     wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
   }else if(c.planned){paceLines(null,c,dir,all);$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
   else{paceLines(null,c,dir,all);$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
-  {const n=ok[0],tm=$('tmr');if(alerts&&dir=='in'&&n&&n.leave-c.real>buf){tm.hidden=false;tm.textContent=t('tmrOn',{a:fmt(n.leave-buf),b:buf,r:n.r,t:fmt(n.dep2)})}else if(alerts&&dir=='in'&&n){tm.hidden=false;tm.textContent=t('tmrNow')}else tm.hidden=true}
+  {const n=ok[0],tm=$('tmr');if(alerts&&dir=='in'&&n&&n.leave-c.real>buf){tm.hidden=false;tm.textContent=t('tmrOn',{a:fmt(n.leave-buf),b:buf,r:n.r,t:fmt(n.dep2)})}else if(alerts&&dir=='in'&&n){const q=Math.ceil(n.leave-c.real);tm.hidden=false;tm.textContent=q>1?t('tmrSoon',{n:q}):t('tmrNow')}else tm.hidden=true}
   // live status line
   const dot=$('lDot'),lt=$('lTx');
   if(live.ok===false){dot.className='dot';lt.textContent=t('liveOff')}
@@ -743,30 +738,31 @@ function render(){
     lt.textContent=n&&live.adj[n.id]>=2?t('liveOn',{n:Math.round(live.adj[n.id])}):live.buses.some(b=>b.line=='402')?t('liveOk'):t('liveNone')}
   else{dot.className='dot';lt.textContent='…'}
   // list
-  const shown=(c.planned&&plan.mode=='arrive'&&ok[0]?all.filter(x=>x.dep2>=ok[0].dep2-35):all.filter(x=>x.dep2>=c.min-2)).slice(0,6);
+  const shown=(c.planned&&plan.mode=='arrive'&&ok[0]?all.filter(x=>x.dep2>=ok[0].dep2-35):all.filter(x=>x.dep2>=c.min-2)).slice(0,8);
   $('list').innerHTML=shown.map(x=>{const li=c.planned&&!c.today?999999:Math.ceil(x.leave-c.real);
     const tag=x.late>=2?`<span class="tag lt">${esc(t('late',{n:Math.round(x.late)}))}</span>`:(x.r=='402'&&live.ok&&x.id in live.adj?`<span class="tag">${esc(t('ontime'))}</span>`:'');
     return `<div data-id="${x.id}" class="row${x.id==selId?' sel':''}${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
   lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;lineSel=null;render();showBus(lastAll.find(y=>y.id==selId),dir)});
-  const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);otherBuses(c);
+  const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);
   steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(clock().min,ok[0]||null);
 }
 
 // ---------- Map ----------
+const RC={'402':'#d0202f','411':'#00875a','412':'#b35400','410':'#7a3fc4'};
 let map=null,layer=null,me=null,liveL=null,destM=null,homeM=null,hiL=null;
 if(window.L){
   map=L.map('map').setView([53.268,-9.082],14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-  for(const k in LINES){const col=k.endsWith('402')?'#d0202f':'#00875a';
+  for(const k in LINES){const col=RC[k.slice(-3)];
     L.polyline(LINES[k].map(s=>SLL(s[0])),{color:col,weight:k.startsWith('in')?6:4,opacity:.75,dashArray:k.startsWith('in')?null:'8 6'}).addTo(map);
-    for(const s of LINES[k])L.circleMarker(SLL(s[0]),{radius:4,color:col,weight:2,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip(()=>nm(STOPS[s[0]][0])+(stopNum(s[0])?' · '+stopNum(s[0]):'')+' · '+k.slice(-3))}
+    for(const s of LINES[k])if(!STOPS[s[0]][3])L.circleMarker(SLL(s[0]),{radius:4,color:col,weight:2,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip(()=>nm(STOPS[s[0]][0])+(stopNum(s[0])?' · '+stopNum(s[0]):'')+' · '+k.slice(-3))}
   homeM=L.circleMarker(HOME,{radius:10,color:'#fff',weight:3,fillColor:'#2a9d8f',fillOpacity:1}).addTo(map).bindTooltip('66 The Rise');
   hiL=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);liveL=L.layerGroup().addTo(map);
   map.fitBounds(L.latLngBounds(Object.values(LINES).flat().map(s=>SLL(s[0]))),{padding:[20,20]});
 }
-const icon=(r,cls)=>L.divIcon({className:'',html:`<div class="bus ${cls}" style="background:${r=='402'?'#d0202f':'#00875a'}">${r}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+const icon=(r,cls)=>L.divIcon({className:'',html:`<div class="bus ${cls}" style="background:${RC[r]}">${r}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
 // position of a timetable trip at a given minute
 function posAt(k,row,now){const Lk=LINES[k];let p=stopT(k,row,Lk[0][1]);if(now<p)return null;
   for(let i=1;i<Lk.length;i++){const q=stopT(k,row,Lk[i][1]);if(now<=q){const f=q>p?(now-p)/(q-p):1,a=SLL(Lk[i-1][0]),b=SLL(Lk[i][0]);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}p=q}return null}
