@@ -100,6 +100,7 @@ header h1{font-size:clamp(26px,7vw,42px);font-weight:800;margin-top:8px}
 <div class="lab" id="hLab"></div>
 <div class="big" id="hBig">–</div>
 <div class="det" id="hDet"></div>
+<div class="det" id="hol" hidden style="background:rgba(0,0,0,.12);border-radius:12px;padding:10px 12px"></div>
 <div class="det" id="tmr" hidden style="font-weight:700"></div>
 <div class="pace" id="pace" hidden></div>
 <div class="busnow" id="bnow" hidden><span id="bnTx"></span> <button id="bnMap" data-i="seeMap"></button></div>
@@ -259,6 +260,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </div>
 <div class="tab" id="tab-times" role="tabpanel" hidden>
 <div class="seg" role="tablist"><button data-sub="today" aria-pressed="true" data-i="subToday"></button><button data-sub="near" aria-pressed="false" data-i="subNear"></button><button data-sub="stops" aria-pressed="false" data-i="subStops"></button></div>
+<p id="hol2" hidden style="max-width:760px;margin:14px auto 0;padding:0 16px;font-weight:600"></p>
 <div class="sub" id="sub-today">
 <section>
 <h2 id="ttH"></h2>
@@ -343,7 +345,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 {
 // ---------- Text in Malayalam and English ----------
 const TX={
-en:{alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrSoon:'⏱ Timer on: leave in {n} min',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
+en:{noTom:'No buses tomorrow.',hTom:'Tomorrow:',h_eve:'Christmas Eve: normal weekday buses, but they stop early. Last buses are around 21:00.',h_xmas:'Christmas Day: no buses run at all.',h_steph:'St Stephen\'s Day: Sunday timetable. The 402 starts around 09:00. No 410 or 412.',h_d28:'Monday 28 December: the 402 runs as on a weekday, the 411 runs its Sunday timetable. No 410 or 412.',h_nye:'New Year\'s Eve: normal weekday buses. The last 410, 411 and 412 leave by about 21:15.',h_ny:'New Year\'s Day: Sunday timetable. No 410 or 412.',h_bank:'Public holiday: Sunday timetable. No 410 or 412.',h_sat:'Saturday timetable. No 412.',h_sun:'Sunday timetable: the 402 runs once an hour and the 411 starts late in the morning. No 410 or 412.',alarmT:'🏃 Leave NOW!',alarmB:'Time to go. Leave now or run!',testAl:'🔔 Test the loud alarm (10 beeps + vibration)',tmrOn:'⏱ Timer on: alert at {a} ({b} min before you leave) for the {r} at {t}',tmrSoon:'⏱ Timer on: leave in {n} min',tmrNow:'⏱ Timer on: time to leave now!',subToday:"Today's times",subNear:'Stops near home',subStops:'Stops on bus',upd:'🔄 Update app (get the newest version)',tabNow:'Now',tabTimes:'Bus timings',tabMore:'Fares & info',title:'Bus to Eyre Square',whereTo:'Where to?',auto:'Auto',toTown:'Going out',toHome:'Going home',
 useLoc:'Use my location',alOn:'Alerts on ✓',alOff:'Turn on alerts',buf3:'Alert 3 min before',buf5:'Alert 5 min before',
 leaveHome:'Leave home in',walkStop:'Walk to the stop in',goNow:'Go now',noMore:'No more buses today',min:'min',h:'h',
 det:'{r} leaves {t} from {stop} · {w} min walk · arrives {to} {a}',firstTom:'First bus tomorrow: {t} ({r}). A taxi costs about €14.50 at night.',
@@ -360,7 +362,7 @@ tk:'Ticket',adult:'Adult',student:'Student / 19–25',child:'Child',leapSingle:'
 fareNote:'The 411 is run by City Direct. Its cash fare could not be confirmed, so use a Leap card. The taxi price is a rough estimate for about 5.5 km; booking by phone or app can add up to €2. A flat €1.70 Leap fare is planned for Galway during 2027.',
 jOut:'The journey to {to}',jHome:'The journey home',
 ttIn:"Today's times from Seacrest",ttOut:"Today's times from {to}",
-ttNote:'The 410 and 412 are shown Monday to Friday only. The 410 also has a new Saturday service, but its times are not in the app yet. Holiday times (Christmas, bank holidays) can differ, so check citydirect.ie and buseireann.ie. Weekday and 411 weekend times are from the published timetables. 402 weekend times are approximate. Live delays for the 402 are added automatically when available.',
+ttNote:'The 410 and 412 are shown Monday to Friday only. The 410 also has a new Saturday service, but its times are not in the app yet. The app switches to weekend and public holiday timetables by itself. On holidays, check buseireann.ie and citydirect.ie for last-minute changes. Live delays for the 402 are added automatically when available.',
 settings:'Settings',phLabel:"Husband's WhatsApp number (with country code)",save:'Save',saved:'Saved.',
 sources:'Sources: Transport for Ireland, Bus Éireann, City Direct timetables, bustimes.org (live 402 positions), Open-Meteo (weather). Checked 14 December 2026.',
 install:'Install',notNow:'Not now',instA:'<b>Install Galway Bus</b><br>Add it to your home screen so it opens like an app.',instI:'<b>Install Galway Bus</b><br>In Safari, tap the Share button, then <b>Add to Home Screen</b>.',
@@ -383,7 +385,7 @@ bigSlow:'Walk slowly',bigNorm:'Walk now',bigFast:'Walk fast',bigRun:'Run!',
 pMiss:'✋ No need to rush for the {r} at {t}, you will miss it. Next: {r2} at {t2}.',
 busAt:'📍 Your 402 is now near {p}, {d} from your stop{late}.',busComing:'📍 Your 402 is now near {p}, on its way to Seacrest{late}.',busEast:'📍 Your 402 is on the Merlin Park side, {d} from Eyre Square{late}.',
 lateS:', {n} min late',onS:', on time',no411:'📍 The {r} has no live location. Its times are from the timetable.',seeMap:'See on map',mAway:'{n} m',kmAway:'{n} km'},
-ml:{alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrSoon:'⏱ ടൈമർ ഓൺ: {n} മിനിറ്റിൽ പുറപ്പെടുക',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
+ml:{noTom:'നാളെ ബസില്ല.',hTom:'നാളെ:',h_eve:'ക്രിസ്മസ് തലേന്ന്: സാധാരണ സമയം, പക്ഷേ നേരത്തെ നിർത്തും. അവസാന ബസുകൾ ഏകദേശം 21:00-ന്.',h_xmas:'ക്രിസ്മസ് ദിനം: ബസുകളൊന്നും ഓടില്ല.',h_steph:'സെന്റ് സ്റ്റീഫൻസ് ദിനം (Dec 26): ഞായറാഴ്ച സമയം. 402 ഏകദേശം 09:00-ന് തുടങ്ങും. 410, 412 ഇല്ല.',h_d28:'ഡിസംബർ 28 തിങ്കൾ: 402 പ്രവൃത്തിദിവസ സമയം, 411 ഞായറാഴ്ച സമയം. 410, 412 ഇല്ല.',h_nye:'ഡിസംബർ 31: സാധാരണ സമയം. 410, 411, 412 അവസാന ബസ് ഏകദേശം 21:15-ന്.',h_ny:'പുതുവത്സര ദിനം: ഞായറാഴ്ച സമയം. 410, 412 ഇല്ല.',h_bank:'പൊതു അവധി: ഞായറാഴ്ച സമയം. 410, 412 ഇല്ല.',h_sat:'ശനിയാഴ്ച സമയം. 412 ഇല്ല.',h_sun:'ഞായറാഴ്ച സമയം: 402 മണിക്കൂറിൽ ഒന്ന്, 411 രാവിലെ വൈകി തുടങ്ങും. 410, 412 ഇല്ല.',alarmT:'🏃 ഇപ്പോൾ പുറപ്പെടൂ!',alarmB:'പോകാനുള്ള സമയം. ഇപ്പോൾ പുറപ്പെടൂ, അല്ലെങ്കിൽ ഓടൂ!',testAl:'🔔 ഉച്ചത്തിലുള്ള അലാറം പരീക്ഷിക്കുക (10 ബീപ് + വൈബ്രേഷൻ)',tmrOn:'⏱ ടൈമർ ഓൺ: {t}-ന്റെ {r} ബസിന് {a}-ന് അലേർട്ട് (പുറപ്പെടാൻ {b} മിനിറ്റ് മുമ്പ്)',tmrSoon:'⏱ ടൈമർ ഓൺ: {n} മിനിറ്റിൽ പുറപ്പെടുക',tmrNow:'⏱ ടൈമർ ഓൺ: ഇപ്പോൾ പുറപ്പെടാനുള്ള സമയം!',subToday:'ഇന്നത്തെ സമയം',subNear:'വീടിനടുത്തെ സ്റ്റോപ്പുകൾ',subStops:'ബസിലെ സ്റ്റോപ്പുകൾ',upd:'🔄 ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക (പുതിയ പതിപ്പ്)',tabNow:'ഇപ്പോൾ',tabTimes:'ബസ് സമയം',tabMore:'നിരക്കും വിവരവും',title:'ഐർ സ്ക്വയർ ബസ്',whereTo:'എവിടേക്ക്?',auto:'ഓട്ടോ',toTown:'പുറത്തേക്ക്',toHome:'വീട്ടിലേക്ക്',
 useLoc:'എന്റെ ലൊക്കേഷൻ',alOn:'അലേർട്ട് ഓൺ ✓',alOff:'അലേർട്ട് ഓണാക്കുക',buf3:'3 മിനിറ്റ് മുമ്പ് അലേർട്ട്',buf5:'5 മിനിറ്റ് മുമ്പ് അലേർട്ട്',
 leaveHome:'വീട്ടിൽ നിന്ന് ഇറങ്ങാൻ ഇനി',walkStop:'സ്റ്റോപ്പിലേക്ക് നടക്കാൻ ഇനി',goNow:'ഇപ്പോൾ ഇറങ്ങൂ',noMore:'ഇന്ന് ഇനി ബസില്ല',min:'മിനിറ്റ്',h:'മണിക്കൂർ',
 det:'{r} ബസ് {t}-ന് {stop}-ൽ നിന്ന് · {w} മിനിറ്റ് നടത്തം · {to}-ൽ {a}-ന് എത്തും',firstTom:'നാളത്തെ ആദ്യ ബസ്: {t} ({r}). രാത്രി ടാക്സിക്ക് ഏകദേശം €14.50.',
@@ -400,7 +402,7 @@ tk:'ടിക്കറ്റ്',adult:'മുതിർന്നവർ',student:
 fareNote:'411 ഓടിക്കുന്നത് City Direct ആണ്. അതിന്റെ കാശ് നിരക്ക് ഉറപ്പില്ല, അതിനാൽ ലീപ് കാർഡ് ഉപയോഗിക്കുക. ടാക്സി നിരക്ക് ഏകദേശം 5.5 കി.മീ.-ന്റെ കണക്കാണ്; ഫോൺ/ആപ്പ് വഴി ബുക്ക് ചെയ്താൽ €2 വരെ കൂടാം. 2027-ൽ ഗാൽവേയിൽ €1.70 എന്ന ഒറ്റ ലീപ് നിരക്ക് വരാൻ പദ്ധതിയുണ്ട്.',
 jOut:'{to}-ലേക്കുള്ള യാത്ര',jHome:'വീട്ടിലേക്കുള്ള യാത്ര',
 ttIn:'ഇന്ന് സീക്രെസ്റ്റിൽ (Seacrest) നിന്നുള്ള സമയം',ttOut:'ഇന്ന് {to}-ൽ നിന്നുള്ള സമയം',
-ttNote:'410, 412 ബസുകൾ തിങ്കൾ മുതൽ വെള്ളി വരെ മാത്രം കാണിക്കുന്നു. 410-ന് പുതിയ ശനിയാഴ്ച സർവീസുണ്ട്, പക്ഷേ സമയം ആപ്പിൽ ഇല്ല. ക്രിസ്മസ്, അവധി ദിവസങ്ങളിൽ സമയം മാറാം; citydirect.ie, buseireann.ie നോക്കുക. പ്രവൃത്തിദിവസ സമയവും 411-ന്റെ വാരാന്ത്യ സമയവും ഔദ്യോഗിക ടൈംടേബിളിൽ നിന്നാണ്. 402-ന്റെ വാരാന്ത്യ സമയം ഏകദേശമാണ്. 402-ന്റെ ലൈവ് വൈകൽ കിട്ടുമ്പോൾ തനിയെ ചേർക്കും.',
+ttNote:'410, 412 ബസുകൾ തിങ്കൾ മുതൽ വെള്ളി വരെ മാത്രം കാണിക്കുന്നു. 410-ന് പുതിയ ശനിയാഴ്ച സർവീസുണ്ട്, പക്ഷേ സമയം ആപ്പിൽ ഇല്ല. വാരാന്ത്യ, അവധി ദിവസ സമയം ആപ്പ് തനിയെ മാറ്റും. അവധി ദിവസങ്ങളിൽ മാറ്റങ്ങൾക്ക് buseireann.ie, citydirect.ie നോക്കുക. 402-ന്റെ ലൈവ് വൈകൽ കിട്ടുമ്പോൾ തനിയെ ചേർക്കും.',
 settings:'ക്രമീകരണങ്ങൾ',phLabel:'ഭർത്താവിന്റെ WhatsApp നമ്പർ (രാജ്യ കോഡ് സഹിതം)',save:'സേവ് ചെയ്യുക',saved:'സേവ് ചെയ്തു.',
 sources:'വിവരങ്ങൾ: Transport for Ireland, Bus Éireann, City Direct ടൈംടേബിളുകൾ, bustimes.org (402 ലൈവ് സ്ഥാനം), Open-Meteo (കാലാവസ്ഥ). 14 ഡിസംബർ 2026-ന് പരിശോധിച്ചത്.',
 install:'ഇൻസ്റ്റാൾ',notNow:'ഇപ്പോൾ വേണ്ട',instA:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>ഹോം സ്ക്രീനിൽ ചേർത്താൽ ആപ്പ് പോലെ തുറക്കും.',instI:'<b>Galway Bus ഇൻസ്റ്റാൾ ചെയ്യുക</b><br>Safari-യിൽ Share ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.',
@@ -457,15 +459,15 @@ out402:p("06:47-07:09 07:21-07:46 07:51-08:16 08:25-08:57 08:55-09:27 09:21-09:4
 out411:p("07:45-08:05 08:15-08:35 08:45-09:05 09:15-09:35 09:45-10:05 10:15-10:35 10:45-11:05 11:15-11:35 11:45-12:05 12:15-12:35 12:45-13:05 13:15-13:35 13:45-14:05 14:15-14:35 14:45-15:05 15:15-15:35 15:45-16:05 16:15-16:35 16:45-17:05 17:15-17:35 17:45-18:05 18:15-18:35 18:45-19:05 19:15-19:35 19:45-20:05 20:15-20:35 20:45-21:05 21:15-21:35 21:45-22:05 22:15-22:35 22:45-23:05 23:15-23:35")};
 const SAT={in410:[],in412:[],out410:[],out412:[],
 
-in402:[["07:00","07:22"]].concat(ser("08:00","19:00",30,25),ser("20:00","23:00",60,20)),
+in402:[["07:00","07:22"]].concat(ser("08:00","19:00",30,25),ser("20:00","23:00",60,22)),
 in411:p("07:53-08:11 08:23-08:41 08:53-09:11 09:23-09:41 09:53-10:11 10:23-10:41 10:53-11:11 11:23-11:41 11:53-12:11 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:53-20:11 20:53-21:11"),
-out402:ser("07:51","19:21",30,25).concat(ser("20:18","22:18",60,24),[["23:17","23:39"]]),
+out402:[["07:17","07:40"]].concat(ser("08:19","09:49",30,25),ser("10:20","18:50",30,25),ser("19:19","21:19",60,24),ser("22:17","23:17",60,22)),
 out411:ser("08:15","19:15",30,20).concat([["20:15","20:35"],["21:15","21:35"]])};
 const SUN={in410:[],in412:[],out410:[],out412:[],
 
 in402:ser("08:00","22:00",60,22).concat([["23:00","23:18"]]),
 in411:p("11:23-11:41 12:23-12:41 12:53-13:11 13:23-13:41 13:53-14:11 14:23-14:41 14:53-15:11 15:23-15:41 15:53-16:11 16:23-16:41 16:53-17:11 17:23-17:41 17:53-18:11 18:23-18:41 18:53-19:11 19:23-19:41 19:53-20:11 20:53-21:11"),
-out402:ser("08:48","22:48",60,24),
+out402:ser("08:19","11:19",60,25).concat(ser("12:20","16:20",60,25),ser("17:19","19:19",60,25),ser("20:18","21:18",60,24),ser("22:17","23:17",60,22)),
 out411:[["11:45","12:05"]].concat(ser("12:45","20:15",30,20),[["21:15","21:35"]])};
 
 // ---------- Bus stops (exact positions from the official stop list) ----------
@@ -531,19 +533,44 @@ const stopNum=c=>{const q=/^8460B(\d{5})01$/.exec(c);return q?q[1]+'1':''};
 // ---------- Helpers ----------
 const fmt=x=>{x=((x%1440)+1440)%1440;return f2(Math.floor(x))};
 const dur=x=>x<60?x+' '+t('min'):Math.floor(x/60)+' '+t('h')+' '+(x%60)+' '+t('min');
-const clock=()=>{const q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());const g=k=>q.find(x=>x.type==k).value;return{min:+g('hour')*60+ +g('minute')+ +g('second')/60,day:g('weekday')}};
+const clock=()=>{const q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());const g=k=>q.find(x=>x.type==k).value;return{min:+g('hour')*60+ +g('minute')+ +g('second')/60,day:g('weekday'),date:todayStr()}};
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let mode=store.get('mode')||'auto',pos=null,alerts=store.get('alerts')=='1',buf=+(store.get('buf')||3),fired={},actx=null,place=store.get('place')||'eyre',swReg=null;
 let live={ok:null,buses:[],adj:{}};
 const PLC=()=>PL.find(x=>x.id==place)||PL[0];
-const TTday=d=>d=='Sat'?SAT:d=='Sun'?SUN:WK;
+// ---------- Which timetable runs on a date ----------
+// Christmas 2026 from transportforireland.ie (page updated 4 Dec 2026). Other public holidays: Sunday timetable.
+const addD=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay();
+const firstMon=(y,mo)=>{let d=y+'-'+mo+'-01';while(wdOf(d)!=1)d=addD(d,1);return d};
+const easterMon=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,q=Math.floor((a+11*h+22*l)/451),n=h+l-7*q+114;
+  return addD(y+'-'+String(Math.floor(n/31)).padStart(2,'0')+'-'+String(n%31+1).padStart(2,'0'),1)};
+function holi(d){const y=+d.slice(0,4),md=d.slice(5);
+  if(md=='12-24')return'eve';if(md=='12-25')return'xmas';if(md=='12-26')return'steph';if(d=='2026-12-28')return'd28';if(md=='12-31')return'nye';if(md=='01-01')return'ny';
+  let brig=firstMon(y,'02');if(wdOf(y+'-02-01')==5)brig=y+'-02-01';
+  let oct=y+'-10-31';while(wdOf(oct)!=1)oct=addD(oct,-1);
+  return [brig,y+'-03-17',easterMon(y),firstMon(y,'05'),firstMon(y,'06'),firstMon(y,'08'),oct].includes(d)?'bank':''}
+const TTc={};
+function TTday(c){const d=c.date;if(TTc[d])return TTc[d];
+  const w=wdOf(d),base=w==6?SAT:w==0?SUN:WK,H=holi(d),sun=['steph','ny','bank'].includes(H),o={};
+  for(const k in WK){const be=k.endsWith('402'),out=k.startsWith('out');
+    let R=(sun||(H=='d28'&&!be)?SUN:base)[k];
+    if(H=='xmas')R=[];
+    if(H=='eve')R=R.filter(x=>m(x[0])<=(be?(out?21*60+19:21*60):21*60+15));
+    if(H=='nye'&&!be)R=R.filter(x=>m(x[0])<=21*60+15);
+    if(H=='steph'&&be)R=R.filter(x=>m(x[0])>=(out?9*60+19:9*60));
+    o[k]=R}
+  return TTc[d]=o}
+function dayNote(c){const H=holi(c.date);if(H)return t('h_'+H);
+  if(!c.planned){const n=holi(addD(c.date,1));if(n)return t('hTom')+' '+t('h_'+n)}
+  const w=wdOf(c.date);return w==6?t('h_sat'):w==0?t('h_sun'):''}
 const todayStr=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 let plan=null;try{plan=JSON.parse(store.get('plan')||'null');if(plan&&plan.date<todayStr())plan=null}catch(e){plan=null}
 function ctx(){const c=clock();if(!plan)return{...c,planned:false,today:true,real:c.min};
   const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(plan.date+'T12:00:00Z').getUTCDay()];
-  return{min:m(plan.time),day,planned:true,today:plan.date==todayStr(),real:c.min}}
+  return{min:m(plan.time),day,date:plan.date,planned:true,today:plan.date==todayStr(),real:c.min}}
 const dirNow=()=>{if(mode!='auto')return mode;const P=PLC();if(pos&&!plan)return dist(pos[0],pos[1],HOME[0],HOME[1])<1200?'in':'out';return ctx().min>=14*60?'out':'in'};
 
 // time the bus reaches a stop on a timetable trip
@@ -553,7 +580,7 @@ const SLL=c=>[STOPS[c][1],STOPS[c][2]];
 // Best stops for each trip: get on at the nearest stop, get off where she gets home first
 function legs(dir,r){
   const P=PLC(),k=dir+r,Lk=LINES[k],tgt=(dir=='in'?P.in:P.out)[r];if(!tgt)return null;const pref=store.get('stop'+(r=='402'?r:'411'));
-  const ix=c=>Lk.findIndex(s=>s[0]==c),rows=TTday(ctx().day)[k],ti=ix(tgt);
+  const ix=c=>Lk.findIndex(s=>s[0]==c),rows=TTday(ctx())[k],ti=ix(tgt);
   if(dir=='in'){
     const from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
     let C=NEAR_HOME[k].map(c=>({c,i:ix(c),w:walkM(from,SLL(c)),dm:dist(from[0],from[1],STOPS[c][1],STOPS[c][2])})).filter(o=>o.i>=0&&o.i<ti);if(pref&&C.some(o=>o.c==pref))C=C.filter(o=>o.c==pref);
@@ -689,7 +716,7 @@ function showBus(x,dir){
 
 // ---------- Stops near home, both sides of the road ----------
 function nearBoard(c){
-  const now=c.planned?c.min:c.real,T=TTday(c.day),from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
+  const now=c.planned?c.min:c.real,T=TTday(c),from=pos&&dist(pos[0],pos[1],HOME[0],HOME[1])<2500?pos:HOME;
   const codes=[...new Set(Object.values(NEAR_HOME).flat())];
   const rows=codes.map(cd=>{const d=dist(from[0],from[1],STOPS[cd][1],STOPS[cd][2]),parts=[];
     for(const k of ['in402','in411','in412','in410','out402','out411','out412','out410']){if(!NEAR_HOME[k].includes(cd))continue;const i=LINES[k].findIndex(s=>s[0]==cd);if(i<0)continue;
@@ -729,7 +756,7 @@ function render(){
     const ph=(store.get('phone')||'').replace(/[^0-9]/g,'');
     wa.href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);wa.textContent='💬 '+t('wa');wa.hidden=false;
   }else if(c.planned){paceLines(null,c,dir,all);$('hLab').textContent=t('noBus');$('hBig').textContent='–';$('hDet').textContent='';wa.hidden=true}
-  else{paceLines(null,c,dir,all);$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({Fri:'Sat',Sat:'Sun'}[c.day]||'Mon')[dir+'402'][0];$('hDet').textContent=t('firstTom',{t:tm[0],r:'402'});wa.hidden=true}
+  else{paceLines(null,c,dir,all);$('hLab').textContent=t('noMore');$('hBig').textContent='–';const tm=TTday({date:addD(c.date,1)})[dir+'402'][0];$('hDet').textContent=tm?t('firstTom',{t:tm[0],r:'402'}):t('noTom');wa.hidden=true}
   {const n=ok[0],tm=$('tmr');if(alerts&&dir=='in'&&n&&n.leave-c.real>buf){tm.hidden=false;tm.textContent=t('tmrOn',{a:fmt(n.leave-buf),b:buf,r:n.r,t:fmt(n.dep2)})}else if(alerts&&dir=='in'&&n){const q=Math.ceil(n.leave-c.real);tm.hidden=false;tm.textContent=q>1?t('tmrSoon',{n:q}):t('tmrNow')}else tm.hidden=true}
   // live status line
   const dot=$('lDot'),lt=$('lTx');
@@ -744,7 +771,8 @@ function render(){
     return `<div data-id="${x.id}" class="row${x.id==selId?' sel':''}${(c.planned?x.leave<c.min-1&&plan.mode!='arrive':x.leave<c.min-1)?' miss':''}"><span class="b b${x.r}">${x.r}</span><div><div class="t">${fmt(x.dep2)}${x.late>=2?`<s>${fmt(x.dep)}</s>`:''}${tag}</div><div class="s">${esc(nm(x.stop))}${x.num?' · '+x.num:''} · ${esc(t('arr'))} ${fmt(x.arr2)} · ${x.w} ${esc(t('walk'))}</div></div><div class="lv">${c.planned?esc(t('leaveAtShort'))+`<b>${fmt(x.leave)}</b>`:esc(li<0?t('tooLate'):li==0?t('leaveNow'):t('leaveIn'))+`<b>${li>0?esc(dur(li)):fmt(x.leave)}</b>`}</div></div>`}).join('');
   lastAll=all;$('list').querySelectorAll('.row').forEach(el=>el.onclick=()=>{selId=el.dataset.id;lineSel=null;render();showBus(lastAll.find(y=>y.id==selId),dir)});
   const sel=(lineSel&&(ok.find(y=>y.r==lineSel)||all.find(y=>y.r==lineSel&&y.dep2>=c.min-2)||all.find(y=>y.r==lineSel)))||all.find(y=>y.id==selId)||ok[0]||null;document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(sel&&b.dataset.l==sel.r)));nearBoard(c);
-  steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.day){last=dir+place+lang+c.day;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
+  steps(dir,ok[0]||null);lineList(sel,c);if(last!=dir+place+lang+c.date){last=dir+place+lang+c.date;$('ttH').textContent=dir=='in'?t('ttIn'):t('ttOut',{to:nm(P.name)})}
+  {const n=dayNote(c);for(const i of ['hol','hol2']){$(i).hidden=!n;$(i).textContent=n?'📅 '+n:''}}
   $('tt').innerHTML=all.map(x=>`<div class="${x.dep2<c.min?'past':''}"><span class="b b${x.r}">${x.r}</span> <b>${fmt(x.dep2)}</b><br>→ ${fmt(x.arr2)}</div>`).join('');
   moveBuses(clock().min,ok[0]||null);
 }
@@ -772,7 +800,7 @@ function moveBuses(now,x){
   if(destM)destM.remove();destM=L.circleMarker(P.ll,{radius:11,color:'#fff',weight:3,fillColor:'#f4a300',fillOpacity:1}).addTo(map).bindTooltip(nm(P.name));
   homeM.setLatLng(HOME);
   if(x){for(const c of [x.b,x.a])L.circleMarker(SLL(c),{radius:9,color:'#ffd166',weight:4,fillColor:'#fff',fillOpacity:1}).addTo(hiL).bindTooltip(nm(STOPS[c][0]))}
-  const T=TTday(clock().day);
+  const T=TTday(clock());
   for(const k in T){const r=k.slice(-3);if(r=='402'&&live.ok)continue;
     for(const row of T[k]){const p=posAt(k,row,now);if(p)L.marker(p,{icon:icon(r,'')}).addTo(layer).bindTooltip(`${r} · ${row[0]}`)}}
   liveL.clearLayers();
@@ -794,7 +822,7 @@ async function pull(){
 }
 // Link live buses to timetable trips to get expected times
 function match(){
-  const adj={},c=clock(),T=TTday(c.day),EY=-9.0497;
+  const adj={},c=clock(),T=TTday(c),EY=-9.0497;
   const home=live.buses.filter(b=>b.line=='402'&&/seacrest|shangort|c[ií]r[ií]n/i.test(b.dest)).sort((a,b)=>a.lon-b.lon);
   // buses already past Eyre Square heading home: in-progress out trips, earliest first
   const run=home.filter(b=>b.lon<EY),appr=home.filter(b=>b.lon>=EY);
